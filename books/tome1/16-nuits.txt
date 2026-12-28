@@ -1,0 +1,35 @@
+=== n_auberge
+titre: La sixième chope
+decor: taverne
+son: taverne
+Hersende a fermé les volets et laissé la sixième chope sur le comptoir, pleine. Elle ne sait pas pourquoi. Elle s'assied en face, les bras croisés, et attend avec toi.
+« Il y avait quelqu'un sur ce tabouret, dit-elle à onze heures. Quelqu'un qui ronflait. » À onze heures et demie : « Un gros. » À minuit moins le quart : « Il me devait de l'argent et je m'en fichais. »
+La cloche sonne. Le scribe au visage de papier sort de la cheminée, secoue ses manches, et se penche, non sur Hersende, mais sur la chope. Il est venu effacer le dernier endroit qui se souvenait.
+* Renverser la table sur lui et défendre la chope -> n_auberge_combat
+* Boire la chope à la santé du gros homme, en le nommant comme tu peux -> n_auberge_toast
+
+=== n_auberge_combat
+titre: Bagarre de comptoir
+decor: taverne
+! combat creux -> n_auberge_gagne
+
+=== n_auberge_gagne
+titre: Une chope sauvée
+decor: taverne
++1 xp 25
++1 obj tonique
++1 set chope_sauve
+Il se défait en rognures de papier que Hersende balaie avec une grande violence. Puis elle prend la chope entre ses mains.
+« Martin », dit-elle tout à coup. Elle cligne des yeux. « Non. Je ne sais pas. Ça m'a traversée. » Elle remplit une fiole à ton intention et te la fourre dans la poche. « Pour la bagarre. »
+* Attendre le jour -> j_matin
+
+=== n_auberge_toast
+titre: Au gros qui ronflait
+decor: taverne
++1 xp 35
++1 set chope_sauve
++1 succes toast
+Tu lèves la chope. « Au gros qui ronflait, qui devait de l'argent, et dont tout le monde se fichait qu'il le rende. »
+Hersende éclate de rire, et au milieu du rire elle se met à pleurer. « Au gros ! » Elle tape sur la table. « Il imitait le prévôt ! Au gros ! »
+Le scribe reste penché, la plume en l'air. On ne peut pas effacer quelque chose qui fait encore rire. Il remonte par la cheminée, l'air vexé.
+* Attendre le jour -> j_matin

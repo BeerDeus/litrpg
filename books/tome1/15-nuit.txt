@@ -1,0 +1,144 @@
+=== n_crepuscule
+titre: La mèche raccourcit
+decor: nuit
+son: vent
++ veilleuse
++ repos
+Le soleil ne se couche pas. Il se retire, comme une bête au fond d'un terrier, et la nuit remplit la place qu'il laisse.
+Partout, des volets claquent. Des verrous. Des voix qui chantonnent aux enfants, très vite, très bas.
+Sous le porche des halles, une veilleuse brûle. Tu t'assois auprès d'elle, et tes forces reviennent.
+?(preuve_prevot) La page arrachée au carnet du prévôt crisse dans ta manche. « Ferrail Thibaut ». Ce soir.
+?(tib_confie & !preuve_prevot) Tu repenses au fil rouge autour du poignet de Tib.
+?(obj:soulier) Le petit soulier pèse dans ta poche plus lourd que son cuir.
+« Tu peux dormir, dit Virgule. Tu te réveilleras, il ne manquera personne, et tu seras le seul à savoir que c'est faux. Ou tu peux sortir. »
+* Veiller à la forge, auprès de l'apprenti [si connait_tib] -> n_forge
+* Monter au plus près du clocher pour voir qui sonne -> n_clocher
+* Rejoindre Ysolde et veiller avec elle -> n_ysolde
+* Tenir compagnie à Hersende et à sa sixième chope [si vu:a_entree] -> n_auberge
+* Dormir. Tu en sais déjà assez pour avoir peur. -> n_dormir
+
+=== n_forge
+titre: Veille à la forge
+decor: forge
+son: feu
+Ferrail t'ouvre avant que tu aies frappé. Il ne pose pas de question. Il s'assied sur l'enclume, un marteau sur les genoux, et le garçon dort contre ses bottes.
+Minuit. La cloche sonne.
+Un seul coup, mais il dure. Les flammes se couchent toutes dans la même direction. La porte, fermée à double tour, n'a pas bougé, et pourtant il y a quelqu'un dans la pièce : un long scribe noir au visage de papier, avec des traits d'encre à la place des yeux. Il tient une plume. Il se penche sur l'enfant.
+Ferrail se lève, cherche autour de lui, et son regard passe deux fois sur son apprenti sans s'y arrêter.
+« Qu'est-ce que je fais debout, moi ? » murmure-t-il.
+* Hurler le nom du garçon, et ne plus t'arrêter [si echo:regle_cloche] -> n_forge_nom
+* T'interposer, l'arme à la main -> n_forge_combat
+
+=== n_forge_nom
+titre: TIB
+decor: forge
++1 set tib_sauve
++1 xp 50
++1 succes voix
+« TIB ! » Le scribe tressaille. « Thibaut ! Tib ! Ferrail, dites-le ! Dites-le avec moi ! »
+Le forgeron te regarde comme un fou. Puis sa bouche, toute seule, forme le mot. Une fois, hésitant. Deux fois. À la dixième, il beugle à en ébranler les poutres, les larmes coulant dans sa barbe, et le garçon se réveille en pleurant qu'on crie.
+La plume du scribe cherche une prise. Il n'y en a pas. Il se plie, se froisse, et disparaît par une fente du plancher comme une lettre sous une porte.
+> La règle a tenu. Aucun nom n'a été prélevé à la forge.
+> Le Greffe note qu'un prélèvement refusé est reporté ailleurs.
+* Attendre le jour -> j_matin
+
+=== n_forge_combat
+titre: Contre la plume
+decor: forge
+! combat creux -> n_forge_sauve
+
+=== n_forge_sauve
+titre: Il se souvient
+decor: forge
++1 set tib_sauve
++1 xp 20
+Le scribe se déchire de haut en bas et s'éparpille en confettis noirs. Ferrail cligne des yeux, baisse la tête, voit l'enfant, et lâche son marteau.
+« Je l'avais… » Il n'arrive pas à finir. Il ramasse le gamin tout entier dans ses bras et ne le repose plus de la nuit.
+Au petit jour, il t'apporte un paquet enveloppé dans de la toile huilée. « C'était à mon père. Il disait qu'elle coupait ce qui n'a pas de chair. »
++1 obj lame_grise
+* Attendre que le soleil remonte -> j_matin
+
+=== n_clocher
+titre: Au pied du clocher
+decor: nuit
+son: cloche
+La porte de la tour est entrouverte. À minuit, la corde descend toute seule de dix pieds, puis quelque chose de très grand la saisit.
+* Te glisser à l'intérieur pour voir [jet adresse 8] -> n_vu / n_surpris
+* L'appeler par son nom [si echo:nom_sonneur] -> n_mathias
+
+=== n_vu
+titre: Le Sonneur
+decor: clocher
++1 xp 25
++1 codex sonneur
+Il fait trois fois la taille d'un homme, et il est plié en trois pour tenir dans la cage d'escalier. Une cloche fêlée lui tient lieu de crâne. Ses mains sont immenses, écorchées par cinquante ans de chanvre.
+Il tire. Le coup part. Et de sous la cloche, là où devrait être un visage, coule un filet d'eau. Il pleure à chaque fois. On le voit à la pierre creusée sous ses pieds.
+Sur le mur, gravé à l'ongle des milliers de fois : « JE M'APPELAIS ».
+Jamais la suite.
+* Te retirer avant qu'il ne te voie -> j_matin
+
+=== n_surpris
+titre: La marche qui grince
+decor: clocher
+La quatrième marche proteste. La tête de bronze pivote vers toi, et le son qu'elle émet, à bout portant, te traverse comme une lance.
++ pv -9
+Tu roules dehors, les oreilles en sang, sans avoir rien vu d'autre que des mains.
+* Ramper jusqu'à un abri -> j_matin
+
+=== n_mathias
+titre: Mathias
+decor: clocher
++1 xp 40
++1 set sonneur_apaise
++1 succes mathias
+« Mathias ? »
+La corde s'arrête à mi-course. La tête de bronze descend, descend, jusqu'à se trouver à hauteur de la tienne. Il en monte un bourdonnement, comme une question.
+« Mathias le carillonneur. C'est gravé sur une pelle. Quelqu'un l'a gardé. »
+Il reste immobile si longtemps que ton cou s'engourdit. Puis il lâche la corde. Pour la première fois depuis un demi-siècle, minuit passe sans coup de cloche.
+Il ouvre l'une de ses mains. Dans la paume, à peine lisible, une inscription au fer : la fin de quelque chose.
+« …ANCE. »
++1 echo frag_c
+> Écho gravé : DERNIER FRAGMENT — « ANCE ».
+* Rester près de lui jusqu'au jour -> j_matin
+
+=== n_ysolde
+titre: Deux bols
+decor: cabane
+son: feu
+Ysolde a barré la porte avec la table. Elle aiguise le fer de sa pelle à la pierre, sans hâte.
+?(obj:soulier) « Lison », dit-elle à voix basse, toutes les trois respirations, comme on remonte un mécanisme. Tu prends le relais quand elle boit.
+?(!obj:soulier) Vous parlez peu. Elle te raconte les saisons d'avant, qu'elle tient de sa mère : des étés si clairs qu'on fermait les yeux dehors.
+Minuit. La cloche. La flamme de la veilleuse s'aplatit, se relève.
++1 var lien_ysolde 1
++1 xp 20
+Au matin, elle est toujours là, et toi aussi, et elle sourit presque en s'en apercevant.
+« Personne n'avait veillé avec moi, dit-elle. Enfin. Je crois. »
+* Sortir voir la ville -> j_matin
+
+=== n_dormir
+titre: Couverture sur la tête
+decor: ville
+son: vent
++ repos
+Tu te roules dans un sac sous les halles et tu attends le coup, les yeux serrés. Il vient. Il passe.
+Au matin tu te sens reposé, intact, et un peu lâche.
+* Te lever -> j_matin
+
+=== j_matin
+titre: Le compte du matin
+decor: ville
+son: vent
++ veilleuse
++ repos
+La mèche du soleil remonte d'un cran. Les volets s'ouvrent. On se salue, on vide les pots, on ne compte personne.
+?(!sonneur_apaise & !tib_sauve) Devant la forge, Ferrail bat le fer. Seul. À un clou près du soufflet pend un petit tablier de cuir dont il ne sait manifestement pas quoi faire.
+?(!sonneur_apaise & tib_sauve) Ferrail bat le fer pendant que Tib tient le soufflet. Deux maisons plus loin, une femme met quatre bols sur la table pour trois personnes.
+?(tib_sauve) Le gamin te fait un signe de la main, grave, comme entre gens qui savent.
+?(aveu_tanneur & tib_sauve) Gédéon dort assis contre la porte de la forge, sans voix, un ruban bleu enroulé au poing.
+?(sonneur_apaise) Il ne manque personne. Tu le sais parce qu'une vieille femme, sur son seuil, regarde le clocher et dit : « J'ai dormi d'une traite. » Et le soleil, là-haut, paraît plus petit qu'hier.
+Virgule se pose sur le puits condamné. La goutte d'encre à son bec est plus grosse que la veille.
+« La cloche n'est que la main, dit-il. Ce qui mange est en dessous. Sous la ville, il y a une salle où tout s'écrit. On n'y entre qu'avec de quoi y tenir tête : ce que tu sais, ce que tu portes, qui t'accompagne. »
+« Trois chemins descendent. Tu n'auras le temps d'en prendre que deux avant que Clothilde ne fasse murer le reste. »
+> Quête mise à jour : DESCENDRE SOUS VESPREMONT.
++1 xp 30
+* Des cris montent de la grand-place -> r_proces

@@ -1,0 +1,12 @@
+Options -Indexes
+AddDefaultCharset utf-8
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(\.git|data|docs|tools)(/|$) - [F,L]
+RewriteRule ^(CLAUDE|README)\.md$ - [F,L]
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|js|css|txt|json)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

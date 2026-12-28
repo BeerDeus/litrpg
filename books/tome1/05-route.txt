@@ -1,0 +1,42 @@
+=== o_borne
+titre: La borne des trois chemins
+decor: route
+son: vent
+Le chemin descend entre des champs d'orge grise. Sous ce soleil, rien ne mûrit tout à fait : on moissonne pâle, on mange pâle, et l'on dit que c'était pire avant que l'abbaye ne prie.
+À la borne, Ysolde s'arrête pour vider un caillou de son sabot. Trois choses attirent ton œil : une charrette renversée dans le fossé, un chêne auquel quelque chose pend, et, au loin, le filet de fumée d'une cabane de charbonnier.
+« Une seule, prévient-elle. La lumière baisse, et je ne ramasse pas deux fois le même imbécile. »
+* La charrette renversée -> o_charrette
+* La chose qui pend au chêne -> o_chene
+* La fumée -> o_charbonnier
+* Rester sur le chemin -> p_route
+
+=== o_charrette
+titre: La charrette
+decor: route
++1 xp 10
++1 or 4
+La charrette porte les armes d'un marchand. Les bœufs sont partis, les ballots éventrés, et sur le siège il y a deux manteaux, côte à côte, encore boutonnés.
+« Deux, dit Ysolde. Et une seule paire de traces. » Elle se signe de travers, avec la main qui tient la pelle.
+Dans la poche du second manteau, quelques sous et une lettre : « Mon frère, je t'attends à la Saint-Luc. » Le nom du frère est là, bien net. Celui du destinataire a disparu du papier, laissant un blanc parfaitement rectangulaire.
+* Reprendre la route -> p_route
+
+=== o_chene
+titre: Le pendu qui n'en est pas un
+decor: fosse
++1 xp 15
++1 var aude 1
+Ce n'est pas un homme. C'est une armure, suspendue par le gorgeron à une branche basse. Quelqu'un l'a accrochée là avec soin, comme on range un habit qu'on reviendra chercher.
+Sur le plastron, un blason gratté au couteau. Sous la visière, glissé entre deux lames, un bout de parchemin : « Si je ne me reconnais plus, qu'on me rappelle que j'ai juré. AUD… » La fin est mangée par une tache d'encre qui n'a pas l'air d'être tombée là par hasard.
+Ysolde regarde l'armure, longuement. « J'ai déjà vu la femme qui va dedans. Elle mendie près de la poterne. Elle ne sait pas qu'elle a une armure. »
+* Reprendre la route -> p_route
+
+=== o_charbonnier
+titre: Le charbonnier
+decor: cabane
+son: feu
++ pv 6
++1 xp 10
+Un homme noir de la tête aux pieds te tend une écuelle de fèves sans demander qui tu es. C'est la première personne que tu rencontres que cela n'intéresse réellement pas.
+« Des noms, moi, j'en ai pas l'usage, dit-il. Je parle au feu. Le feu se vexe pas. » Il tisonne. « Une chose que je sais : les choses de papier, la nuit, ça craint le sel et ça craint le bruit. Le sel parce que ça boit l'encre. Le bruit, je sais pas. Ça les empêche de se concentrer. »
++1 obj sel
+* Remercier et reprendre la route -> p_route

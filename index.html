@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a0b">
+<title>Les Registres de Cendre</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icone.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header id="barre" hidden>
+  <button data-ui="menu" aria-label="Bibliothèque">☰</button>
+  <div id="jauges"></div>
+  <button data-ui="son" id="btnSon" aria-label="Son">🔇</button>
+  <button data-ui="grimoire" aria-label="Grimoire">📖<i id="pastille" hidden></i></button>
+</header>
+<main id="vue"></main>
+<div id="notes" aria-live="polite"></div>
+<div id="voile" hidden><div id="panneau"></div></div>
+<script src="assets/engine.js"></script>
+<script src="assets/art.js"></script>
+<script src="assets/audio.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+=== m_seuil
+titre: Le seuil
+decor: scriptorium
+son: caveau
+La porte s'ouvre sur un couloir tapissé de feuillets. Au milieu du couloir, ta jambe refuse le pas suivant.
+La cire. L'odeur exacte de la cire. Le sol bascule de cinquante-trois ans.
+> Souvenir sous scellés. Ouverture involontaire.
+* Te laisser tomber dedans -> m_un
+* Serrer les dents et avancer [jet vigueur 10] -> z_clothilde / m_un
+
+=== m_un
+titre: La première année
+decor: aube
+son: vent
+Tu as vingt-huit ans. Tu as des mains propres, une charge neuve et une très bonne opinion de ton arithmétique.
+Dehors, le soleil agonise à midi. Il fait un froid à fendre les cloches. Une femme, en bas de la fenêtre, brûle son dernier meuble. Ton clerc, un gamin nommé Anselme, pleure sur ses engelures.
+Devant toi, deux feuillets. Sur le premier, le nombre d'habitants qui mourront si le soleil s'éteint : tous. Sur le second, ce que demande la chose sous la ville : un nom par nuit.
+Ce n'est pas un piège. C'est pire. Les chiffres sont exacts.
+* Refaire le calcul -> m_calcul
+* Penser à ceux dont tu rayeras le nom -> m_visages
+* Descendre et signer -> m_signe
+
+=== m_calcul
+titre: La troisième addition
+decor: scriptorium
+Trois cent soixante-cinq par an. Vingt mille âmes. La ville tient cinquante-quatre ans, et il en naît entre-temps. Tu souhaites de toutes tes forces une erreur de retenue.
+Anselme demande si tu vas sauver le soleil. Il a neuf ans. Il te regarde comme on regarde quelqu'un de grand.
+* Descendre -> m_signe
+* Penser aux visages [si !vu:m_visages] -> m_visages
+
+=== m_visages
+titre: Sans visage
+decor: scriptorium
+Tu essaies. C'est là que tu trouves la clause, ou que tu l'inventes, tu ne sauras jamais : que les rayés soient oubliés. Entièrement. Pas de veuves, pas de tombes, pas d'émeutes. Aucune douleur à aucun endroit.
+Tu te souviens d'avoir trouvé cela généreux.
+* Descendre -> m_signe
+
+=== m_signe
+titre: Le trait
+decor: gouffre
+La bouche écoute. Elle accepte. Elle demande un premier nom, à titre d'arrhes, et te laisse le choix, ce qui est sa façon d'être courtoise.
+Tu ouvres le registre. Ta plume descend la colonne et s'arrête.
+Ce soir-là, tu as choisi.
+* Un vieillard sans famille, pour que personne ne perde rien -> m_fin
+* Le premier de la page, pour n'être coupable d'aucun choix -> m_fin
+* Toi. Et la bouche a ri : la plume ne peut pas tenir et être tenue. -> m_fin
+
+=== m_fin
+titre: Retour
+decor: scriptorium
++1 xp 50
++1 codex premier_soir
++1 echo souvenir
+Tu es à genoux dans le couloir, le front contre la pierre. Virgule te tire les cheveux jusqu'à ce que tu répondes.
+« Alors ? » dit-il. Puis, voyant ton visage : « Ah. »
+Quelle que soit la réponse que tu as donnée là-bas, au matin le soleil brillait un peu, et il te manquait quelqu'un sans que tu saches qui.
+* Te relever et entrer -> z_clothilde

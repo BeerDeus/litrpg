@@ -1,0 +1,35 @@
+=== t_table
+titre: La table du seuil
+decor: scriptorium
+son: caveau
+Devant la porte, sur un tonneau renversé, quelqu'un a disposé un pain, un morceau de fromage et trois gobelets. Tu reconnais le fromage : il vient du Pendu Sobre.
+C'est le dernier repas avant ce qui vient, quel que soit le nom que cela portera demain. Tu t'assieds. Tes jambes t'en remercient.
+Virgule picore la croûte. « Demande, dit-il. Je répondrai jusqu'à la virgule. »
+* « Est-ce que j'étais un homme mauvais ? » [si !vu:t_mauvais] -> t_mauvais
+* « Pourquoi es-tu resté ? » [si !vu:t_reste] -> t_reste
+* « Qu'est-ce que tu ferais, toi ? » [si !vu:t_toi] -> t_toi
+* Manger en silence, puis te lever -> z_porte
+
+=== t_mauvais
+titre: La réponse du corbeau
+decor: scriptorium
++1 xp 10
+Il prend son temps. « Tu étais un homme qui refaisait les additions. Trois fois chacune. Tu n'as jamais refait la question. »
+Il essuie son bec sur la nappe. « Un mauvais homme aurait mieux dormi. »
+* Une autre question -> t_table
+
+=== t_reste
+titre: Fidélité
+decor: scriptorium
++1 xp 10
++1 var lien_virgule 1
+« Parce que tu m'as ramassé. J'avais une aile cassée, et tu avais du travail, beaucoup de travail, et tu as perdu une matinée entière à la réparer avec une plume et de la cire. »
+Il se détourne. « Cette matinée-là, personne n'a été rayé. Tu avais oublié. J'ai toujours pensé que tu pouvais oublier mieux. »
+* Une autre question -> t_table
+
+=== t_toi
+titre: L'avis d'un oiseau
+decor: scriptorium
++1 xp 10
+« Moi ? Je mange de l'encre et je vis sur les épaules des gens. Je ne suis pas un exemple. » Un silence. « Mais je me méfierais de toute solution où quelqu'un n'a rien à payer. Et je me méfierais autant de celle où tu aimes un peu trop payer. »
+* Une autre question -> t_table

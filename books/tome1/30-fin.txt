@@ -1,0 +1,176 @@
+=== z_porte
+titre: Le Scriptorium
+decor: scriptorium
+son: caveau
++ veilleuse
++ repos
+Sous les égouts, sous la crypte, sous les racines du clocher, il y a une porte de chêne toute simple. Une veilleuse attend à côté, et cette fois, quelqu'un l'a allumée pour toi. La mèche est neuve.
+?(lien_ysolde>=3) Ysolde est là, la pelle à l'épaule, la lanterne au poing. « J'ai suivi les rats, dit-elle. Tu croyais y aller sans moi ? »
+?(aude_reveil) Du fer sonne quelque part dans l'escalier, au-dessus, et cela se rapproche.
+?(lien_ysolde>=1 & lien_ysolde<3) Sur la marche, un bol de soupe encore tiède, couvert d'un linge. Pas de mot.
+> Vous approchez du Registre. Toute décision prise au-delà de cette porte est opposable.
+?(echo:frag_a & echo:frag_b & echo:frag_c) Trois fragments tournent dans ta tête et cherchent leur ordre. Le doute, puis le milieu, puis la fin.
+* T'asseoir un moment avant d'entrer [si !vu:t_table] -> t_table
+* Attendre ce bruit de fer [si aude_reveil & !vu:q_garde] -> q_garde
+* Entrer -> m_seuil
+* Pas encore : redescendre chercher ce qui manque [si descentes<2] -> d_carrefour
+
+=== z_clothilde
+titre: La gardienne
+decor: scriptorium
+Une salle immense, des feuillets qui flottent comme des feuilles sur un étang, et au centre un lutrin. Devant le lutrin, Mère Clothilde. Elle a ouvert le Registre. Elle tient la plume.
+« J'avais sept ans la première année, dit-elle sans se retourner. Je me souviens du soleil qui mourait. Les bêtes hurlaient. Les gens se jetaient dans les puits. Et puis un jeune greffier est descendu, et le matin il faisait clair. Un peu. Assez. »
+Elle se retourne. « J'ai tenu la plume trois jours depuis que vous l'avez lâchée. Trois noms. Je les ai choisis vieux et malades. Je n'ai pas dormi. Dites-moi que vous avez une meilleure idée, et je vous la rends. Sinon, je ne peux pas vous laisser approcher. »
+?(clothilde_sait) « Je vous avais dit de partir. »
+* « Écrivez-moi ce qui s'est passé. Je veux comprendre. » -> z_ecoute
+* « Posez cette plume. » -> z_refus
+* Lui montrer la page du prévôt : on vend ses nuits [si preuve_prevot] -> z_preuve
+* Lui tendre la petite croix de buis [si obj:croix] -> z_agnes
+
+=== z_preuve
+titre: Six sous
+decor: scriptorium
++1 xp 40
++1 succes justice
+Elle lit la page. La liste, les sommes. « Thibaut, apprenti, six sous. »
+« Je recevais les noms du prévôt, dit-elle d'une voix blanche. Il me disait : des mourants. »
+La plume tremble. Elle la repose sur le lutrin, très exactement parallèle au livre, et s'écarte. « Je ne suis plus sûre d'avoir jamais su compter. Elle est à vous. »
+* Approcher du Registre -> z_registre
+
+=== z_ecoute
+titre: La version de l'abbesse
+decor: scriptorium
++1 xp 20
+Elle raconte. Cinquante-trois ans de matins. Les récoltes maigres mais récoltes tout de même, les enfants nés, les mariages à la chandelle. Vingt mille vies contre vingt mille noms, et les noms, personne ne les pleure, puisque personne ne s'en souvient.
+« C'est la seule miséricorde de ce marché. Elle est de vous. »
+* « Alors laissez-moi la tenir. » -> z_registre
+* « Ce n'était pas de la miséricorde. C'était pour ne pas entendre. » [jet esprit 10] -> z_convaincue / z_refus
+* La désarmer pendant qu'elle parle -> z_refus
+
+=== z_convaincue
+titre: Ce qu'on n'entend pas
+decor: scriptorium
++1 xp 40
+Elle reste longtemps immobile. « Il y avait une sœur Agnès, dit-elle. Je crois. Il y a un lit de trop dans ma cellule. »
+Elle s'écarte du lutrin.
+* Approcher du Registre -> z_registre
+
+=== z_refus
+titre: Au nom du matin
+decor: scriptorium
+« Alors non », dit Mère Clothilde. Elle lève la plume comme on lève un glaive, et l'encre du Registre se dresse autour d'elle.
+! combat mere -> z_apres
+
+=== z_apres
+titre: L'abbesse à terre
+decor: scriptorium
++1 xp 20
+Elle tombe à genoux. La plume roule jusqu'à tes pieds.
+« Si vous vous trompez, souffle-t-elle, il n'y aura personne pour vous le reprocher. Il n'y aura personne. »
+* Ramasser la plume -> z_registre
+
+=== z_registre
+titre: La dernière page
+decor: gouffre
+son: caveau
++ veilleuse
++ repos
+Sous le lutrin, le sol s'ouvre sur une nuit ronde bordée de dents grises. Ce qui a faim ne parle pas avec des mots. Tu comprends quand même : elle te reconnaît. Elle est contente. Elle attend son nom du soir.
+Le Registre est ouvert. La plume est dans ta main, et ta main sait très bien quoi faire.
+?(cendre>=3) Tes doigts laissent sur la page des traces grises. La cendre de toutes tes morts.
+?(cendre=0) Tu es arrivé jusqu'ici sans mourir une seule fois. Elle te regarde avec curiosité.
+?(obj:soulier) Dans ta poche, le petit soulier.
+?(vu_lison) Au creux de ta main, un caillou blanc.
+?(echo:souvenir) La page de l'an un et celle de ce soir se ressemblent. Cette fois, tu sais ce que tu fais.
+* Écrire un nom pour ce soir. Que le soleil tienne. -> f_greffier
+* Déchirer le Registre. -> f_longuenuit
+* Écrire ton propre nom, en entier, et avec lui tout ce que tu as été [si echo:vrai_nom] -> f_derniere
+* Écrire SON nom, à elle, et le rayer [si echo:frag_a & echo:frag_b & echo:frag_c] -> z_nom
+* Monter prendre la corde du Sonneur : sonner ta propre cendre [si cendre>=4] -> f_cloche
+
+=== z_nom
+titre: Les trois morceaux
+decor: gouffre
+Le doute. Le milieu. La fin. Tu poses la pointe sur le parchemin. Tu n'auras qu'une chance : un nom mal écrit appelle celui qui l'écrit.
+! saisie oubliance -> f_aube / z_faux_nom
+* Lever la plume, et réfléchir à un autre choix -> z_registre
+
+=== z_faux_nom
+titre: Faute
+decor: gouffre
+Le mot sèche sur la page. Il ne désigne rien. La bouche, elle, sait très bien ce qu'elle désigne.
+! mort Elle n'a même pas eu besoin de ton nom. Une faute d'orthographe a suffi.
+
+=== f_greffier
+titre: La plume reprise
+decor: scriptorium
+Tu écris. Un nom que tu as choisi avec soin, un vieillard, une nuit, pas de souffrance. Tu tires le trait. La bouche se referme, satisfaite.
+Là-haut, le soleil reprend une nuance de rouge. Demain il y aura des marchés, des soupes, des volets qu'on ouvre.
+Tu t'assieds au lutrin. Ta main ne tremble pas. C'est cela, surtout, que Virgule regarde avant de s'envoler sans rien dire.
+Cette fois, tu as laissé exprès une page vierge au début du registre. Pour le jour où tu auras besoin de t'oublier encore.
++1 succes plume
+! fin greffier Le Greffier
+
+=== f_longuenuit
+titre: La Longue Nuit
+decor: longuenuit
+son: vent
+Le vieux parchemin résiste, puis cède d'un coup, et toutes les pages s'envolent.
+Des noms. Des dizaines de milliers de noms qui remontent par les escaliers, les égouts, les cheminées. Dans Vespremont, des portes s'ouvrent à la volée. Une femme hurle le nom de son mari. Un forgeron pleure debout. Partout on appelle, et partout on répond à des absences qui viennent enfin d'avoir un contour : les rayés ne reviennent pas, mais on sait qui l'on a perdu.
+Puis le soleil s'éteint.
+Il fait très noir. Très froid. Une première lanterne s'allume, puis cent. Personne ne sait combien de temps on peut tenir ainsi. On va essayer, en se comptant chaque matin.
+?(lien_ysolde>=3) Ysolde grave sur un mur neuf, et cette fois elle prend son temps pour chaque lettre.
++1 succes nuit
+! fin nuit La Longue Nuit
+
+=== f_derniere
+titre: La dernière ligne
+decor: aube
+son: aube
+ALDREN VAUCLAIR. Tu formes chaque boucle à ta façon. Puis, en dessous, tout le reste : le goût de la soupe, le poids des morts dans la fosse, la voix d'un corbeau qui crache des virgules.
+La bouche hésite. Un nom par nuit, voilà le prix. Mais celui-là a cinquante-trois ans d'épaisseur, et vingt mille autres collés dessous. Elle n'aura plus faim avant des siècles.
+Tu tires le trait.
+Le matin suivant, le soleil est jaune. Les gens sortent sur le pas des portes en se protégeant les yeux. Personne ne sait qui remercier.
+Sur le bord du puits, un gros corbeau refuse obstinément de s'en aller, et répète à qui veut l'entendre un nom que personne ne parvient à retenir.
++1 succes sacrifice
+! fin ligne La Dernière Ligne
+
+=== f_aube
+titre: Ce qui s'oublie
+decor: aube
+son: aube
+OUBLIANCE.
+La bouche se fige. Pour la première fois depuis qu'il y a des bouches, quelqu'un l'a appelée. Elle a un nom, donc une ligne. Une ligne, cela se raye.
+Tu tires le trait lentement, jusqu'au bout.
+Il n'y a pas de cri. Seulement, tout à coup, tout le monde se souvient. De tout. C'est terrible, pendant des heures. Puis, vers ce qu'il faut bien appeler l'aurore, le ciel fait une chose que personne de moins de soixante ans n'a jamais vue : il change de couleur.
+?(lien_ysolde>=3 & obj:soulier) Ysolde est assise sur la margelle, le soulier sur les genoux. Elle pleure et elle regarde le soleil, sans choisir. Une petite clochette tinte quelque part, ou bien c'est le vent.
+?(preuve_prevot) Le prévôt Gaubert, qu'on a soudain beaucoup de raisons de chercher, n'est déjà plus en ville.
+?(aude_reveil) Aude a relevé sa visière. Elle regarde le ciel, puis toi. « Aude de Malecombe, dit-elle en s'inclinant. Voilà ce qu'on disait devant. »
+?(chope_sauve) Au Pendu Sobre, un gros homme qu'on n'attendait plus réclame sa chope et imite le prévôt.
+?(vu_lison) Des pas inégaux remontent l'escalier de la tannerie, puis d'autres, puis des milliers. Le premier visiteur du matin, chez la fossoyeuse, a quatre ans et deux souliers.
+?(tib_sauve) Devant la forge, un garçon au nez noir explique au forgeron que la lumière fait éternuer.
+Virgule tousse, longuement, et crache une dernière virgule. « Et maintenant, dit-il, maintenant que je peux tout te dire… » Il réfléchit. « Non. Demain. Il y aura un demain. »
++1 succes aube
+! fin aube L'Aube
+
+=== f_cloche
+titre: La neuvième cloche
+decor: clocher
+son: cloche
+Tu es mort assez souvent pour savoir une chose que la bouche ignore : ce que pèse une mort qu'on garde.
+Tu montes à la corde. Tu n'y inscris personne. Tu sonnes, et ce qui descend vers le gouffre, ce n'est pas un nom : c'est la cendre, toute la tienne, chaque fois que tu es tombé et revenu. Elle s'en repaît, surprise. C'est plus épais qu'un nom. C'est suffisant.
+Demain tu sonneras encore. Il te faudra mourir, parfois, pour faire provision. Il y a des veilleuses pour cela.
+Personne à Vespremont ne disparaît plus. La nuit, on entend la cloche, et les enfants disent que c'est le vieux Cendreux qui veille.
++1 succes cendreux
+! fin cloche La Neuvième Cloche
+
+=== z_agnes
+titre: Le lit de trop
+decor: scriptorium
++1 xp 60
++1 succes agnes
++1 perd croix
+Elle prend la croix. Elle la retourne. Au dos, deux lettres taillées au canif, d'une main d'enfant : A et C.
+« Agnès », dit Mère Clothilde. Le mot sort tout seul, et avec lui cinquante ans. Elle s'assied par terre au milieu des feuillets, l'abbesse de Vespremont, comme une petite fille. « Elle avait froid la nuit. Elle venait dans mon lit. Comment ai-je pu… »
+Elle ne te regarde pas quand elle te tend la plume. « Faites que ça s'arrête. »
+* Approcher du Registre -> z_registre
