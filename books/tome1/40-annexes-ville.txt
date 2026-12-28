@@ -1,0 +1,176 @@
+=== x1_atelier
+titre: Le peintre des absents
+decor: atelier
+son: feu
++ var heure 1
+Au-dessus d'une boutique de chandelles, un atelier encombré. Maître Lubin peint à la lueur de sept mèches. Sur chaque toile, un habit soigneusement rendu, des mains, un fond de tenture, et à la place du visage, la toile nue.
+« Je les finis, dit-il. Je vous jure que je les finis. Le matin, c'est blanc. » Il a des cernes jusqu'au milieu des joues. « Celle-ci me tue. »
+Il désigne un portrait de femme en robe verte, un luth sur les genoux. « J'ai mis dans cette robe tout ce que je savais. On ne met pas ça pour une inconnue. »
+* Chercher des indices dans l'atelier -> x1_indices
+* Lui demander de peindre de mémoire, les yeux fermés -> x1_yeux
+* Repartir : tu n'as pas le temps pour l'art -> v_place
+
+=== x1_indices
+titre: Sous les châssis
+decor: atelier
++1 xp 15
+Des chiffons, des pinceaux raides, des assiettes. Au dos de la toile verte, au fusain : « Pour nos dix ans. » Dans le tiroir à pigments, une corde de luth cassée, enroulée dans un mouchoir brodé d'un « M » et d'un « L » entrelacés.
+Sur le mur, à hauteur d'une femme assise, une zone usée : quelqu'un appuyait là sa tête, des années durant.
+* Lui montrer le mouchoir -> x1_mouchoir
+* Lui demander de peindre les yeux fermés -> x1_yeux
+
+=== x1_mouchoir
+titre: Le mouchoir
+decor: atelier
++1 xp 20
+Il le prend, le porte à son nez, et ses genoux cèdent. Il reste assis par terre, le tissu sur la bouche.
+« Elle chantait faux dans les aigus, dit-il enfin. Elle le savait et elle le faisait exprès. » Il lève vers toi un visage ravagé. « Comment elle s'appelle ? Non. Ne dites rien. Vous ne le savez pas. Personne. »
+Il se relève et prend un pinceau. « Restez. Posez la main sur la toile. Vous... elle ne s'efface pas, quand vous la touchez. »
+* Poser ta main sur le cadre -> x1_fin
+
+=== x1_yeux
+titre: La main qui sait
+decor: atelier
++1 xp 15
+Il hausse les épaules, ferme les yeux, et sa main part seule. Des arcs, un menton, une fossette. Quand il rouvre les paupières, le visage commence déjà à pâlir, par le front.
+« Retenez-le ! » crie-t-il. Toi, tu peux : rien de ce qui t'entre par les yeux ne s'efface tout à fait.
+* Le lui décrire, trait par trait [jet esprit 8] -> x1_fin / x1_palit
+
+=== x1_palit
+titre: Presque
+decor: atelier
+Tu hésites sur la couleur des yeux, et cette hésitation suffit. La toile redevient lisse.
+« Ce n'est rien, dit le vieux peintre en rinçant ses brosses, avec une douceur épouvantable. Je la referai demain. J'ai tout mon temps. »
++1 xp 10
+* Retourner en ville -> v_place
+
+=== x1_fin
+titre: La robe verte
+decor: atelier
++1 xp 30
++1 obj medaillon
++1 set portrait_fini
++1 succes portrait
+Le visage tient. Une femme pas très belle, l'air de se moquer, saisie au moment où elle va rater une note.
+Lubin ne la regarde pas tout de suite. Puis il la regarde, et ne fait plus que cela.
+Sans tourner la tête, il décroche de son cou un médaillon de cuivre. « C'était dedans que je devais la mettre. Prenez-le. Je l'ai en grand, maintenant. »
+* Le laisser avec elle -> v_place
+
+=== x2_mab
+titre: Le jardin de Mab
+decor: jardin
+son: vent
++ var heure 1
+Derrière une palissade, un jardin qui n'a rien à faire sous ce soleil : des fleurs blanches, des mousses qui luisent, des courges grosses comme des têtes. Une très petite vieille sarcle en jurant.
+« L'apothicaire, c'est moi. La fleur de veille, c'est ce qu'il me faut, et elle pousse au fond, là où le chien du voisin crevait ses crottes avant qu'on oublie le voisin. » Elle renifle. « Trois têtes. Sans les racines. Si tu tires la racine elle crie, et si elle crie, ses cousines se fâchent. »
+* Cueillir avec précaution [jet adresse 8] -> x2_cueille / x2_cri
+* Demander comment reconnaître la bonne fleur -> x2_lecon
+* Laisser la vieille à ses courges -> v_place
+
+=== x2_lecon
+titre: Leçon de botanique
+decor: jardin
++1 xp 10
+« La fleur de veille regarde vers là où était le soleil à midi il y a cinquante ans. Sa cousine regarde où il est maintenant. L'une soigne, l'autre te fait dormir jusqu'à la Saint-Jean. » Elle plisse les yeux. « Une date qui n'a plus beaucoup de sens, je te l'accorde. »
+Tu observes. Au fond, la plupart des corolles suivent la braise. Trois, têtues, regardent plus haut, vers un endroit vide du ciel.
+* Prendre les trois têtues -> x2_fin
+* Prendre les trois les plus belles -> x2_cri
+
+=== x2_cueille
+titre: Sans un cri
+decor: jardin
++1 xp 15
+Tu pinces les tiges au ras de la terre, une, deux, trois. Pas un son. La vieille examine tes fleurs, en renifle une, en jette une autre par-dessus son épaule, et la remplace elle-même sans commentaire.
+* La regarder préparer -> x2_fin
+
+=== x2_cri
+titre: Les cousines
+decor: jardin
++ pv -4
+La fleur hurle avec une voix de nourrisson. Tout le massif se tourne vers toi et crache un nuage de pollen. Tu reprends tes esprits le nez dans une courge, giflé avec méthode par Mab.
+« Debout. On recommence pas, j'ai plus de fleurs que de patience, et c'est pas beaucoup dire. »
++1 xp 5
+* Retourner en ville -> v_place
+
+=== x2_fin
+titre: La veille en fiole
+decor: jardin
++1 obj tonique
++1 obj tonique
++1 xp 25
++1 set ami_mab
+Elle pile, chauffe, filtre à travers un bas de laine dont tu préfères ignorer l'histoire, et te tend deux fioles.
+Puis elle te retient par la manche. « Toi, t'es pas d'ici, ou alors t'es de très avant. » Elle te regarde en dessous. « Dans ma jeunesse, un greffier venait m'acheter de quoi dormir. Toutes les semaines. De plus en plus fort. Je lui ai jamais dit que ça marcherait pas. »
+* Retourner en ville -> v_place
+
+=== x3_tournoi
+titre: Le Grand Défi du Pendu
+decor: taverne
+son: taverne
++ var heure 1
+Une ardoise à la porte : « TROIS ÉPREUVES. LE BRAS, L'ŒIL, LA LANGUE. Le vainqueur gagne le jambon. » Le jambon pend au plafond. Il a l'air d'avoir connu plusieurs concours.
+Barnabé organise, c'est-à-dire qu'il encaisse. « L'inscription est gratuite. La honte aussi. »
+* S'inscrire -> x3_bras
+* Admirer le jambon et repartir -> v_place
+
+=== x3_bras
+titre: Première épreuve : le bras
+decor: taverne
+Ton adversaire est la meunière, une femme paisible qui porte deux sacs de grain comme on porte des chaussons.
+* Jouer la force [jet vigueur 9] -> x3_oeil / x3_perdu
+* La faire rire au bon moment [jet esprit 8] -> x3_oeil / x3_perdu
+
+=== x3_oeil
+titre: Deuxième épreuve : l'œil
+decor: taverne
++1 xp 15
+Trois couteaux, une rave pendue au bout d'une ficelle, et la ficelle qu'un gamin fait tourner par pure méchanceté.
+* Viser [jet adresse 9] -> x3_langue / x3_perdu
+
+=== x3_langue
+titre: Troisième épreuve : la langue
+decor: taverne
++1 xp 15
+La finale se joue contre Jeannot, qui n'a jamais perdu une joute d'énigmes parce qu'il est le seul à décider des réponses. Cette fois, Hersende arbitre.
+« Plus on m'en prend, dit Jeannot, plus je grandis. Qui suis-je ? »
+! saisie trou|le trou|un trou|fosse|la fosse|une fosse -> x3_fin / x3_perdu
+
+=== x3_perdu
+titre: La honte, comme promis
+decor: taverne
+La salle hurle de joie. On te tape dans le dos, on te console, on te sert une soupe que tu n'as pas commandée. C'est la première fois depuis ton réveil que des gens se moquent de toi comme de n'importe qui.
++1 xp 10
++ pv 4
+* Sortir, humilié mais nourri -> v_place
+
+=== x3_fin
+titre: Le jambon
+decor: taverne
++1 xp 40
++1 or 8
++1 set jambon
++1 obj jambon
++1 succes jambon
+On décroche le jambon avec une solennité de sacre. Hersende pleure un peu, on ne sait pas si c'est pour toi ou pour lui.
+Barnabé, beau joueur, ajoute la cagnotte. « Huit sous. Ne les rejoue pas avec moi, tu me fais de la peine. »
+* Partir avec ton bien -> v_place
+
+=== x4_facteur
+titre: La sacoche du facteur
+decor: ville
+son: vent
++ var heure 1
+Contre la borne de la grand-place, une sacoche de cuir abandonnée. Elle est pleine de lettres cachetées. Toutes ont une écriture, un cachet, des taches de larmes parfois. Aucune n'a plus de destinataire : à la place du nom, un rectangle blanc.
+Une vieille balayeuse s'arrête près de toi. « Ça fait des années qu'elle est là. Le facteur voulait pas les brûler. Et puis un jour on a oublié le facteur. » Elle s'appuie sur son balai. « Il y en a une de moi là-dedans. Je le sais à mon écriture. Je sais pas à qui. »
+?(echo:nom_lison) Sur le dessus, d'une main que tu as vue graver un manche : « Pour toi, quand tu sauras lire. »
+* Prendre la sacoche : en bas, quelqu'un attend peut-être -> x4_prend
+* La laisser où elle est -> v_place
+
+=== x4_prend
+titre: Courrier en souffrance
+decor: ville
++1 xp 10
++1 obj sacoche
+La courroie te scie l'épaule. La balayeuse te regarde l'ajuster, et pose une pièce dans ta main. « Le port », dit-elle.
++1 or 1
+* Retourner sur la place -> v_place

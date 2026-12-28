@@ -12,20 +12,21 @@ Sur chaque porte, à hauteur d'œil, des noms sont peints à la chaux. La famill
 Elle hésite, puis te glisse quelques pièces dans la main.
 +1 or 3
 > Quête principale ouverte : RETROUVER VOTRE LIGNE.
-> Il vous reste environ cinq heures avant la nuit. Chaque lieu visité en consomme une. Vous ne pourrez pas tout voir.
+> Il vous reste environ six heures avant la nuit. Chaque lieu visité en consomme une. Vous ne pourrez pas tout voir.
 * Gagner la grand-place -> v_place
 
 === v_place
 titre: La grand-place
 decor: ville
 son: vent
-! aller heure>=5 -> n_crepuscule
+! aller heure>=6 -> n_crepuscule
 Au centre de la place, un puits condamné et un panneau où l'on affiche les avis. Au nord, le clocher, dont personne ne regarde le sommet.
 ?(heure=0) La journée est devant toi. Ce qui, ici, ne veut pas dire grand-chose.
 ?(heure=1) Une heure a passé. Le soleil a perdu un peu de son rouge.
 ?(heure=2) Deux heures sont passées. Les volets commencent à vérifier leurs crochets.
 ?(heure=3) L'après-midi, ou ce qui en tient lieu, est bien entamé.
-?(heure=4) Il te reste une heure. Les passants marchent plus vite et ne se saluent plus.
+?(heure=4) La lumière commence à tirer sur le brun.
+?(heure=5) La nuit n'est plus loin. Les passants marchent plus vite et ne se saluent plus.
 ?(cendre>=2) Un chien te suit sur quelques mètres, renifle tes talons, et s'enfuit en gémissant. Tu sens la cendre froide.
 * L'auberge du Pendu Sobre [si !vu:a_entree] -> a_entree
 * La forge de Ferrail [si !vu:f_entree] -> f_entree
@@ -35,8 +36,12 @@ Au centre de la place, un puits condamné et un panneau où l'on affiche les avi
 * Le marché et la maison du prévôt [si !vu:m_entree] -> m_entree
 * La tannerie, d'où vient l'odeur [si !vu:w_entree] -> w_entree
 * La petite école de la rue Basse [si !vu:g_entree] -> g_entree
-* Aller voir la mendiante de la poterne (sans perdre de temps) [si !vu:q_mendiante] -> q_mendiante
-* Lire le panneau des avis (sans perdre de temps) [si !vu:v_avis] -> v_avis
+* Aller voir la mendiante de la poterne [si !vu:q_mendiante] -> q_mendiante
+* La lueur à l'étage du marchand de chandelles [si !vu:x1_atelier] -> x1_atelier
+* Le jardin de l'apothicaire [si !vu:x2_mab] -> x2_mab
+* Le Grand Défi, à la porte du Pendu [si !vu:x3_tournoi] -> x3_tournoi
+* La sacoche abandonnée contre la borne [si !vu:x4_facteur] -> x4_facteur
+* Lire le panneau des avis [si !vu:v_avis] -> v_avis
 * Attendre la nuit -> n_crepuscule
 
 === v_avis
@@ -240,7 +245,7 @@ decor: chapelle
 Les lettres sont volontairement brisées, réparties entre les morceaux de verre pour qu'on ne puisse pas les lire d'un seul regard. En penchant la tête, en suivant la lumière des cierges, tu les recolles.
 « CELLE QUI A FAIM A UN NOM. IL COMMENCE COMME LE DOUTE ENTRE DEUX CHOIX : OU. »
 Virgule sort la tête de ton col. « Ne le dis pas à voix haute, siffle-t-il. Pas tant que tu n'as pas la suite. »
-> Écho gravé : PREMIER FRAGMENT — « OU ».
+> Écho gravé : « OU ».
 * Sortir sans te faire remarquer -> v_place
 
 === b_rate
@@ -305,7 +310,7 @@ decor: archives
 +1 echo ecriture
 L'empreinte dit : « …et pour qu'on ne puisse jamais la défaire par accident, j'ai dispersé son nom. Le milieu reste ici, avec les comptes : BLI. »
 Virgule ne fait aucune plaisanterie. C'est la première fois.
-> Écho gravé : DEUXIÈME FRAGMENT — « BLI ».
+> Écho gravé : « BLI ».
 > Écho gravé : L'ÉCRITURE DU PACTE EST LA VÔTRE.
 * Sortir, les jambes molles -> v_place
 

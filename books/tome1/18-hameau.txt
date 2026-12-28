@@ -5,7 +5,7 @@ son: feu
 Au moment de partir, Ysolde secoue la jarre et fait la grimace. Il reste de quoi allumer une lanterne pendant le temps d'un repas.
 « En bas, sans lumière, on ne remonte pas. L'huile des veilleuses vient du pressoir de Saint-Orme, à deux lieues. L'abbaye en faisait rentrer un tonnelet à chaque lune. » Elle fronce les sourcils. « Ça fait trois lunes que je n'ai pas vu la charrette. Et j'ai du mal à me rappeler qui la menait. »
 Virgule quitte son dossier de chaise. « Saint-Orme, répète-t-il lentement. Il y avait un Saint-Orme ? »
-> Quête secondaire obligatoire : DE LA LUMIÈRE. Le Greffe apprécie l'ironie.
+> Nouvel objectif : DE LA LUMIÈRE. Le Greffe apprécie l'ironie.
 * Prendre la route de Saint-Orme -> h2_chemin
 
 === h2_chemin
@@ -66,6 +66,7 @@ decor: ville
 son: vent
 ?(!vu:h2_presse) Le pressoir est au bout de la rue, sa grande porte est barrée de l'intérieur.
 ?(vu:h2_eglise | vu:h2_maison) Tu commences à connaître les rues. C'est peut-être la première fois en trois lunes que quelqu'un les connaît.
+* Un chien couché devant une porte [si !vu:x5_chien] -> x5_chien
 * La petite église [si !vu:h2_eglise] -> h2_eglise
 * La maison dont la cheminée fume encore [si !vu:h2_maison] -> h2_maison
 * Le pressoir -> h2_presse

@@ -102,6 +102,7 @@ Vespremont, pierre pour pierre, mais sans chaux sur les portes. Des rayés y viv
 Sur la place, une femme âgée trie des bolées de cailloux. Une enfant saute à cloche-pied sur un seul soulier rouge.
 ?(echo:nom_lison) Tu t'arrêtes net. Elle a quatre ans, pour toujours ou pour longtemps.
 ?(!echo:nom_lison) Elle te regarde passer. Tu ne sais pas pourquoi cela te serre la gorge.
+* Distribuer les lettres de la sacoche [si obj:sacoche] -> x4_distribution
 * T'approcher de l'enfant -> e2_lison
 * Interroger la vieille femme -> e2_vieille
 * Repasser le fleuve et remonter -> d_carrefour

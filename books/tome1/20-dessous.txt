@@ -4,11 +4,13 @@ decor: ville
 son: vent
 + veilleuse
 ! aller descentes>=2 -> z_porte
+! aller descentes=1 & !vu:ha_halte -> ha_halte
 Trois entrées mènent sous Vespremont, et Virgule les énumère avec l'enthousiasme d'un guide qu'on ne paie pas.
 La grille des égouts, derrière la tannerie, d'où remonte une odeur et, certains soirs, des voix. La crypte de l'abbaye, où dorment les anciens greffiers. Et le clocher, dont l'escalier monte, puis, à en croire les rats, redescend beaucoup plus bas qu'il n'a monté.
 ?(descentes=0) Deux descentes. Pas trois.
 ?(descentes=1) Tu es remonté vivant d'une première descente. Il t'en reste une.
 ?(sonneur_apaise & !vu:s_entree) Depuis que la cloche s'est tue, la porte de la tour reste grande ouverte.
+* La citerne dont parlait Ferrail [si !vu:x6_citerne & vu:f_entree & !ferrail_pris] -> x6_citerne
 * Les égouts, derrière la tannerie [si !vu:e_entree] -> e_entree
 * La crypte de l'abbaye [si !vu:k_entree] -> k_entree
 * Le clocher [si !vu:s_entree] -> s_entree
@@ -25,7 +27,7 @@ Elle prend sa pelle, une lanterne, deux bols. Vous passez la poterne sans vous r
 Virgule vous accompagne jusqu'au troisième mille, puis s'arrête sur une branche. « Je ne peux pas aller plus loin que là où tu as écrit. » Il te regarde longtemps. « La prochaine fois, peut-être. »
 Derrière vous, très loin, à minuit, un coup de cloche.
 +1 succes deux_lanternes
-! fin fuite Deux lanternes
+* Continuer -> ep_fuite
 
 === e_entree
 titre: Sous la tannerie
@@ -83,7 +85,7 @@ Dedans : une épée courte à la lame mate, deux fioles, et une tablette d'ardoi
 L'ardoise dit : « La fin de son nom, je l'ai noyée avec les miens. ANCE. Que personne ne la repêche qui ne soit prêt à finir la phrase. »
 L'écriture est la même que celle du registre de l'an un. Tu le reconnais à la façon de fermer les boucles.
 +1 echo frag_c
-> Écho gravé : DERNIER FRAGMENT — « ANCE ».
+> Écho gravé : « ANCE ».
 * Suivre le canal plus loin -> e2_quai
 * Remonter à l'air libre -> d_carrefour
 
@@ -178,7 +180,7 @@ L'escalier du clocher fait trente marches vers le haut, puis une porte, puis des
 titre: Face au bronze
 decor: clocher
 Il emplit la cage d'escalier. La tête de bronze se penche, et l'air se met à vibrer : il va sonner, ici, pour toi.
-* L'appeler par son nom [si echo:nom_sonneur] -> s_nom
+* L'appeler par son nom -> s_appel
 * Te battre -> s_combat
 * Battre en retraite -> d_carrefour
 
@@ -214,7 +216,7 @@ decor: clocher
 Au bas de la corde, une chambre ronde. Des milliers de petites clochettes pendent à des fils, chacune muette, chacune étiquetée.
 ?(sonneur_apaise) Mathias en décroche une avec deux doigts immenses et te la tend : elle porte sur son étiquette la fin d'un nom qui n'est celui de personne. « …ANCE. »
 +1 echo frag_c
-> Écho gravé : DERNIER FRAGMENT — « ANCE ».
+> Écho gravé : « ANCE ».
 * Regarder les autres clochettes -> s_chambre
 
 === s_chambre
@@ -227,3 +229,10 @@ Tu en effleures une. Elle tinte, et pendant un battement de cœur tu sais tout d
 +1 var clochette 1
 * Descendre encore, vers le bruit d'horloge -> s2_mecanisme
 * Remonter au jour -> d_carrefour
+
+=== s_appel
+titre: La gorge sèche
+decor: clocher
+L'air vibre déjà. Quel nom ?
+! saisie mathias -> s_nom / s_combat
+* Te taire -> d_carrefour

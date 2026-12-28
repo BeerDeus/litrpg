@@ -31,7 +31,6 @@ article p{margin:0 0 1em;animation:apparait .7s both}
 .choix{display:flex;flex-direction:column;gap:10px;margin-top:1.5em}
 .choix button{text-align:left;padding:.8em 1em;animation:apparait .6s both}
 .choix small,.petit{display:block;font:12px/1.4 system-ui,sans-serif;color:var(--doux)}
-.choix button.savoir{border-color:#4c5590;background:#141524}
 .principal{background:#3a1614;border-color:var(--sang);text-align:center!important}
 .combat{padding:0 16px}
 .intention{border-left:3px solid var(--or);padding:.5em .9em;background:var(--carte);margin:.8em 0;font-style:italic;min-height:3.6em}

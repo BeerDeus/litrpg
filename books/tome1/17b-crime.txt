@@ -1,0 +1,506 @@
+=== cr_reveil
+titre: Le cri de cinq heures
+decor: cabane
+son: feu
++ veilleuse
++ repos
++1 succes second_jour
+Ce n'est pas la cloche qui te réveille. C'est quelqu'un qui court dans la rue en criant une chose que personne, à Vespremont, n'a criée depuis cinquante-trois ans.
+« Un mort ! Il y a un mort ! »
+Ysolde est déjà debout, la pelle à la main par réflexe. Elle s'arrête sur le seuil, et tu vois sur son visage la même stupeur que sur toutes les fenêtres qui s'ouvrent. Des morts, il y en a toutes les semaines. La vieillesse, la toux grise, les chutes. On les enterre, on les pleure. Ce n'est pas de cela qu'on parle.
+« Assassiné, dit le garçon boulanger, hors d'haleine, en s'agrippant au chambranle. Le prévôt. Chez lui. Avec du sang partout, et on se souvient de tout. »
+Virgule s'ébroue sur le dossier de la chaise. « Évidemment, murmure-t-il. Depuis le Pacte, quand on voulait se débarrasser de quelqu'un ici, on payait six sous. Plus personne n'avait besoin de se salir les mains. Quelqu'un n'a pas voulu qu'on l'oublie. Ou n'a pas voulu attendre la nuit. »
+Des bottes claquent au bout de la ruelle. Quatre miliciens et une coiffe noire.
+* Sortir au-devant d'eux -> cr_arrestation
+* Cacher Ysolde dans le cellier et ouvrir seul [jet adresse 8] -> cr_cellier / cr_arrestation
+
+=== cr_cellier
+titre: Sous la trappe
+decor: cabane
++1 xp 20
++1 var lien_ysolde 1
+La trappe se referme sur elle au moment où le premier poing frappe la porte. Tu ouvres en bâillant avec conviction.
+La pique la plus jeune balaie la pièce du regard : deux bols, un lit, un corbeau. Mère Clothilde entre derrière, voit les deux bols, et ne dit rien pendant le temps d'un Pater.
+« Vous lui direz, à la personne qui mange dans le second, que la moitié de la ville est persuadée qu'elle a tué Gaubert. Il l'a attachée hier sur la place. On l'a trouvé ce matin. Les gens aiment les histoires courtes. »
+* « Elle a dormi ici. J'en réponds. » -> cr_marche
+
+=== cr_arrestation
+titre: La coupable toute trouvée
+decor: ville
+« Ysolde Marrec, dit le sergent d'une voix mal assurée, on vous a vue hier attachée sur ordre du prévôt. Ce matin il est froid. Nous avons pensé que... »
+« Que quoi ? » La pelle ne bouge pas. Le sergent recule tout de même.
+Mère Clothilde passe entre eux sans hâte. Elle ne regarde pas la fossoyeuse. Elle te regarde, toi.
+« Elle vient avec moi, dit l'abbesse. Au cellier de l'abbaye, pas à la prévôté. Ce qui est une faveur, croyez-le. La foule n'entre pas chez nous. »
+Ysolde te tend sa pelle avant qu'on lui lie les mains. « Ne la mouille pas, dit-elle. Et ne me regarde pas comme ça. Trouve. »
++1 set ysolde_au_cellier
+* Suivre l'abbesse -> cr_marche
+
+=== cr_marche
+titre: Le marché de la matinée
+decor: chapelle
+son: caveau
+Clothilde marche vite, et parle sans tourner la tête.
+« Je vais être franche, parce que je suis trop fatiguée pour autre chose. J'avais donné l'ordre de murer les descentes avant vêpres. Mes maçons attendent au réfectoire avec leurs truelles. »
+Elle s'arrête sous le porche.
+« Cette ville a tenu cinquante ans parce que personne n'avait de raison de tuer personne. Si les gens découvrent qu'on peut de nouveau mourir de la main d'un voisin, et s'en souvenir, et en vouloir, ce soir il y aura trois couteaux dehors, et demain trente. Il me faut un nom avant vêpres. Un seul. Le bon, de préférence. »
+?(clothilde_sait) « Vous aviez un talent pour lire les colonnes. Il vous en reste peut-être quelque chose. »
+« Trouvez qui a tué Gaubert. En échange, mes maçons dormiront, et la fossoyeuse sortira. Si vous ne trouvez pas, je la livre à la place. La foule la veut. Je n'aimerai pas cela. Je le ferai. »
+> Quête principale suspendue. Enquête ouverte : LE MORT DONT ON SE SOUVIENT.
+> Le Greffe rappelle qu'un nom désigné devant l'abbesse sera traité comme coupable, qu'il le soit ou non.
+* « Montrez-moi le corps. » -> cr_scene
+* « Et si je refuse de vous choisir quelqu'un ? » -> cr_refus_avant
+
+=== cr_refus_avant
+titre: La question
+decor: chapelle
++1 xp 10
+« Alors c'est moi qui choisirai, et vous savez comment je choisis. Vieux, malades, sans famille. » Elle soutient ton regard. « C'est la méthode qu'on m'a enseignée. »
+Elle ne dit pas qui la lui a enseignée. Virgule, sur ton épaule, fixe intensément une gargouille.
+* « Montrez-moi le corps. » -> cr_scene
+
+=== cr_scene
+titre: Le cabinet du prévôt
+decor: prevote
+son: caveau
+Le cabinet sent la cire froide et le fer. Gaubert est assis à son bureau, le front posé sur le bois, comme un homme qui fait un somme au milieu de ses comptes. La flaque sous la chaise dit le contraire.
+Sur le seuil, les miliciens n'osent pas entrer. L'un d'eux répète à voix basse le nom du mort, le prénom, le surnom de l'école, la fois où il a volé des poires. Il n'arrive pas à s'arrêter. Il n'avait jamais eu à porter cela.
+* Examiner le corps [si !vu:cr_corps] -> cr_corps
+* Fouiller le bureau [si !vu:cr_bureau] -> cr_bureau
+* Regarder la fenêtre et le sol [si !vu:cr_fenetre] -> cr_fenetre
+* Tu en as vu assez : commencer les visites [si vu:cr_corps & vu:cr_bureau] -> cr_hub
+
+=== cr_corps
+titre: Le corps
+decor: prevote
++1 xp 15
++1 set i_lame
+Tu relèves la tête du prévôt avec précaution. Une seule blessure, sous l'angle de la mâchoire. Étroite, courte, nette. Pas une dague de soldat, pas un couteau de boucher. Quelque chose de petit, et de très bien affûté.
+Aucune trace de lutte. Ses mains sont à plat. Il connaissait la personne qui s'est penchée sur lui, ou du moins il ne la craignait pas. Il lui montrait peut-être quelque chose sur la page.
+Sa bouche est restée entrouverte, sur une expression de légère contrariété, comme s'il venait de refuser un rabais.
+* Revenir au centre de la pièce -> cr_scene
+
+=== cr_bureau
+titre: Le bureau
+decor: prevote
++1 xp 15
++1 set i_page
+Le carnet à deux colonnes est là, ouvert. Les noms à gauche, les sommes à droite. La dernière feuille a été arrachée d'un geste vif, qui a laissé au ras de la couture une frange de papier.
+Sur la feuille précédente, l'en-tête courait sur deux pages : « LIVRAISONS DE L'HIVER, payées par les fami... ». Le reste est parti avec la feuille.
+Près de l'encrier, une poussière blanche, fine, qui crisse sous le doigt. Tu en mets un peu dans un pli de ta manche.
+?(classe:encrier) Ce n'est pas de la poudre à sécher l'encre. Tu en es certain sans savoir d'où te vient cette certitude : la tienne était grise.
++1 set i_poudre
+* Revenir au centre de la pièce -> cr_scene
+
+=== cr_fenetre
+titre: La fenêtre
+decor: prevote
++1 xp 15
++1 set i_caillou
+La fenêtre est fermée de l'intérieur. La porte, elle, ne l'était pas : on est entré parce qu'il a ouvert.
+Sous la chaise du visiteur, coincé entre deux lattes, un caillou rond, poli par des centaines de mains. Il n'a rien à faire dans un cabinet de prévôt.
+Tu le fais tourner entre tes doigts. Quelqu'un l'a gardé longtemps dans une poche, l'a serré très fort, et l'a oublié là.
+* Revenir au centre de la pièce -> cr_scene
+
+=== cr_hub
+titre: Avant vêpres
+decor: ville
+son: vent
+! aller enquete>=4 -> cr_vepres
++ veilleuse
+Le soleil tient bas sur les toits. La nouvelle court plus vite que toi : on se barricade, on s'observe, et deux voisines qui partagent un four depuis vingt ans viennent de se découvrir un vieux différend.
+?(enquete=0) Les portes ne manquent pas. Le temps, si : vêpres n'attendront pas que tu les aies toutes poussées.
+?(enquete=1) Les ombres tournent autour du puits.
+?(enquete=2) Il est midi passé depuis longtemps.
+?(enquete=3) Le soleil touche les toits. Tu n'en pousseras plus beaucoup.
+?(ysolde_au_cellier) La pelle d'Ysolde pèse sur ton épaule. Tu la changes de côté.
+* La forge : Ferrail s'est disputé avec le mort [si !vu:cr_forge] -> cr_forge
+* La tannerie : Gédéon avait payé le prévôt [si !vu:cr_tan] -> cr_tan
+* L'auberge : Hersende a juré de le tuer [si !vu:cr_aub] -> cr_aub
+* L'école : la rue Basse donne sous ses fenêtres [si !vu:cr_ecole] -> cr_ecole
+* Les archives : Anselme reconnaît n'importe quelle odeur [si !vu:cr_ans] -> cr_ans
+* Le poste de la milice : quelqu'un était de garde [si !vu:cr_mil] -> cr_mil
+
+=== cr_forge
+titre: Le marteau et la lame
+decor: forge
+son: feu
++ var enquete 1
+Ferrail ne lève pas les yeux de son ouvrage. « Oui, je lui ai dit que je lui ouvrirais le crâne. Devant témoins. Hier soir, après la place. »
+Il plonge le fer dans le bac, attend que la vapeur retombe.
+« Regardez-moi. Est-ce que j'ai l'air d'un homme qui fait un petit trou propre ? Quand je casse quelque chose, ça se voit de la rue. »
+* Lui décrire la blessure [si i_lame] -> cr_forge_lame
+* Lui montrer le caillou [si i_caillou] -> cr_forge_caillou
+* Insister : où était-il cette nuit ? -> cr_forge_alibi
+
+=== cr_forge_lame
+titre: Ce qu'il affûte
+decor: forge
++1 xp 25
++1 set i_canif
+Le marteau reste suspendu. Ferrail te fait mimer la largeur avec deux doigts, puis la profondeur.
+« Ça, c'est un canif à tailler. Lame d'un pouce et demi. On s'en sert pour les plumes, pour les craies, pour gratter. Ça vaut rien pour se battre. Faut être tout près, et faut que l'autre regarde ailleurs. »
+Il réfléchit. « J'en ai repassé trois depuis l'automne. Un pour l'aveugle des archives, qui se coupe avec. Un pour Gédéon, qui gratte ses peaux. Et un pour la maîtresse d'école. Celui-là, elle me l'a rapporté deux fois. Elle disait qu'il n'était jamais assez fin. »
+* Retourner en ville -> cr_hub
+
+=== cr_forge_caillou
+titre: Le caillou
+decor: forge
++1 xp 15
++1 set i_comptine
+Il prend le caillou entre son pouce et son index, où il disparaît presque.
+« Tib en avait un comme ça. Pas le même. C'est pour leur jeu, celui de la Cloche. La maîtresse le leur confisque, et ils en trouvent un autre. » Il te le rend. « Elle doit en avoir un plein tiroir, depuis le temps. »
+* Retourner en ville -> cr_hub
+
+=== cr_forge_alibi
+titre: La nuit du forgeron
+decor: forge
++1 xp 15
+« Ici. Avec le gamin. » Le garçon hoche la tête depuis le tas de charbon. « J'ai pas fermé l'œil. Depuis l'autre nuit, je le ferme plus. Si vous croyez que j'irais le laisser seul une heure pour aller piquer un gros homme, vous avez rien compris. »
+Tib confirme qu'il a compté les ronflements : zéro.
+* Retourner en ville -> cr_hub
+
+=== cr_tan
+titre: La cour aux cuves
+decor: egouts
+son: goutte
++ var enquete 1
+Gédéon est assis parmi ses peaux, les mains pendantes. Il n'a pas allumé sous les cuves. Autour de l'une d'elles, le pavé est blanc de chaux.
+« Vous venez me chercher, dit-il. Normal. J'avais six sous à lui reprendre. »
+* Comparer la chaux à la poudre du bureau [si i_poudre] -> cr_tan_chaux
+* Lui demander où il a passé la nuit -> cr_tan_alibi
+* Regarder ses mains -> cr_tan_mains
+
+=== cr_tan_chaux
+titre: Ce qui brûle
+decor: egouts
++1 xp 25
++1 set i_craie
+Tu frottes une pincée de ta manche entre deux doigts mouillés, puis une pincée prise au pavé. La chaux de la tannerie chauffe aussitôt et te pique la peau.
+L'autre reste froide, douce, et fait une pâte lisse. Ce n'est pas de la chaux. Ce n'est pas de la farine non plus, qui collerait.
+C'est de la craie.
+* Lui demander encore sa nuit -> cr_tan_alibi
+* Retourner en ville -> cr_hub
+
+=== cr_tan_alibi
+titre: La voix cassée
+decor: egouts
++1 xp 15
+?(aveu_tanneur) Il ouvre la bouche, et il n'en sort qu'un filet de râle. Toute la nuit sous la fenêtre de la forge, à répéter le nom du petit. Trois voisins lui ont jeté de l'eau. Ils s'en souviennent très bien, et le maudissent volontiers.
+?(!aveu_tanneur) « Ici, tout seul. Personne vous le dira, parce que personne vient. » Il regarde ses peaux. « J'ai pensé à y aller, chez Gaubert. J'ai mis mes sabots. Je les ai enlevés. »
+Il ajoute, sans qu'on lui demande : « Si je l'avais fait, j'aurais laissé des traces de tan sur tout. Je peux rien toucher sans le teindre. Demandez à ma femme. » Il s'interrompt. « J'ai pas de femme. »
+* Retourner en ville -> cr_hub
+
+=== cr_tan_mains
+titre: Brun jusqu'au coude
+decor: egouts
++1 xp 15
+Ses mains teignent tout : le banc, ta manche, le gobelet qu'il te tend. Il y a des empreintes brunes sur chaque poignée de porte de la cour.
+Dans le cabinet du prévôt, le papier était blanc.
+* Lui demander encore sa nuit -> cr_tan_alibi
+* Retourner en ville -> cr_hub
+
+=== cr_aub
+titre: Le Pendu, portes closes
+decor: taverne
+son: taverne
++ var enquete 1
+Hersende a barré la porte et sorti le meilleur alcool, qu'elle boit seule. Elle te fait entrer par la cuisine.
+« Je l'ai dit, oui. Devant toute la place, quand j'ai compris qu'il vendait des gens. J'ai dit que je le saignerais comme un goret. » Elle pousse un verre vers toi. « Je le pense encore. Ça m'embête qu'on m'ait devancée. »
+Près de l'âtre, le vieux Jeannot fait semblant de dormir.
+* Réveiller Jeannot -> cr_aub_jeannot
+* L'interroger sur la poudre blanche et son pétrin [si i_poudre] -> cr_aub_farine
+* Lui demander pourquoi elle haïssait tant Gaubert -> cr_aub_motif
+
+=== cr_aub_jeannot
+titre: Les oreilles de Jeannot
+decor: taverne
++1 xp 25
++1 set i_voix
+« Je dors pas, je réfléchis. » Il ouvre un œil. « Deux heures après la cloche, je pissais contre le mur d'en face. Une femme est passée, une lanterne basse. Jupe grise. Elle chantonnait. »
+Il essaie l'air d'une voix de crécelle. Trois notes montent, deux descendent.
+?(echo:regle_cloche) Tu reconnais la comptine avant qu'il ait fini. Tant qu'on me nomme, je ne pars pas.
+?(!echo:regle_cloche) « Un truc de gosses, dit Hersende en fronçant les sourcils. Ça s'entend rue Basse toute la journée. »
+« Elle marchait droit, ajoute Jeannot. Comme quelqu'un qui sait l'heure. »
+* Retourner en ville -> cr_hub
+
+=== cr_aub_farine
+titre: La farine
+decor: taverne
++1 xp 15
+Elle te plonge la main dans le sac sans un mot. La farine de seigle est grise, grasse, et colle au doigt humide.
+« J'ai pas boulangé depuis trois jours, de toute façon. Regardez mon four. »
+Il est froid comme une tombe.
+* Réveiller Jeannot [si !vu:cr_aub_jeannot] -> cr_aub_jeannot
+* Retourner en ville -> cr_hub
+
+=== cr_aub_motif
+titre: La page d'avant
+decor: taverne
++1 xp 15
++1 set sait_motif_hersende
+« Sa femme de ménage m'a porté une feuille du carnet, il y a une semaine. Elle savait pas lire. Il y avait mon écriture à moi dedans : un reçu. Huit sous. » Sa voix se casse. « J'ai payé quelqu'un à la cloche, moi. Je sais pas qui. Je sais qu'il y a un tabouret vide et que c'est ma main qui l'a vidé, ou qu'on m'a volé ma main pour le faire. »
+Elle vide son verre. « Alors oui. J'avais de quoi le tuer. J'ai pas eu le courage. »
+* Réveiller Jeannot [si !vu:cr_aub_jeannot] -> cr_aub_jeannot
+* Retourner en ville -> cr_hub
+
+=== cr_ecole
+titre: La classe du matin
+decor: ecole
+son: feu
++ var enquete 1
+Perrine fait la classe comme tous les jours. Sa robe grise est propre, repassée, et ses cheveux tirés si fort qu'ils lui relèvent les sourcils.
+« Un meurtre, dit-elle sans baisser la voix devant les enfants. Oui, on m'a dit. Je n'ai pas entendu. J'ai le sommeil profond depuis peu. »
+Sur le mur, la liste à la craie. Ce matin, il n'y a plus une seule trace d'éponge. Sept prénoms neufs y sont écrits, chacun avec son nom de famille, d'une main appliquée.
+* Lui demander d'où viennent ces sept noms -> cr_ecole_noms
+* Regarder son bureau pendant qu'elle fait réciter -> cr_ecole_bureau
+* Interroger les enfants -> cr_ecole_enfants
+
+=== cr_ecole_noms
+titre: Sept
+decor: ecole
++1 xp 30
++1 set i_noms
+Elle regarde le mur longuement, avec une tendresse qui fait peur.
+« Je me suis réveillée en les sachant. » Elle pose la craie, puis la reprend. « N'est-ce pas merveilleux ? Des mois que je cherche, et ce matin, d'un coup, les familles, les âges, qui était gaucher. »
+Personne ne se réveille en sachant le nom d'un rayé. On ne peut que le lire quelque part.
+* Retourner en ville -> cr_hub
+
+=== cr_ecole_bureau
+titre: Le tiroir
+decor: ecole
++1 xp 30
++1 set i_canif
++1 set i_comptine
+Un tiroir entrouvert. Des cailloux ronds, une vingtaine, rangés par taille. À côté, un canif à tailler les craies, à lame très fine, lavé de frais : le manche de bois est encore sombre d'eau.
+Une place vide dans la rangée des cailloux, à l'avant.
+Perrine referme le tiroir de la hanche, sans interrompre la table de sept.
+* Retourner en ville -> cr_hub
+
+=== cr_ecole_enfants
+titre: Ce que disent les petits
+decor: ecole
++1 xp 20
++1 set i_voix
+La petite aux nattes défaites t'examine avec gravité.
+« Maîtresse a chanté cette nuit, dit-elle. Ma chambre est à côté. Elle chantait la Cloche en entier, même le couplet qu'on a pas le droit. Et après elle a pleuré, et après elle a ri, et après elle a lavé quelque chose très longtemps. »
+« Ma petite a beaucoup d'imagination », dit Perrine depuis le tableau, sans se retourner.
+* Retourner en ville -> cr_hub
+
+=== cr_ans
+titre: Le nez d'Anselme
+decor: archives
+son: feu
++ var enquete 1
+Anselme t'attend. Il a fait chauffer de l'eau, ce qui chez lui est un signe d'agitation extrême.
+« On m'a porté la chemise du mort. On me porte toujours les chemises. » Il la tient à bout de bras. « Vous voulez l'odeur, ou les conclusions ? »
+* Les odeurs -> cr_ans_odeur
+* « Que sait un homme qui arrache une page ? » [si i_page] -> cr_ans_page
+* « Vous étiez son clerc. Le clerc de l'autre. » [si echo:souvenir] -> cr_ans_clerc
+
+=== cr_ans_odeur
+titre: Lait, savon, craie
+decor: archives
++1 xp 25
++1 set i_craie
+Il enfouit son nez dans le col et ferme des yeux qui ne voient rien.
+« Lui : oignon, cire à cacheter, peur ancienne. Ensuite quelqu'un d'autre, à l'épaule. Du savon noir, beaucoup. Du lait chaud. Et de la craie, incrustée, de celle qu'on ne fait jamais tout à fait partir des ongles. »
+Il repose la chemise. « J'ai connu cette odeur sur un seul métier. »
+Il refuse de dire lequel. « Je ne veux pas être celui qui nomme. J'ai assez vu où cela mène. »
+* Retourner en ville -> cr_hub
+
+=== cr_ans_page
+titre: Le papier ne brûle pas
+decor: archives
++1 xp 25
++1 set i_noms
+« Une page de compte ? Il la garde. Toujours. Le papier de greffe brûle très mal, et ce qu'il y a dessus est trop précieux. »
+Il classe un feuillet, le déclasse. « S'il y avait là des noms que la cloche a pris, la personne qui les lit les récupère un moment. Elle se souvient. Elle les dit, elle les écrit partout. Elle ne peut pas s'en empêcher : on ne retrouve pas quelqu'un pour le cacher aussitôt. »
+Il tourne vers toi ses yeux laiteux. « Cherchez qui se souvient trop bien ce matin. »
+* Retourner en ville -> cr_hub
+
+=== cr_ans_clerc
+titre: L'enfant aux engelures
+decor: archives
++1 xp 40
+Ses mains s'immobilisent.
+« Vous vous rappelez mes engelures. » Sa gorge travaille longtemps. « Soixante-deux ans, et la seule personne qui se rappelle que j'ai eu neuf ans, c'est celui qui m'a appris à tenir les colonnes. »
+Il se mouche dans un acte de propriété. « Je vais vous dire ce que je sais, maître. C'est la maîtresse d'école. J'ai senti sa craie sur la chemise. Je voulais la protéger : elle pleure chaque fois qu'elle passe devant ma porte, et elle ne sait pas pourquoi. »
++1 set i_noms
++1 set i_craie
+* Retourner en ville -> cr_hub
+
+=== cr_mil
+titre: Le poste de garde
+decor: prevote
+son: vent
++ var enquete 1
+Le milicien de garde s'appelle Colin. C'est le garçon à la pique trop grande. Sans son chef, il a l'air d'avoir quinze ans et de le savoir.
+« J'ai pas dormi, ment-il. Enfin, pas tout le temps. »
+* Le rassurer et le laisser parler [jet esprit 8] -> cr_mil_parle / cr_mil_ferme
+* Lui offrir de quoi boire [prix 2] -> cr_mil_parle
+* Le secouer un peu -> cr_mil_secoue
+
+=== cr_mil_parle
+titre: La lanterne qui comptait
+decor: prevote
++1 xp 25
++1 set i_voix
++1 set i_noms
+« J'ai vu une lanterne. Basse, comme portée par quelqu'un qui regarde ses pieds. Elle est ressortie de chez le prévôt, et elle comptait. »
+Il déglutit. « Une voix de femme. Un, deux, trois. Des prénoms avec. Comme un appel, vous voyez ? Jusqu'à sept. Et après elle recommençait depuis le début, pour être sûre. »
+* Retourner en ville -> cr_hub
+
+=== cr_mil_secoue
+titre: Sous la pique
+decor: prevote
++1 xp 10
+Il lâche la pique, se protège le visage, et avoue en bloc qu'il dormait, qu'il a volé deux saucisses, et qu'il a aperçu en se réveillant « une jupe grise au coin de la rue ».
+C'est tout ce que tu en tireras. Il pleure.
++1 set i_voix
+* Retourner en ville -> cr_hub
+
+=== cr_mil_ferme
+titre: Bouche cousue
+decor: prevote
+Il se raidit, récite le règlement, et te ferme au nez le volet du poste.
+* Retourner en ville -> cr_hub
+
+=== cr_vepres
+titre: Vêpres
+decor: chapelle
+son: cloche
++ veilleuse
+La petite cloche des vêpres, celle qui ne prend personne, tinte à l'abbaye. Mère Clothilde t'attend au premier rang, les maçons debout derrière elle, et dehors la rumeur d'une foule.
+Tu as quelques minutes pour mettre tes pensées en ordre.
+?(i_lame) La blessure : étroite et courte, faite de près, sur un homme qui ne se méfiait pas.
+?(i_canif) La lame : un canif à tailler, très fin.
+?(i_page) La page : arrachée. Des livraisons de l'hiver, payées par les familles.
+?(i_craie) La poussière : de la craie.
+?(i_poudre & !i_craie) La poussière : blanche, fine. Chaux, farine, craie, sel ? Tu n'as pas tranché.
+?(i_caillou) Le caillou poli, resté entre deux lattes.
+?(i_comptine) Les cailloux de cette sorte servent à un jeu d'enfants.
+?(i_voix) La nuit : une femme, une lanterne basse, une chanson.
+?(i_noms) La mémoire : quelqu'un, ce matin, se souvient de noms que nul ne devrait savoir.
+« Un nom », dit l'abbesse.
+* « Ferrail, le forgeron. » -> cr_acc_ferrail
+* « Gédéon, le tanneur. » -> cr_acc_gedeon
+* « Hersende, l'aubergiste. » -> cr_acc_hersende
+* « Perrine, l'institutrice. » -> cr_acc_perrine
+* « Moi. C'est moi qui ai inventé ce commerce. » [si echo:vrai_nom | echo:ecriture] -> cr_acc_moi
+* « Je ne vous donnerai personne. » -> cr_acc_refus
+
+=== cr_acc_ferrail
+titre: Le forgeron
+decor: forge
++ xp 10
++1 set innocent_condamne
++1 set ferrail_pris
+Les maçons deviennent gendarmes. Ferrail ne se débat pas. Il pose son marteau, attache le tablier du gamin au clou, et dit seulement : « Qui va lui faire sa soupe ? »
+Tib te regarde. Il ne pleure pas. Il te regarde jusqu'à ce que tu détournes les yeux, et encore après.
+« Soit, dit Clothilde. La ville a son coupable. Je ne vous demande pas si c'est le vrai. Ne me le demandez pas non plus. »
+* Quitter la place -> cr_apres
+
+=== cr_acc_gedeon
+titre: Le tanneur
+decor: egouts
++ xp 10
++1 set innocent_condamne
++1 set gedeon_pris
+Gédéon écoute son nom et hoche la tête, longuement, comme s'il attendait cela depuis six sous.
+« C'est juste, dit-il. Pas pour celui-là. Pour l'autre affaire. » Il tend ses mains brunes avant qu'on les lui demande.
+En partant, il laisse sur chaque chose qu'il touche une empreinte qu'il n'y avait nulle part dans le cabinet du mort. Tu es le seul à le remarquer.
+* Quitter la place -> cr_apres
+
+=== cr_acc_hersende
+titre: L'aubergiste
+decor: taverne
++ xp 10
++1 set innocent_condamne
++1 set hersende_prise
+Hersende rit d'abord. Puis elle voit que personne ne rit, et elle décroche de sa ceinture la clé de la cave.
+« Donnez à boire à Jeannot, dit-elle, il se sert trop. » À la porte, elle se retourne vers les crochets. « Et laissez la sixième chope où elle est. »
+* Quitter la place -> cr_apres
+
+=== cr_acc_perrine
+titre: L'appel
+decor: ecole
+son: feu
++1 xp 60
++1 succes limier
+Tu ne le dis pas devant la foule. Tu demandes à l'abbesse de venir avec toi, seule, rue Basse.
+Les enfants sont partis. Perrine est assise sur l'un de leurs petits bancs, les genoux remontés, la page sur les genoux. Elle ne la cache pas.
+« Six sous pour un aîné, lit-elle d'une voix d'institutrice. Quatre pour un cadet. Il faisait des prix de gros aux familles nombreuses. J'en avais seize. Des pères endettés, des mères à bout, un oncle qui voulait la maison. »
+Elle lève les yeux. « Je suis allée le voir pour lui demander s'il savait ce qu'il faisait. Il m'a proposé de racheter les prochains, au même tarif. Il m'a tendu la plume. J'avais mon canif dans la poche. »
+Puis elle récite les sept noms, et recommence, et l'abbesse se met à pleurer à la troisième fois.
+* « Elle répondra de ce meurtre. » -> cr_p_livre
+* « Disons qu'il s'est donné la mort. » [jet esprit 9] -> cr_p_mensonge / cr_p_livre
+* « Laissez-la partir cette nuit, avec la page. » -> cr_p_fuite
+
+=== cr_p_livre
+titre: La justice
+decor: chapelle
++1 xp 20
++1 set perrine_livree
+Elle se lève, époussette sa jupe, essuie le tableau, puis se ravise et récrit les sept noms avant de sortir.
+« Que quelqu'un fasse l'appel demain, dit-elle à l'abbesse. Tous. À voix haute. C'est la seule chose. »
+Clothilde promet. Elle a l'air de quelqu'un qui tiendra parole et qui le regrettera chaque matin.
+* Quitter l'école -> cr_apres
+
+=== cr_p_mensonge
+titre: Un arrangement avec le mort
+decor: prevote
++1 xp 40
++1 set perrine_couverte
+Tu construis l'histoire devant l'abbesse : les remords, le carnet, la main qui tremble, le canif pris à un élève confisqueur. Tu la construis très bien. Trop bien. Tu as dû, autrefois, rédiger beaucoup de choses qui arrangeaient.
+Clothilde sait. Elle te laisse aller au bout.
+« Il se sera donc repenti, conclut-elle. Cela fera plaisir à sa mère. » Elle se tourne vers Perrine. « Vous ferez la classe. Vous la ferez jusqu'à votre mort. »
+* Quitter l'école -> cr_apres
+
+=== cr_p_fuite
+titre: La route de nuit
+decor: route
+son: vent
++1 xp 30
++1 set perrine_enfuie
+Clothilde te regarde comme on regarde une addition fausse. « Et que dirai-je à la foule ? » « Que vous cherchez. »
+À la poterne, Perrine s'arrête, sa lanterne basse. « Je les réciterai en marchant, dit-elle. Comme ça, quoi qu'il arrive ici, ils seront quelque part. »
+Elle s'éloigne en comptant. Tu l'entends très longtemps.
+* Rentrer en ville -> cr_apres
+
+=== cr_acc_moi
+titre: Coupable
+decor: chapelle
++1 xp 50
++1 set aveu_public
++1 succes aveu
+Tu le dis devant tous : le commerce de Gaubert n'était possible que parce que quelqu'un, un jour, a admis qu'un nom se dépensait.
+Clothilde ferme les yeux. « On ne peut pas condamner quelqu'un qui n'a pas de ligne, dit-elle enfin, très bas. Il n'y a nulle part où écrire la sentence. Et vous le savez. »
+Puis, plus haut, à la foule : « L'enquête est close. Le coupable est hors d'atteinte. »
+C'est rigoureusement exact. Cela ne calme personne, mais cela les occupe.
+* Quitter la place -> cr_apres
+
+=== cr_acc_refus
+titre: Personne
+decor: chapelle
++1 xp 25
++1 set refus_nom
+Le silence s'installe. Les maçons regardent leurs truelles.
+« Vous savez ce que cela coûte », dit l'abbesse.
+« Je sais ce que coûte l'autre méthode. »
+Elle t'étudie longtemps. Puis elle sort le registre de poche qu'elle porte à la ceinture, le contemple, et le range sans l'ouvrir. « Alors reprenez votre fossoyeuse. Vous en aurez besoin en bas. Mais si vous remontez sans mieux qu'un nom, c'est le sien que j'écrirai. »
+* Quitter la chapelle -> cr_apres
+
+=== cr_apres
+titre: Ce qui reste
+decor: ville
+son: vent
++ veilleuse
++ repos
+?(ysolde_au_cellier & !refus_nom) Les verrous du cellier claquent. Ysolde sort en clignant des yeux, reprend sa pelle sans un merci, vérifie le manche, puis te serre le bras à te faire mal.
+?(ysolde_au_cellier & refus_nom) Par le soupirail du cellier, une main couverte de terre sort et attrape ta cheville. « Ne te presse pas pour moi, dit Ysolde dans l'ombre. Fais-le bien. » Une heure plus tard, une sœur compatissante, ou distraite, laisse la porte ouverte.
+?(!ysolde_au_cellier) Ysolde sort du cellier par la trappe, couverte de toiles d'araignée. « J'ai tout entendu par le soupirail de la rue, dit-elle. On parle beaucoup, dehors. »
+?(innocent_condamne) La foule se disperse, soulagée. Tu marches à contre-courant.
+?(perrine_livree | perrine_couverte | perrine_enfuie) Sur le mur de l'école, visible depuis la rue, quelqu'un d'une petite main a recopié sept noms.
+Les maçons rangent leurs truelles. L'abbesse tient parole, au moins sur ce point.
+?(ysolde_au_cellier) Ysolde sort du cellier en clignant des yeux, reprend sa pelle, et l'inspecte sur toute sa longueur avant de te dire bonjour. Tu n'as plus qu'à te procurer de la lumière.
+* Préparer la descente -> h2_huile

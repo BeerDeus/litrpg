@@ -6,7 +6,7 @@ La porte s'ouvre sur un couloir tapissé de feuillets. Au milieu du couloir, ta 
 La cire. L'odeur exacte de la cire. Le sol bascule de cinquante-trois ans.
 > Souvenir sous scellés. Ouverture involontaire.
 * Te laisser tomber dedans -> m_un
-* Serrer les dents et avancer [jet vigueur 10] -> z_clothilde / m_un
+* Serrer les dents et avancer [jet vigueur 10] -> tr_entree / m_un
 
 === m_un
 titre: La première année
@@ -54,4 +54,4 @@ decor: scriptorium
 Tu es à genoux dans le couloir, le front contre la pierre. Virgule te tire les cheveux jusqu'à ce que tu répondes.
 « Alors ? » dit-il. Puis, voyant ton visage : « Ah. »
 Quelle que soit la réponse que tu as donnée là-bas, au matin le soleil brillait un peu, et il te manquait quelqu'un sans que tu saches qui.
-* Te relever et entrer -> z_clothilde
+* Te relever et entrer -> tr_entree

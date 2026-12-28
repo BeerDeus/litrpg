@@ -26,7 +26,7 @@ Minuit. La cloche sonne.
 Un seul coup, mais il dure. Les flammes se couchent toutes dans la même direction. La porte, fermée à double tour, n'a pas bougé, et pourtant il y a quelqu'un dans la pièce : un long scribe noir au visage de papier, avec des traits d'encre à la place des yeux. Il tient une plume. Il se penche sur l'enfant.
 Ferrail se lève, cherche autour de lui, et son regard passe deux fois sur son apprenti sans s'y arrêter.
 « Qu'est-ce que je fais debout, moi ? » murmure-t-il.
-* Hurler le nom du garçon, et ne plus t'arrêter [si echo:regle_cloche] -> n_forge_nom
+* Hurler le nom du garçon, et ne plus t'arrêter -> n_cri
 * T'interposer, l'arme à la main -> n_forge_combat
 
 === n_forge_nom
@@ -64,7 +64,7 @@ decor: nuit
 son: cloche
 La porte de la tour est entrouverte. À minuit, la corde descend toute seule de dix pieds, puis quelque chose de très grand la saisit.
 * Te glisser à l'intérieur pour voir [jet adresse 8] -> n_vu / n_surpris
-* L'appeler par son nom [si echo:nom_sonneur] -> n_mathias
+* L'appeler par son nom -> n_appel
 
 === n_vu
 titre: Le Sonneur
@@ -98,7 +98,7 @@ Il reste immobile si longtemps que ton cou s'engourdit. Puis il lâche la corde.
 Il ouvre l'une de ses mains. Dans la paume, à peine lisible, une inscription au fer : la fin de quelque chose.
 « …ANCE. »
 +1 echo frag_c
-> Écho gravé : DERNIER FRAGMENT — « ANCE ».
+> Écho gravé : « ANCE ».
 * Rester près de lui jusqu'au jour -> j_matin
 
 === n_ysolde
@@ -142,3 +142,29 @@ Virgule se pose sur le puits condamné. La goutte d'encre à son bec est plus gr
 > Quête mise à jour : DESCENDRE SOUS VESPREMONT.
 +1 xp 30
 * Des cris montent de la grand-place -> r_proces
+
+=== n_appel
+titre: La gorge sèche
+decor: clocher
+La corde descend. Tu ouvres la bouche. Quel nom ?
+! saisie mathias -> n_mathias / n_faux
+* Te taire -> n_vu
+
+=== n_faux
+titre: Personne
+decor: clocher
+Le mot tombe à côté. La corde n'hésite même pas.
+* Te glisser à l'intérieur pour voir [jet adresse 8] -> n_vu / n_surpris
+
+=== n_cri
+titre: Vite
+decor: forge
+Le scribe se penche. Tu gonfles ta poitrine. Comment s'appelle ce gamin ?
+! saisie tib|thibaut -> n_forge_nom / n_forge_faux
+* Te taire -> n_forge_combat
+
+=== n_forge_faux
+titre: Un autre nom
+decor: forge
+Tu cries un nom qui n'est celui de personne ici. Le scribe ne lève même pas la tête.
+* T'interposer, l'arme à la main -> n_forge_combat

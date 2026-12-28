@@ -9,7 +9,6 @@ Sous les égouts, sous la crypte, sous les racines du clocher, il y a une porte 
 ?(aude_reveil) Du fer sonne quelque part dans l'escalier, au-dessus, et cela se rapproche.
 ?(lien_ysolde>=1 & lien_ysolde<3) Sur la marche, un bol de soupe encore tiède, couvert d'un linge. Pas de mot.
 > Vous approchez du Registre. Toute décision prise au-delà de cette porte est opposable.
-?(echo:frag_a & echo:frag_b & echo:frag_c) Trois fragments tournent dans ta tête et cherchent leur ordre. Le doute, puis le milieu, puis la fin.
 * T'asseoir un moment avant d'entrer [si !vu:t_table] -> t_table
 * Attendre ce bruit de fer [si aude_reveil & !vu:q_garde] -> q_garde
 * Entrer -> m_seuil
@@ -84,15 +83,22 @@ Le Registre est ouvert. La plume est dans ta main, et ta main sait très bien qu
 ?(echo:souvenir) La page de l'an un et celle de ce soir se ressemblent. Cette fois, tu sais ce que tu fais.
 * Écrire un nom pour ce soir. Que le soleil tienne. -> f_greffier
 * Déchirer le Registre. -> f_longuenuit
-* Écrire ton propre nom, en entier, et avec lui tout ce que tu as été [si echo:vrai_nom] -> f_derniere
-* Écrire SON nom, à elle, et le rayer [si echo:frag_a & echo:frag_b & echo:frag_c] -> z_nom
+* Écrire ton propre nom, en entier, et avec lui tout ce que tu as été -> z_moi
+* Écrire SON nom, à elle, et le rayer -> z_nom
 * Monter prendre la corde du Sonneur : sonner ta propre cendre [si cendre>=4] -> f_cloche
 
 === z_nom
-titre: Les trois morceaux
+titre: Son nom
 decor: gouffre
-Le doute. Le milieu. La fin. Tu poses la pointe sur le parchemin. Tu n'auras qu'une chance : un nom mal écrit appelle celui qui l'écrit.
+Tu poses la pointe sur le parchemin. Tu n'auras qu'une chance : un nom mal écrit appelle celui qui l'écrit.
 ! saisie oubliance -> f_aube / z_faux_nom
+* Lever la plume, et réfléchir à un autre choix -> z_registre
+
+=== z_moi
+titre: Ton nom
+decor: gouffre
+La plume attend. Personne ne te soufflera. Ce qu'on raye doit être écrit sans une faute, et de mémoire.
+! saisie aldren vauclair|aldren -> f_derniere / z_faux_nom
 * Lever la plume, et réfléchir à un autre choix -> z_registre
 
 === z_faux_nom
@@ -109,7 +115,7 @@ Là-haut, le soleil reprend une nuance de rouge. Demain il y aura des marchés, 
 Tu t'assieds au lutrin. Ta main ne tremble pas. C'est cela, surtout, que Virgule regarde avant de s'envoler sans rien dire.
 Cette fois, tu as laissé exprès une page vierge au début du registre. Pour le jour où tu auras besoin de t'oublier encore.
 +1 succes plume
-! fin greffier Le Greffier
+* Continuer -> ep_greffier
 
 === f_longuenuit
 titre: La Longue Nuit
@@ -121,7 +127,7 @@ Puis le soleil s'éteint.
 Il fait très noir. Très froid. Une première lanterne s'allume, puis cent. Personne ne sait combien de temps on peut tenir ainsi. On va essayer, en se comptant chaque matin.
 ?(lien_ysolde>=3) Ysolde grave sur un mur neuf, et cette fois elle prend son temps pour chaque lettre.
 +1 succes nuit
-! fin nuit La Longue Nuit
+* Continuer -> ep_nuit
 
 === f_derniere
 titre: La dernière ligne
@@ -133,7 +139,7 @@ Tu tires le trait.
 Le matin suivant, le soleil est jaune. Les gens sortent sur le pas des portes en se protégeant les yeux. Personne ne sait qui remercier.
 Sur le bord du puits, un gros corbeau refuse obstinément de s'en aller, et répète à qui veut l'entendre un nom que personne ne parvient à retenir.
 +1 succes sacrifice
-! fin ligne La Dernière Ligne
+* Continuer -> ep_ligne
 
 === f_aube
 titre: Ce qui s'oublie
@@ -144,14 +150,15 @@ La bouche se fige. Pour la première fois depuis qu'il y a des bouches, quelqu'u
 Tu tires le trait lentement, jusqu'au bout.
 Il n'y a pas de cri. Seulement, tout à coup, tout le monde se souvient. De tout. C'est terrible, pendant des heures. Puis, vers ce qu'il faut bien appeler l'aurore, le ciel fait une chose que personne de moins de soixante ans n'a jamais vue : il change de couleur.
 ?(lien_ysolde>=3 & obj:soulier) Ysolde est assise sur la margelle, le soulier sur les genoux. Elle pleure et elle regarde le soleil, sans choisir. Une petite clochette tinte quelque part, ou bien c'est le vent.
-?(preuve_prevot) Le prévôt Gaubert, qu'on a soudain beaucoup de raisons de chercher, n'est déjà plus en ville.
+?(innocent_condamne) Quelque part à l'abbaye, une porte reste fermée, avec derrière quelqu'un qui se souvient maintenant très bien de ce qu'il n'a pas fait.
 ?(aude_reveil) Aude a relevé sa visière. Elle regarde le ciel, puis toi. « Aude de Malecombe, dit-elle en s'inclinant. Voilà ce qu'on disait devant. »
 ?(chope_sauve) Au Pendu Sobre, un gros homme qu'on n'attendait plus réclame sa chope et imite le prévôt.
 ?(vu_lison) Des pas inégaux remontent l'escalier de la tannerie, puis d'autres, puis des milliers. Le premier visiteur du matin, chez la fossoyeuse, a quatre ans et deux souliers.
-?(tib_sauve) Devant la forge, un garçon au nez noir explique au forgeron que la lumière fait éternuer.
+?(tib_sauve & ferrail_pris) Devant la forge fermée, un garçon au nez noir éternue au soleil et cherche des yeux quelqu'un à qui l'expliquer.
+?(tib_sauve & !ferrail_pris) Devant la forge, un garçon au nez noir explique au forgeron que la lumière fait éternuer.
 Virgule tousse, longuement, et crache une dernière virgule. « Et maintenant, dit-il, maintenant que je peux tout te dire… » Il réfléchit. « Non. Demain. Il y aura un demain. »
 +1 succes aube
-! fin aube L'Aube
+* Continuer -> ep_aube
 
 === f_cloche
 titre: La neuvième cloche
@@ -162,7 +169,7 @@ Tu montes à la corde. Tu n'y inscris personne. Tu sonnes, et ce qui descend ver
 Demain tu sonneras encore. Il te faudra mourir, parfois, pour faire provision. Il y a des veilleuses pour cela.
 Personne à Vespremont ne disparaît plus. La nuit, on entend la cloche, et les enfants disent que c'est le vieux Cendreux qui veille.
 +1 succes cendreux
-! fin cloche La Neuvième Cloche
+* Continuer -> ep_cloche
 
 === z_agnes
 titre: Le lit de trop

@@ -11,13 +11,19 @@
   "15-nuit.txt",
   "16-nuits.txt",
   "17-proces.txt",
+  "17b-crime.txt",
   "18-hameau.txt",
+  "19-halte.txt",
   "20-dessous.txt",
   "22-profondeurs.txt",
   "23-memoire.txt",
   "28-souvenir.txt",
+  "28b-tribunal.txt",
   "29-veille.txt",
-  "30-fin.txt"
+  "30-fin.txt",
+  "40-annexes-ville.txt",
+  "41-annexes-suite.txt",
+  "31-epilogues.txt"
  ],
  "classes": {
   "lame": {
@@ -85,6 +91,22 @@
   "croix": {
    "nom": "Croix de buis",
    "d": "Pour une femme qui a un lit de trop."
+  },
+  "medaillon": {
+   "nom": "Médaillon de Lubin",
+   "d": "Encore tiède."
+  },
+  "jambon": {
+   "nom": "Le Jambon",
+   "d": "Il a connu plusieurs concours."
+  },
+  "sacoche": {
+   "nom": "Sacoche du facteur",
+   "d": "Des lettres sans destinataire."
+  },
+  "anneau": {
+   "nom": "Anneau de fer noir",
+   "d": "Il bourdonne. PV max +6."
   }
  },
  "codex": {
@@ -253,6 +275,42 @@
   "saintorme": {
    "t": "Trente maisons",
    "d": "Rapporter la lumière."
+  },
+  "second_jour": {
+   "t": "Le second jour",
+   "d": "Entendre crier à cinq heures."
+  },
+  "limier": {
+   "t": "Craie sous les ongles",
+   "d": "Désigner la bonne personne."
+  },
+  "aveu": {
+   "t": "Hors d'atteinte",
+   "d": "Se dénoncer."
+  },
+  "marge": {
+   "t": "En marge",
+   "d": "Obtenir un prêt de ceux d'en bas."
+  },
+  "portrait": {
+   "t": "La robe verte",
+   "d": "Finir un tableau."
+  },
+  "jambon": {
+   "t": "Le jambon",
+   "d": "Il fallait bien quelqu'un."
+  },
+  "facteur": {
+   "t": "La tournée",
+   "d": "Distribuer le courrier."
+  },
+  "crouton": {
+   "t": "Bon chien",
+   "d": "Ne pas partir seul."
+  },
+  "ferchantant": {
+   "t": "En mesure",
+   "d": "Ramener le fer qui chante."
   }
  },
  "ennemis": {
@@ -523,6 +581,60 @@
      "type": "garde",
      "deg": 0,
      "tell": "Elle se roule en boule, cousue de partout."
+    }
+   ]
+  },
+  "accusateur": {
+   "nom": "L'Accusateur",
+   "art": "creux",
+   "pv": 68,
+   "xp": 50,
+   "creux": true,
+   "epitaphe": "Verdict rendu. Aucune ligne à rayer : ils ont fait sans.",
+   "coups": [
+    {
+     "type": "sort",
+     "deg": 10,
+     "tell": "Il commence à lire un acte d'accusation, d'une voix qui monte."
+    },
+    {
+     "type": "lourd",
+     "deg": 12,
+     "tell": "Il lève à deux mains sa plume grande comme une lance."
+    },
+    {
+     "type": "rapide",
+     "deg": 7,
+     "tell": "Une volée de feuillets coupants se détache de son épaule."
+    },
+    {
+     "type": "garde",
+     "deg": 0,
+     "tell": "Il se referme comme un livre."
+    }
+   ]
+  },
+  "ferchantant": {
+   "nom": "Le Fer qui chante",
+   "art": "noye",
+   "pv": 44,
+   "xp": 35,
+   "epitaphe": "Tu fais la basse, maintenant.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 10,
+     "tell": "La note descend très bas et la masse noire se gonfle au-dessus de toi."
+    },
+    {
+     "type": "garde",
+     "deg": 0,
+     "tell": "Le métal remonte à la surface et fait écran."
+    },
+    {
+     "type": "rapide",
+     "deg": 6,
+     "tell": "Un trille aigu, et l'eau frétille en petites lames."
     }
    ]
   }

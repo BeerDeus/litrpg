@@ -2,6 +2,7 @@
 titre: La femme à la poterne
 decor: ville
 son: vent
++ var heure 1
 Assise contre la muraille, une femme immense tend la main sans conviction. Cheveux gris coupés au couteau, épaules de bûcheron, une cicatrice qui lui ferme à demi un œil.
 « Un sou pour une qui sait pas quoi demander », dit-elle.
 Quand tu t'approches, elle se redresse d'un coup, et sa main droite part chercher à sa hanche une garde qui n'y est pas. Elle regarde ses doigts vides avec étonnement.

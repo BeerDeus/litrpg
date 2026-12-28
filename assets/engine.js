@@ -94,7 +94,7 @@
         st.xp += n; out.push({ k: 'xp', t: '+' + n + ' XP' });
         while (st.xp >= seuil(st.niveau)) {
           st.xp -= seuil(st.niveau); st.niveau++; st.points++; st.pvmax += 4; st.pv = st.pvmax; st.encremax += 1; st.encre = st.encremax;
-          out.push({ k: 'niveau', t: 'Niveau ' + st.niveau + ' ! Un point à répartir dans le Grimoire.' });
+          out.push({ k: 'niveau', t: 'Niveau ' + st.niveau });
         } break;
       case 'pv': st.pv = Math.max(0, Math.min(st.pvmax, st.pv + n)); out.push({ k: n < 0 ? 'mal' : 'soin', t: (n > 0 ? '+' : '') + n + ' PV' }); break;
       case 'pvmax': st.pvmax += n; st.pv += n; out.push({ k: 'soin', t: 'PV max +' + n }); break;
@@ -102,14 +102,14 @@
       case 'repos': st.pv = st.pvmax; st.encre = st.encremax; out.push({ k: 'soin', t: 'Forces restaurées' }); break;
       case 'or': st.or = Math.max(0, st.or + n); out.push({ k: 'or', t: (n > 0 ? '+' : '') + n + ' sous' }); break;
       case 'vigueur': case 'adresse': case 'esprit': st[e.op] += n; out.push({ k: 'niveau', t: e.op + ' +' + n }); break;
-      case 'obj': st.objets[a[0]] = (st.objets[a[0]] || 0) + 1; out.push({ k: 'obj', t: 'Obtenu : ' + nom(a[0]) }); break;
+      case 'obj': st.objets[a[0]] = (st.objets[a[0]] || 0) + 1; out.push({ k: 'obj', t: 'Obtenu : ' + nom(a[0]), d: (book.objets[a[0]] || {}).d }); break;
       case 'perd': if (st.objets[a[0]]) { st.objets[a[0]]--; if (!st.objets[a[0]]) delete st.objets[a[0]]; out.push({ k: 'obj', t: 'Perdu : ' + nom(a[0]) }); } break;
       case 'classe': {
         const c = book.classes[a[0]]; st.classe = a[0];
         Object.assign(st, { vigueur: c.vigueur, adresse: c.adresse, esprit: c.esprit, pv: c.pv, pvmax: c.pv, encre: c.encre, encremax: c.encre });
         out.push({ k: 'niveau', t: 'Voie choisie : ' + c.nom }); break;
       }
-      case 'codex': if (!meta.codex[a[0]]) { meta.codex[a[0]] = 1; out.push({ k: 'codex', t: 'Codex : ' + book.codex[a[0]].t }); } break;
+      case 'codex': if (!meta.codex[a[0]]) { meta.codex[a[0]] = 1; out.push({ k: 'codex', t: book.codex[a[0]].t, d: book.codex[a[0]].d }); } break;
       case 'succes': if (!meta.succes[a[0]]) { meta.succes[a[0]] = 1; out.push({ k: 'succes', t: 'Succès : ' + book.succes[a[0]].t }); } break;
       case 'veilleuse': out.push({ k: 'veilleuse', t: 'Veilleuse allumée (point de retour)' }); break;
       default: throw new Error('Effet inconnu : ' + e.op);

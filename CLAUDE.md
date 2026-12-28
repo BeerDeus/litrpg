@@ -12,7 +12,7 @@ Le propriétaire est le seul lecteur. Ne jamais raconter l'intrigue, les fins, l
 4. Vérifier : `node tools/verif.js tomeN` (outil de dev uniquement) : 0 erreur, aucune scène jamais visitée hors énigmes, aucun blocage.
 5. Contrôler l'affichage en 390 px de large, puis push.
 
-Cibles : plusieurs heures de jeu (viser plus long que le tome I, ~14 000 mots, 200 scènes), choix aux conséquences différées, savoirs (`echo`) qui ouvrent des choix après une mort, 5 fins ou plus, combats lisibles.
+Cibles : plusieurs heures de jeu (viser plus long que le tome I, ~24 000 mots, 365 scènes), choix aux conséquences différées, savoirs (`echo`) qui ouvrent des choix après une mort, 5 fins ou plus, combats lisibles.
 
 ## Format des scènes
     === id
@@ -26,7 +26,8 @@ Cibles : plusieurs heures de jeu (viser plus long que le tome I, ~14 000 mots, 2
     ! aller cond -> cible
     ! mort épitaphe
     ! fin id Titre
-Une ligne = un paragraphe. Effets : set unset echo var vaut xp pv pvmax encre repos or vigueur adresse esprit obj perd classe codex succes veilleuse.
+Une ligne = un paragraphe. **Aucune indication au joueur** : pas de marquage des quêtes annexes, des choix débloqués, des stats testées, des chances aux dés, ni d'aide de combat. **Aucun rappel de savoir** : stats et sac consultables, mais pas de codex, journal, succès ni récapitulatif dans le texte ; chaque info passe une fois ; le carnet ne contient que ce que le lecteur écrit. Préférer les réponses tapées (`! saisie`) aux choix débloqués quand il s'agit de se souvenir. Les annexes (détours qui reviennent au chemin principal) sont des choix comme les autres et coûtent le même temps.
+Effets : set unset echo var vaut xp pv pvmax encre repos or vigueur adresse esprit obj perd classe codex succes veilleuse.
 Conditions : `a & !b | c`, `obj:x`, `classe:x`, `vu:scene`, `echo:x`, `var>=n`, `cendre>=n` (nombre de morts).
 Un `! aller` est évalué avant les effets de la scène. Les `?()` aussi.
 

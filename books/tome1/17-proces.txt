@@ -12,7 +12,7 @@ Mère Clothilde se tient en retrait sous le porche, les mains dans les manches. 
 * Jeter à la figure de tous le carnet du prévôt [si preuve_prevot] -> r_carnet
 * Fendre la foule et couper ses liens de force -> r_force
 * Te glisser derrière la margelle pendant la lecture [jet adresse 9] -> r_discret / r_force
-* Appeler à voix haute un nom gravé sur la pelle [si echo:nom_lison] -> r_nom
+* Appeler à voix haute un nom gravé sur la pelle -> r_appel
 
 === r_foule
 titre: Les couverts en trop
@@ -91,7 +91,7 @@ Elle s'éloigne. Elle marche lentement. C'est peut-être le seul cadeau qu'elle 
 * Trouver un abri et préparer la descente -> r_veillee
 
 === r_veillee
-titre: Avant de descendre
+titre: La veillée
 decor: cabane
 son: feu
 + repos
@@ -111,11 +111,18 @@ decor: cabane
 +1 var lien_virgule 1
 Il réfléchit sérieusement. « Non, dit-il. C'est un autre qui me l'a demandé. Toi, tu as le droit de faire demi-tour. »
 La goutte d'encre tombe enfin de son bec et fait sur la table un petit rond parfait, qui ne sèche pas.
-* Partir -> h2_huile
+* Dormir quelques heures -> cr_reveil
 
 === r_attend
 titre: Ce qu'il peut dire
 decor: cabane
 +1 xp 10
 « Des morts polis, des morts impolis, et une porte. » Il penche la tête. « Retiens ceci : en bas, ce que tu sais pèse plus que ce que tu portes. Ramasse les morceaux. Lis les murs. Et quand quelque chose a l'air de t'attendre, c'est qu'il t'attend. »
-* Partir -> h2_huile
+* Dormir quelques heures -> cr_reveil
+
+=== r_appel
+titre: Le manche
+decor: ville
+Tu le revois, ce manche, couvert d'entailles. Un seul nom la touchera assez fort pour la réveiller.
+! saisie lison|lison marrec -> r_nom / r_hue
+* Te taire -> r_force

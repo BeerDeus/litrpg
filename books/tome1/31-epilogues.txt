@@ -1,0 +1,287 @@
+=== ep_fuite
+titre: Le neuvième mille
+decor: route
+son: vent
+La route du sud n'est plus entretenue depuis que personne ne se rappelle qui devait l'entretenir. Vous marchez entre des bornes couchées, des vergers noirs, des villages aux volets cloués.
+Ysolde compte les soirs en faisant une encoche sur le manche. À la quatrième encoche, elle parle pour la première fois d'autre chose que de pain.
+« Dans la prochaine ville, on dira qu'on est quoi ? »
+?(chien) Croûton, qui vous a rejoints au deuxième mille avec l'air vexé de celui qu'on a failli oublier, attend la réponse aussi.
+* « Des fossoyeurs. Il y en a toujours besoin. » -> ep_fuite_pelle
+* « Des gens qui ne sont de nulle part. » -> ep_fuite_nulle
+* « La vérité. Que quelqu'un sache d'où nous venons. » -> ep_fuite_verite
+
+=== ep_fuite_pelle
+titre: Métier
+decor: cimetiere
+son: vent
+« Des fossoyeurs », répète-t-elle. Elle essaie le pluriel plusieurs fois, à mi-voix, comme une chaussure neuve.
+La ville s'appelle Brassac. Le cimetière y est mal tenu et le fossoyeur est mort l'hiver dernier, ce qui a posé un problème de méthode. On vous loge dans sa cabane. Il y a un poêle qui tire, deux fenêtres, et un clou près de la porte à la bonne hauteur pour une pelle.
+* Allumer le poêle -> ep_fuite_fin
+
+=== ep_fuite_nulle
+titre: De nulle part
+decor: route
+Elle réfléchit pendant tout un mille. « Non, dit-elle enfin. Moi, j'ai été de quelque part. C'est toi qui es de nulle part. » Elle le dit sans méchanceté, et te laisse porter le sac le plus lourd jusqu'au soir, pour t'apprendre à être de quelque chose.
+* Porter le sac -> ep_fuite_fin
+
+=== ep_fuite_verite
+titre: Ce qu'on raconte
+decor: taverne
+son: taverne
+À l'auberge de Brassac, on vous demande, et tu réponds. La cloche, les noms, la neuvième heure. La salle rit poliment. On ne sonne pas la nuit ici.
+Une vieille femme ne rit pas. Elle reste après les autres. « Mon mari est parti vivre à Vespremont, il y a longtemps, dit-elle. Enfin, je crois que j'avais un mari. » Elle tourne son alliance. « Vous ne l'auriez pas connu ? »
+Tu ne l'as pas connu. Tu restes avec elle jusqu'à ce que le feu soit mort.
+* Monter te coucher -> ep_fuite_fin
+
+=== ep_fuite_fin
+titre: Deux lanternes
+decor: cabane
+son: feu
+Des années passent, à raison d'une encoche par semaine depuis que le manche a failli céder.
+Il vous arrive de parler de Vespremont. Rarement. Les nuits claires, tu vas au bout du jardin et tu regardes vers le nord. On ne voit rien. On n'entend rien. C'est trop loin.
+Et pourtant, certains soirs, quelque chose t'échappe au milieu d'une phrase : le prénom d'un voisin, la couleur d'une porte, un air que tu fredonnais. Ysolde pose sa cuillère et te regarde, et vous attendez ensemble, sans respirer, de savoir si cela reviendra.
+La plupart du temps, cela revient.
+Alors elle mouche la première lanterne, et toi la seconde, et vous laissez le noir faire ce qu'il a à faire.
+! fin fuite Deux lanternes
+
+=== ep_greffier
+titre: Les heures de bureau
+decor: scriptorium
+son: caveau
+Le travail a ses commodités. L'encre est bonne. La chandelle ne coule pas. Le soir, à l'heure dite, la bouche attend avec la patience d'un animal domestique.
+Il reste la question de la méthode. L'autre Greffier choisissait les vieux et les malades, puis les endettés, puis ceux qu'on lui payait.
+Virgule revient au bout d'un mois. Il se pose sur le coin du lutrin, le moins loin possible de la porte. « Je suis venu voir quelle sorte tu fais, cette fois. »
+* Choisir toujours ceux qui allaient mourir avant le matin -> ep_gr_mourants
+* Tirer au sort, pour que ta main ne décide de rien -> ep_gr_sort
+* Écrire, sous chaque ligne rayée, ce que tu sais de la personne -> ep_gr_marge
+
+=== ep_gr_mourants
+titre: Les mourants
+decor: scriptorium
+Tu descends chaque soir dans les maisons avant de remonter à ton lutrin. Tu regardes les respirations. Tu choisis avec une rigueur que personne ne pourrait te reprocher.
+Au bout d'un an, tu remarques que tu préfères les chambres où personne ne veille. C'est plus commode. Au bout de deux ans, tu ne remarques plus rien.
+* Tourner la page -> ep_gr_fin
+
+=== ep_gr_sort
+titre: Les osselets
+decor: scriptorium
+Des osselets dans un bol. Ta main lance, et ne décide pas. Le sort prend une boulangère de vingt ans, puis un nourrisson.
+Tu relances, une fois. Une seule. Tu te jures que c'est la seule. Virgule, qui a vu, se tait avec une telle force que la chandelle vacille.
+* Tourner la page -> ep_gr_fin
+
+=== ep_gr_marge
+titre: La marge
+decor: scriptorium
+Cela prend toute la journée. Il faut monter dans la ville, poser des questions sur des gens qu'on raiera le soir, noter avant qu'on oublie qu'ils aimaient les prunes, qu'ils boitaient, qu'ils devaient trois sous à leur sœur.
+La bouche n'aime pas cela. Elle trouve le repas plus coriace. Une ligne entourée de tant d'écriture s'avale mal, et certaines, très chargées, restent à demi lisibles. Là-haut, on raconte qu'il arrive maintenant qu'une mère pleure sans savoir qui, mais en sachant qu'il aimait les prunes.
+* Tourner la page -> ep_gr_fin
+
+=== ep_gr_fin
+titre: La visite
+decor: scriptorium
+son: goutte
+Il y a des pas dans l'escalier. Une lanterne.
+?(lien_ysolde>=3) Ysolde pose sa pelle contre le chambranle. Elle a des cheveux blancs. Elle ne te reconnaît pas tout de suite ; puis elle consulte le manche, où une entaille est neuve à force d'être repassée, et elle te reconnaît.
+?(lien_ysolde<3) C'est une fossoyeuse aux cheveux blancs, qui te regarde comme on regarde quelqu'un qu'on a croisé dans une autre saison de sa vie.
+?(vu_lison) « Je viens chercher une petite, dit-elle. Je ne sais pas laquelle. J'ai un creux. » Elle montre sa poitrine. « Là. Vous devez avoir ça dans vos colonnes. »
+?(!vu_lison) « Je viens voir qui fait ça, dit-elle. Je voulais avoir vu sa figure. »
+Tu pourrais répondre. Tu as la page, sans doute, quelque part sous les autres.
+Elle attend très longtemps. Puis elle reprend sa lanterne. « Vous avez l'air fatigué », dit-elle, et c'est la chose la plus douce qu'on te dira de tout ce siècle.
+Le soir tombe. La chandelle est neuve. Tu trempes la plume.
+! fin greffier Le Greffier
+
+=== ep_nuit
+titre: Le premier matin noir
+decor: longuenuit
+son: vent
+Il n'y a plus de matin. Il y a une heure à laquelle on décide que c'est le matin, et quelqu'un doit la décider.
+Trois lunes ont passé, qu'on compte de mémoire. Les gens s'assemblent sur la grand-place autour de ce qui reste de bois. Ils ont froid, ils ont faim, ils sont furieux et ils se souviennent de tout.
+?(aveu_public) Ils savent qui tu es. Tu le leur as dit toi-même.
+On demande ce que tu proposes. Il se trouve que tu as déchiré le livre, et qu'à ce titre on te suppose une idée.
+* « Des veilles. Chacun garde le feu de son voisin à tour de rôle. » -> ep_nuit_veilles
+* « Descendre chercher la chaleur là où elle est : en bas. » -> ep_nuit_bas
+* « Partir au sud tant qu'on a des jambes. » -> ep_nuit_sud
+
+=== ep_nuit_veilles
+titre: Les tours de garde
+decor: longuenuit
+son: feu
+On fait des listes. Des noms à gauche, des heures à droite. Tu regardes la première feuille sécher et il te vient une sueur froide, à cause des deux colonnes. Puis Hersende, ou quelqu'un qui lui ressemble, barre ton écriture et recommence sur trois colonnes, avec une pour les malades.
+Les listes tiennent.
+* Prendre ton tour -> ep_nuit_fin
+
+=== ep_nuit_bas
+titre: La chaleur d'en bas
+decor: egouts
+son: goutte
+L'eau des égouts est restée tiède. On y installe les vieux et les petits, sur des planches. On y cultive des choses pâles dont on évite de parler à table.
+La bouche est toujours là, au fond. Sans personne pour lui écrire des noms, elle dort, et en dormant elle chauffe. Il faut seulement ne pas crier près d'elle.
+* Parler bas -> ep_nuit_fin
+
+=== ep_nuit_sud
+titre: La colonne
+decor: route
+son: vent
+Trois cents lanternes s'étirent sur la route. Au neuvième jour, à force de marcher, on voit quelque chose devant : une bande grise, très mince, au ras de la terre. Le soleil des autres. Il n'a jamais été éteint là-bas. Il était seulement trop loin.
+La moitié de la colonne n'arrivera pas. L'autre moitié sait les noms de la première.
+* Continuer à marcher -> ep_nuit_fin
+
+=== ep_nuit_fin
+titre: L'appel du matin
+decor: longuenuit
+son: cloche
+À l'heure qu'on appelle matin, on sonne. Une cloche ordinaire, qui ne prend rien. Puis on fait l'appel.
+?(perrine_couverte | perrine_enfuie) La première voix est celle d'une institutrice. Elle commence par sept noms d'enfants, puis tous les autres. C'est elle qui a eu l'idée de les apprendre par cœur, pour le jour où il n'y aurait plus de quoi lire.
+?(perrine_livree) La première voix est celle d'un enfant de la rue Basse. Il commence par sept noms, ses camarades, comme on le lui a appris.
+?(ferrail_pris) Au nom de Ferrail, un garçon répond « présent » à la place de son père, qu'on n'a jamais laissé sortir à temps.
+?(gedeon_pris) Quand vient Gédéon, personne ne répond. On attend tout de même le temps qu'il faut.
+?(hersende_prise) Au nom d'Hersende, un gros homme à la voix pâteuse répond qu'elle arrive, qu'elle est toujours arrivée.
+?(chien) Croûton aboie à son nom, qu'on a inscrit sur la liste sans que personne ose le proposer au vote.
+?(saintorme_libre) Ceux de Saint-Orme répondent par maisons entières.
+L'appel dure maintenant près de deux heures. Personne ne s'en plaint. C'est le moment le plus chaud de la journée.
+Ton tour vient à la fin. On a hésité sur ce qu'il fallait crier. Finalement, quelqu'un crie seulement : « Et lui ? »
+Et tu réponds.
+! fin nuit La Longue Nuit
+
+=== ep_ligne
+titre: Après
+decor: aube
+son: aube
+Il n'y a pas d'après, pour toi. Et pourtant tu vois.
+C'est une façon de voir sans yeux, depuis une page. La ville se réveille au soleil et cherche quelqu'un à remercier, et ne trouve pas, et remercie au hasard : le boulanger, le vent, une statue dont le nez manque.
+Des années. La page jaunit. De temps en temps, quelqu'un, sans savoir pourquoi, s'arrête au milieu de ce qu'il fait.
+* Regarder la fossoyeuse -> ep_li_ysolde
+* Regarder le corbeau -> ep_li_virgule
+* Regarder la rue Basse -> ep_li_enfants
+
+=== ep_li_ysolde
+titre: La place libre
+decor: cimetiere
+son: vent
+Elle grave. Elle en est à un endroit du manche où le bois était resté lisse, sous la paume, parce qu'elle ne voulait pas le remplir. Elle y taille une forme qui n'est pas une lettre, ne ressemble à rien, recommence.
+?(lien_ysolde>=3) Elle s'obstine tout un hiver. Au printemps elle a réussi un A, de travers. Elle le regarde sans comprendre, et elle pleure, et elle est contente, et elle ne saura jamais de quoi.
+?(lien_ysolde<3) Puis elle hausse les épaules, rabote, et laisse la place pour le prochain.
+* Retourner à ta page -> ep_li_fin
+
+=== ep_li_virgule
+titre: Le dernier témoin
+decor: aube
+Il est très vieux, maintenant. Il perche sur le puits et raconte à qui veut l'entendre. Les enfants lui jettent des croûtes pour l'histoire du greffier qui s'est rayé lui-même.
+Ils ne retiennent jamais le nom. Il le répète. Ils ne le retiennent pas. Il le répète avec une constance dont tu ne l'aurais pas cru capable, lui qui n'a jamais su finir une phrase.
+* Retourner à ta page -> ep_li_fin
+
+=== ep_li_enfants
+titre: La ronde
+decor: ecole
+Ils sautent à cloche-pied sur les pavés. La comptine a changé. Elle parle d'un monsieur qui devait un matin, et qui l'a payé.
+Personne ne l'a composée. Elle est venue toute seule, comme viennent les choses qu'on a eu très peur de perdre.
+* Retourner à ta page -> ep_li_fin
+
+=== ep_li_fin
+titre: La Dernière Ligne
+decor: gouffre
+Sous la terre, la bouche digère. Elle en a pour des siècles.
+Un jour elle aura faim de nouveau. Ce jour-là, il faudra que quelqu'un se rappelle qu'on peut refuser de payer autrement qu'avec soi. Tu ne seras pas là pour le lui souffler.
+Mais tout en bas de ta ligne, là où le trait n'a pas tout à fait couvert le jambage d'une dernière lettre, il reste un peu d'encre lisible.
+Quelqu'un finira par poser le doigt dessus.
+! fin ligne La Dernière Ligne
+
+=== ep_aube
+titre: Le premier jour
+decor: aube
+son: aube
+Tout le monde se souvient de tout, et c'est d'abord invivable. On pleure dans les rues. On se bat pour des héritages vieux de trente ans. Trois mariages se défont avant midi et deux se refont avant le soir.
+Puis quelqu'un a faim, et fait une soupe, et il apparaît que cela aussi continue.
+?(perrine_livree) De la fenêtre du cellier, une institutrice demande qu'on lui ouvre les volets. On les lui ouvre.
+?(innocent_condamne) La foule, qui se souvient maintenant très bien de tout, se rappelle aussi où était chacun la nuit du meurtre. Elle va ouvrir une porte à l'abbaye. Celui qui en sort regarde longtemps le soleil, puis toi, puis de nouveau le soleil.
+?(portrait_fini) Un vieux peintre traverse la place avec une toile plus grande que lui. Toute la matinée, des inconnus s'arrêtent pour lui dire qu'ils la connaissaient.
+?(lettres_remises) Ceux d'en dessous ne sont pas revenus, mais on relit leurs lettres sur les seuils, et l'on sait enfin qui les a écrites.
+?(jambon) Quelqu'un propose une fête. Il est question d'un jambon.
+Vers le soir, on te demande ce que tu vas faire maintenant.
+* « Tenir un registre. Un vrai : de ce qui a été fait. » -> ep_aube_registre
+* « Apprendre un métier avec les mains. » -> ep_aube_mains
+* « Partir. Cette ville se portera mieux sans me croiser. » -> ep_aube_partir
+
+=== ep_aube_registre
+titre: Le livre des réparations
+decor: scriptorium
+Tu commences par la première ligne du premier cahier, et tu remontes. Ce n'est pas un livre de comptes, il n'y a rien à solder. Il y a seulement, pour chaque nom, ce qu'on a pu retrouver.
+On vient te l'apporter. Des gens qui te détestent viennent tout de même, parce que tu es le seul à avoir de l'encre et la patience. Certains crachent par terre avant de s'asseoir. Tu notes.
+* Tremper la plume -> ep_aube_fin
+
+=== ep_aube_mains
+titre: Apprenti
+decor: forge
+son: feu
+Tu es un très mauvais apprenti. On te le dit à la forge, à la tannerie, chez le boulanger. Tu penses trop avant de frapper et pas assez pendant.
+?(tib_sauve) C'est Tib qui finit par t'apprendre, avec toute l'insolence d'un garçon qui a huit ans de métier sur toi.
+?(!tib_sauve) C'est un charpentier taciturne qui finit par t'apprendre, en ne parlant que pour dire non.
+Le premier tabouret que tu finis boite. Tu le gardes.
+* T'asseoir dessus -> ep_aube_fin
+
+=== ep_aube_partir
+titre: La poterne
+decor: route
+son: vent
+?(lien_ysolde>=3) Ysolde te rattrape à la première borne. « Tu comptais me laisser la pelle à cirer toute seule ? » Il n'y a pas moyen de discuter avec elle.
+?(lien_ysolde<3) Personne ne te retient, ce qui est exactement ce que tu demandais, et pèse tout de même plus lourd que le sac.
+?(aude_reveil) Aude marche trois pas derrière toi sans avoir rien demandé. « J'ai juré, dit-elle. Et cette fois je compte parler en route. »
+?(chien) Croûton, lui, marche devant.
+* Ne pas te retourner -> ep_aube_fin
+
+=== ep_aube_fin
+titre: Demain
+decor: aube
+son: aube
+Le second matin, le soleil se lève encore. Personne n'osait en être sûr. Des gens ont veillé toute la nuit pour vérifier, et le voient arriver les yeux rouges, et applaudissent comme au spectacle.
+?(sonneur_apaise) Au clocher, personne ne touche à la corde. On y accroche seulement un ruban, pour Mathias.
+?(agnes & vu:z_agnes) Sur le parvis, une vieille abbesse sans coiffe répète un prénom à une religieuse de passage, qui ne comprend pas, et s'assied tout de même près d'elle.
+Virgule descend sur ton épaule. « Voilà, dit-il. Demain. Je t'avais promis de tout te dire. » Il ouvre le bec, le referme. « Tu te débrouillais très bien, dans le second brouillon. Ne le relis pas trop. »
+Et il s'endort.
+! fin aube L'Aube
+
+=== ep_cloche
+titre: La charge
+decor: clocher
+son: cloche
+La première année, on ne sait pas qui sonne. La deuxième, on s'en doute. La troisième, on te laisse du pain au pied de l'escalier, sans te regarder, avec la gêne qu'on a envers ceux qui font une chose dont on profite.
+Ta provision baisse. Il te faut aller mourir.
+* Descendre seul, sans rien dire -> ep_cl_seul
+* Le dire à quelqu'un, pour qu'on t'attende au retour -> ep_cl_attendu
+* Former quelqu'un d'autre à la corde -> ep_cl_apprenti
+
+=== ep_cl_seul
+titre: Seul
+decor: gouffre
+Il y a, sous la ville, assez de façons de mourir pour un homme méthodique. Tu reviens à la veilleuse, gris jusqu'aux coudes, et tu remontes les marches sans que personne ne sache que tu étais parti.
+Cela devient facile. C'est la seule chose qui t'inquiète.
+* Remonter à la corde -> ep_cl_fin
+
+=== ep_cl_attendu
+titre: Quelqu'un en haut
+decor: cabane
+son: feu
+?(lien_ysolde>=3) Ysolde écoute jusqu'au bout. Elle ne proteste pas. Elle met de l'eau à chauffer, pose un linge propre sur la chaise, et dit : « Tu reviens par ici, pas par les égouts. Tu sens. »
+?(lien_ysolde<3) Tu le dis à la femme qui dépose le pain. Elle prend peur, puis elle réfléchit, puis elle revient avec de la soupe et l'air de quelqu'un qui s'organise.
+C'est très différent, de mourir quand quelqu'un surveille l'heure.
+* Remonter à la corde -> ep_cl_fin
+
+=== ep_cl_apprenti
+titre: La relève
+decor: clocher
+son: cloche
+?(vu_lison) Une petite de quatre ans, qui en aura toujours quatre pour une partie d'elle, veut tenir la corde. Tu lui dis non pendant douze ans.
+?(!vu_lison) Une gamine au menton têtu monte un soir et demande comment on fait. Tu lui dis non pendant douze ans.
+Puis tu lui montres. Pas la cendre : la cendre, il n'y en aura pas pour elle. Seulement le geste, en attendant de trouver mieux. « Cherche une autre façon, lui dis-tu. Moi je n'ai trouvé que celle-là. »
+Elle répond qu'évidemment elle en trouvera une autre, avec le mépris tranquille de son âge. Tu dors très bien cette nuit-là.
+* Remonter à la corde -> ep_cl_fin
+
+=== ep_cl_fin
+titre: La Neuvième Cloche
+decor: clocher
+son: cloche
+Huit coups pour les heures. Le neuvième pour elle.
+La ville se retourne dans son lit, grommelle, et se rendort en sachant parfaitement le nom de la personne allongée à côté. C'est tout. C'est pour cela.
+Tu attaches la corde au crochet. Tes mains sont grises et ne redeviendront pas roses. En bas, une fenêtre reste allumée. Tu restes à la regarder plus longtemps qu'il n'est utile.
+Puis tu allumes la veilleuse de l'escalier, pour la prochaine fois.
+! fin cloche La Neuvième Cloche
