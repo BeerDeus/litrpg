@@ -1,0 +1,535 @@
+// ÉPISODE 2 — Le formulaire 27-B
+
+=== e02_debut
+titre: Office des Brèches, tour de la Part-Dieu
+decor: office
+son: office
++ seuil
++1 repos
+Tu as le ticket A 412. On appelle le A 187.
+Autour de toi, quarante chaises bleues et quarante personnes qui font semblant de ne pas trembler. Une femme tient ses mains à plat sur ses genoux parce que, dès qu'elle les lève, elles prennent feu. Un petit garçon flotte à quinze centimètres de son siège. Son père lui tient la cheville, l'air de rien.
+On s'éveille comme on tombe malade. Et on passe ensuite au guichet, comme pour le reste.
+Mado n'a pas attendu ta réponse, ce matin. Elle a replié la liste en quatre et l'a rangée contre son cœur, dans la poche où elle met les choses à régler plus tard.
+?(theo_mort) Le casque de Théo était encore sur le siège du camion. Vous l'avez laissé là. Personne n'a su où le poser.
+?(theo_blesse) Théo est à l'hôpital Édouard-Herriot, avec trois broches et une infirmière qu'il trouve formidable.
+?(theo_vivant & !theo_blesse) Théo t'a écrit onze fois depuis ce matin. Il commence chaque message par ton prénom, pour s'entraîner.
+* Attendre ton tour en observant le guichet -> e02_observer
+* Attendre ton tour en observant la salle -> e02_salle
+
+=== e02_observer
+titre: A 311
+son: office
++1 set dossier_apercu
+La guichetière tape avec deux doigts. À chaque dossier, elle fait le même geste : elle tourne l'écran vers elle, de trois degrés, quand elle ne veut pas qu'on lise.
+Tu apprends l'angle. On ne sait jamais.
+> INVENTAIRE : chaise de salle d'attente. A appartenu à un amphithéâtre de médecine. S'en souvient.
+Tu détournes les yeux de la chaise. Ta nouvelle compétence n'a, semble-t-il, aucun sens des priorités.
+* Le A 412 clignote -> e02_guichet
+
+=== e02_salle
+titre: A 311
+son: office
+Au mur, la carte de France de l'Office, remise à jour à midi. Rouge, rouge, rouge. Au milieu, un petit trou blanc, de la taille d'un timbre.
+Une vieille dame le regarde aussi.
+-- Une dame : Ma sœur y est. Elle dit qu'il fait beau. Tous les jours, elle dit qu'il fait beau.
+Elle hésite.
+-- Une dame : Il pleuvait beaucoup, en Lozère, dans mon souvenir.
++1 set beau_temps
+* Le A 412 clignote -> e02_guichet
+
+=== e02_guichet
+titre: A 412
+decor: office
+son: office
+% perso La guichetière
+-- La guichetière : Éveil spontané ou accompagné ?
+-- Toi : Je suis mort.
+-- La guichetière : Spontané, donc. Formulaire 27-B. Nom, prénom, date de naissance, date de décès si connue.
+Elle attend. Elle tape ton nom. Elle attend encore. Puis elle tourne l'écran de trois degrés.
+-- La guichetière : Ah. C'est... Vous permettez ?
+* Lui laisser le temps -> e02_guichet_attendre
+* Te pencher juste ce qu'il faut [jet sens 8] -> e02_guichet_lire / e02_guichet_attendre
+
+=== e02_guichet_lire
+titre: Trois degrés
+son: office
++1 set dossier_lu
++1 xp 8
+L'écran se reflète dans ses lunettes. À l'envers, mais tu as de la pratique.
+*VIDAL. Décédé le 3 novembre.* Barré.
+*VIDAL. Décédé le 19 juin.* Barré aussi. L'année est mangée par le reflet. Elle a quatre chiffres, comme toutes les années, mais le deuxième est un 7.
+Et tout en bas, dans une case que tu n'avais jamais vue sur un formulaire : *En qualité de : caution.*
+Elle remonte ses lunettes. Le reflet disparaît.
+* Te rasseoir comme si de rien n'était -> e02_guichet_attendre
+
+=== e02_guichet_attendre
+titre: A 412
+son: office
+% perso La guichetière
+-- La guichetière : Un doublon. Ça arrive, depuis la fusion des logiciels.
+Elle clique. Elle clique avec beaucoup de fermeté. Une imprimante se réveille quelque part et tousse.
+-- La guichetière : Voilà. Vous êtes vivant. Provisoirement, il faudra confirmer sous trente jours. Évaluation, porte 4, on vous prendra la main gauche.
+-- Toi : Et la droite ?
+-- La guichetière : C'est pour signer.
+* Porte 4 -> e02_evaluation
+
+=== e02_evaluation
+titre: Porte 4
+decor: office
+son: systeme
++ seuil
+% perso L'évaluateur
+L'évaluateur a une blouse blanche, un pull en dessous et un cristal gros comme une pastèque sur une table à langer. Il a dû servir à beaucoup de gens : la surface est usée à l'endroit des paumes.
+-- L'évaluateur : Posez la main. Ça chauffe, ça s'allume, je note une lettre. Ne soyez pas déçu, statistiquement c'est un E.
+Tu poses la main.
+Rien.
+-- L'évaluateur : Ça arrive aussi. Statistiquement, un peu m...
+% flash #ffffff
+% secousse .8
+Le cristal s'allume *en entier*. Puis il s'éteint, avec un petit bruit gêné, comme on referme la porte d'une salle de bains occupée.
+> Évaluation annulée. Un agent ne peut pas estimer son propre matériel.
+Tu es seul à voir la fenêtre. Lui ne voit que son cristal, et la fissure très fine qui le traverse maintenant de haut en bas.
+-- L'évaluateur : ... Je vais mettre E.
++1 rang E
++1 xp 10
+* Le remercier et sortir vite -> e02_bertrand
+
+=== e02_bertrand
+titre: Un homme aimable
+decor: office
+son: office
+% perso Bertrand
+On t'attend dans le hall. Tu connais ce visage, il est sur les abribus. Bertrand Hauteclaire, maître de la guilde du même nom, rang A. Il tient deux cafés et t'en donne un, sucré exactement comme tu l'aimes.
+-- Bertrand : Le miraculé de Gorge de Loup. Vous avez survécu à une erreur de mes équipes. J'en suis malade. Vraiment.
+Et le pire, c'est que ça a l'air vrai.
+-- Bertrand : J'aime les gens qui commencent au rang E. Ils ont de la place devant eux. On ne sait plus quoi faire de ceux qui arrivent en haut trop tôt.
+Son sourire fatigue une demi-seconde, puis se remet en place.
+-- Bertrand : Rien à signaler, sur ce quai ? Un détail ? Même idiot ?
+* « Rien. » -> e02_bertrand_rien
+* « Il y avait un corps de trop. » -> e02_bertrand_trop
+* « Vos hommes ont oublié un cahier. » [si registre_pris] -> e02_bertrand_cahier
+
+=== e02_bertrand_rien
+titre: Un homme aimable
+son: office
+% perso Bertrand
+-- Bertrand : Parfait. C'est parfait.
+Il te serre la main. La sienne est chaude, sèche, et tremble très légèrement.
+> INVENTAIRE : M. HAUTECLAIRE, B. Rang A, 97 %. Échéance : proche.
+Tu n'avais pas demandé à lire ça. Tu ne savais pas qu'on pouvait le lire sur quelqu'un.
+* Le suivre des yeux -> e02_ines
+
+=== e02_bertrand_trop
+titre: Un homme aimable
+son: office
++1 set bertrand_sait
+% perso Bertrand
+Il ne cille pas. Il pose une main sur ton épaule, paternelle, un peu lourde.
+-- Bertrand : On voit double, après un choc. Moi, ma première fois, j'ai compté deux fois mon propre frère. Reposez-vous. Et n'en parlez pas trop, l'Office adore garder les gens en observation.
+> INVENTAIRE : M. HAUTECLAIRE, B. Rang A, 97 %. Échéance : proche.
+Tu n'avais pas demandé à lire ça. Tu ne savais pas qu'on pouvait le lire sur quelqu'un.
+* Le suivre des yeux -> e02_ines
+
+=== e02_bertrand_cahier
+titre: Un homme aimable
+son: office
++1 set bertrand_sait
++1 set bertrand_veut_cahier
+% perso Bertrand
+C'est la première fois que tu vois un homme cesser d'être beau sans qu'un seul muscle ne bouge.
+-- Bertrand : Un cahier.
+-- Toi : Blanc. Avec votre blason. Je l'ai peut-être laissé là-bas.
+-- Bertrand : *Peut-être.* J'aime beaucoup ce mot. On peut en faire tant de choses.
+Il te donne sa carte. Au dos, un montant est déjà écrit à la main. Cinq mille euros. Tu notes qu'il l'avait écrit *avant* de venir.
+> INVENTAIRE : M. HAUTECLAIRE, B. Rang A, 97 %. Échéance : proche.
+* Garder la carte et ne rien promettre -> e02_ines
+* Lui vendre le cahier, là, maintenant -> e02_vendre_cahier
+
+=== e02_vendre_cahier
+titre: Un homme aimable
+son: office
++1 perd registre
++1 unset registre_pris
++1 set cahier_vendu
++1 or 5000
++1 var lien_ines -1
+% perso Bertrand
+Il compte les billets sans les regarder, en te regardant toi. Il glisse le cahier dans son manteau clair, contre lui, et tapote dessus deux fois.
+-- Bertrand : Vous irez loin. Je vous le souhaite, d'ailleurs. Loin et longtemps.
+* Le suivre des yeux -> e02_ines
+
+=== e02_ines
+titre: Ascenseur B
+decor: office
+son: office
+% perso Inès
+Les portes de l'ascenseur se referment sur toi et sur elle. Elle appuie sur le bouton d'arrêt d'un coup de talon de lance, d'un geste qui sent l'habitude.
+-- Inès : Il vous a donné un café ?
+-- Toi : Oui.
+-- Inès : Sucré comme il faut ?
+-- Toi : ... Oui.
+-- Inès : Il a fait lire votre dossier par trois personnes cette nuit. Je suis l'une des trois. Il y a une vidéo du quai. Vous ouvrez une housse. Elle vous parle. On n'a pas le son.
+* « Elle a dit mon prénom. » -> e02_ines_dire
+* « Les morts font des bruits. Demandez à n'importe quel gant. » -> e02_ines_mentir
+* « Je vous le dis si vous me dites pourquoi on a menti sur le compte. » -> e02_ines_echange
+
+=== e02_ines_dire
+titre: Ascenseur B
+son: office
++1 set ines_sait
++1 var lien_ines 2
+% perso Inès
+Elle encaisse. Elle ne dit pas que c'est impossible. Elle te regarde comme une fracture : où, depuis quand, est-ce que ça tient.
+-- Inès : Il y en a eu d'autres. Des corps déjà là quand on arrive. Quatre en deux ans, toujours en housse, toujours avec le visage pris. On nous interdit de les compter.
+Elle remet l'ascenseur en marche.
+-- Inès : Moi je les compte.
+* Rentrer chez toi -> e02_retour
+
+=== e02_ines_mentir
+titre: Ascenseur B
+son: office
++1 set ines_mentie
++1 var lien_ines -1
+% perso Inès
+-- Inès : Les morts font des bruits.
+Elle répète ça tout doucement, et c'est exactement comme si elle le rangeait dans un tiroir avec une étiquette à ton nom.
+-- Inès : Bien. Rentrez chez vous, monsieur Vidal. Fermez à clé.
+* Rentrer chez toi -> e02_retour
+
+=== e02_ines_echange
+titre: Ascenseur B
+son: office
++1 set ines_sait
++1 var lien_ines 2
+% perso Inès
+-- Inès : Vous négociez. Dans un ascenseur. Avec une lance.
+Le coin de sa bouche remonte. Cette fois, il reste en haut presque une seconde entière.
+-- Inès : Parce que ce corps était là avant nous. Pas une heure avant. Des *années* avant. Et que B. H. l'a su avant d'arriver.
+Tu lui dis pour le prénom. Elle ne prend pas de note. Elle remet son stylo dans sa poche, et c'est plus inquiétant.
+-- Inès : Je mets toujours tout sur ma main. Ça, je préfère m'en souvenir.
+* Rentrer chez toi -> e02_retour
+
+=== e02_retour
+titre: Montée de la Grande-Côte, quatrième étage
+decor: chambre
+son: chambre
++ seuil
+% perso La concierge
+La concierge t'arrête dans l'escalier, un plumeau à la main.
+?(cendre<8) -- La concierge : Vous avez l'air d'un mort, monsieur Vidal.
+?(cendre>=8) -- La concierge : Vous cherchez quelqu'un ?
+?(cendre>=8) Tu montres ta clé. Elle regarde la clé, elle regarde la porte, et elle te laisse passer sans avoir l'air convaincue.
+Tu montes. La porte est verrouillée, comme ce matin. Deux tours, tu les entends.
+% perso -
+Un lit, un bureau, une armoire, une cuisine de la taille d'un placard. Tu y habites depuis six ans, et tu pourrais tout décrire les yeux fermés.
+Tu t'arrêtes sur le seuil.
+Quelqu'un est venu.
+* Allumer et regarder -> e02_chambre
+
+=== e02_chambre
+decor: chambre
+son: chambre
+@ fenetre -> e02_n_fenetre
+@ lit -> e02_n_lit
+@ tiroir -> e02_n_tiroir
+@ photo -> e02_n_photo
+@ armoire -> e02_n_armoire
+@ plante -> e02_n_plante
+@ tasses -> e02_n_tasses
+@ porte -> e02_n_porte
+* T'asseoir et écrire à Lucie -> e02_lucie
+
+=== e02_n_fenetre
+rythme: note
+Fermée de l'intérieur. La crémone est rouillée, tu ne l'as pas ouverte depuis mai. Au-dessus de Fourvière, le ciel fait une drôle de tache.
+* Continuer -> e02_chambre
+
+=== e02_n_lit
+rythme: note
+Fait au carré. Tu ne fais jamais ton lit au carré.
+Un creux dans la couverture, au bord. Quelqu'un de léger est resté assis là un bon moment.
+* Continuer -> e02_chambre
+
+=== e02_n_tiroir
+rythme: note
+?(!vu:e02_n_tiroir) L'enveloppe est à sa place. Tu comptes : tout y est. Un voleur qui connaît la cachette et ne prend rien n'est pas un voleur.
+?(vu:e02_n_tiroir) Tout y est.
+* Continuer -> e02_chambre
+
+=== e02_n_photo
+rythme: note
+?(!vu:e02_n_photo & cendre<3) Le cadre du bureau : c'est le double, celui qui reste ici. Lucie et toi devant des pierres levées. Quelqu'un a essuyé la poussière sur son visage à elle. Pas sur le tien.
+?(!vu:e02_n_photo & cendre>=3) Le cadre du bureau. Lucie, devant des pierres levées, le bras passé autour des épaules de personne. Tu regardes longtemps cet endroit vide. Il a ta taille.
+?(vu:e02_n_photo) Elle sourit. Elle a toujours souri à quelqu'un, sur cette photo.
+* Continuer -> e02_chambre
+
+=== e02_n_armoire
+rythme: note
+Trois chemises, un costume noir que tu ne te souviens pas d'avoir acheté. Dans la poche intérieure, un reste de cire rouge, et une odeur de papier.
+* Continuer -> e02_chambre
+
+=== e02_n_plante
+rythme: note
+?(!vu:e02_n_plante) La terre est humide. Elle est toujours humide. Tu as toujours cru que c'était la concierge.
+?(!vu:e02_n_plante) Entre les feuilles, quelque chose brille, enfoncé dans la terre comme une graine.
+?(vu:e02_n_plante & !obj:ecu) Quelque chose brille encore dans la terre.
+?(obj:ecu) La plante se porte à merveille. C'est vexant.
+* Fouiller la terre [si !obj:ecu] -> e02_ecu
+* Laisser -> e02_chambre
+
+=== e02_ecu
+rythme: note
++1 obj ecu
+> INVENTAIRE : écu aux branches d'olivier, 1767. A servi une fois.
+Une seule fois. Pour une pièce, c'est peu.
+* Continuer -> e02_chambre
+
+=== e02_n_tasses
+rythme: note
+?(!vu:e02_n_tasses) Deux tasses. Il y en a toujours eu deux, tu n'en utilises qu'une. Tu prends l'autre pour la ranger.
+?(!vu:e02_n_tasses) Elle est encore chaude.
+?(vu:e02_n_tasses) Tiède, maintenant.
+* Continuer -> e02_chambre
+
+=== e02_n_porte
+rythme: note
+Deux tours. Aucune éraflure. Personne n'est entré par là.
+D'ailleurs, tu recomptes : une porte, une seule. Tu ne sais pas pourquoi ça ne te rassure pas.
+* Continuer -> e02_chambre
+
+=== e02_lucie
+titre: Lucie
+decor: chambre
+son: chambre
+Tu t'assois au bord du lit. Tu écris, tu effaces, tu écris.
+~ Toi : Longue journée. Tu dors ?
+Elle répond tout de suite. Elle répond toujours tout de suite.
+~ Lucie : Non. Il fait beau ici. On voit les étoiles.
+~ Lucie : Tu viens bientôt ?
+* « Bientôt. Je mets de côté. » -> e02_lucie_bientot
+* « Tu te souviens combien on avait compté de pierres, aux Bondons ? » -> e02_lucie_pierres
+* « Il est arrivé quelque chose, aujourd'hui. » -> e02_lucie_chose
+
+=== e02_lucie_bientot
+titre: Lucie
+son: chambre
+~ Lucie : Ne te presse pas. Il y a de la place pour tout le monde.
+Tu souris. Puis tu relis. *De la place pour tout le monde.* C'est gentil. C'est même un peu trop bien repassé, pour une fille qui écrivait « jtm » et cassait une assiette par semaine.
+* Poser le téléphone -> e02_appel
+
+=== e02_lucie_pierres
+titre: Lucie
+son: chambre
++1 set pierres_demandees
+Les trois petits points apparaissent. Disparaissent. Reviennent.
+~ Lucie : Toutes.
+Tu attends la suite. Il n'y a pas de suite.
+Tu reposes le téléphone à l'envers sur la couverture. Tu ne saurais pas dire exactement pourquoi.
+* Rester un moment dans le noir -> e02_appel
+
+=== e02_lucie_chose
+titre: Lucie
+son: chambre
+~ Lucie : Je sais.
+~ Lucie : Je veux dire : j'imagine. Tu as eu mal ?
+~ Toi : Pas longtemps.
+~ Lucie : C'est bien. C'est de moins en moins long.
+* Relire la dernière phrase -> e02_appel
+
+=== e02_appel
+titre: Une heure quarante
+decor: chambre
+son: chambre
+% bruit sms
+Le téléphone vibre. Ce n'est pas Lucie.
+~ Mado : Habille toi. En bas ds 5 min
+~ Mado : Ton quinzième. Je sais ou ils l'ont mis
+* Descendre -> e02_camion
+
+=== e02_camion
+titre: Le camion
+decor: rue
+son: pluie
+% perso Mado
+Elle conduit comme elle parle, sans clignotant.
+?(cendre<2) -- Mado : Le gardien de nuit me doit un service. Son frère, c'est moi qui l'ai fermé. On a une heure.
+?(cendre>=2) -- Mado : Le gardien de nuit me doit un service. Son frère, c'est moi qui l'ai fermé. On a une heure. Et arrêtez de me regarder comme ça, je vous vouvoie si je veux.
+-- Toi : Pourquoi tu fais ça ?
+Elle ne répond pas. Au feu, elle fredonne, les yeux sur les essuie-glaces. Une vieille chose à quatre temps, de celles qu'on chante aux petits pour qu'ils mangent.
+-- Mado : *La pierre d'abord, le loup derrière, la cloche après, le soir par terre...*
+-- Toi : C'est quoi ?
+-- Mado : Rien. Ma grand-mère. Elle était de Marvejols.
+Le feu passe au vert. Elle ne chantera pas la suite, tu le vois à sa mâchoire.
+?(theo_mort) Un peu plus loin, elle dit, sans quitter la route des yeux : « Tu me raconteras, pour le petit. Pas ce soir. Mais tu me raconteras. »
+* Vous garer sous la tour, côté livraisons -> e02_morgue_entree
+
+=== e02_morgue_entree
+titre: Sous-sol moins trois
+decor: morgue
+son: morgue
++ seuil
++1 repos
+L'Office a deux entrées. Celle des vivants a un tapis rouge les jours de remise de médailles. Celle-ci a une rampe et un tuyau d'arrosage.
+% perso Mado
+-- Mado : Je fais le guet. Tu regardes, tu touches pas. Enfin, tu touches *peu*.
+Un néon hésite. Une rangée de tiroirs en acier, un bureau, une table occupée.
+Tu comptes, évidemment.
+* Chercher -> e02_morgue
+
+=== e02_morgue
+decor: morgue
+son: morgue
+@ tiroirs -> e02_n_tiroirs
+@ tiroir_vide -> e02_n_vide
+@ table -> e02_n_table
+@ registre -> e02_n_registre
+@ consignes -> e02_n_consignes
+@ sortie -> e02_n_sortie
+@ coffret [si !obj:coffret] -> e02_n_coffret
+* Rejoindre Mado [si obj:coffret] -> e02_suaire_avant
+* Recompter les tiroirs -> e02_recompte
+
+=== e02_n_tiroirs
+rythme: note
+?(!vu:e02_n_tiroirs) Les étiquettes vont de 1 à 17. Tu tires le premier : c'est un des gamins de ce matin. Celui de l'écusson neuf. Il a toujours les yeux fermés. Tu es content de l'avoir fait.
+?(vu:e02_n_tiroirs) Dix-sept étiquettes. Tu ne les ouvres pas toutes. Tu en as envie, et c'est justement pour ça.
+* Continuer -> e02_morgue
+
+=== e02_n_vide
+rythme: note
++1 set tiroir_vu
+Un tiroir ouvert, sans numéro. Vide.
+Le drap a gardé une forme, un corps de ta taille. À l'intérieur du battant, des rayures fines, régulières, par paquets de cinq. Quelqu'un a compté quelque chose, là-dedans, dans le noir. Longtemps.
+* Continuer -> e02_morgue
+
+=== e02_n_table
+rythme: note
+Un drap blanc, une forme en dessous. L'étiquette au pied dit : « En attente ». La case du nom est vide, la case de la date aussi.
+La forme ne respire pas. Le drap, si.
+* Continuer -> e02_morgue
+
+=== e02_n_registre
+rythme: note
++1 set registre_morgue
+Le registre des entrées. Dernière page, une main pressée : « Corps n° 15, Gorge de Loup. Autopsie confiée à un prestataire extérieur (Belkacem). Résultat : *le sujet est mort au moins quatre fois.* »
+Et dans la marge, en rouge, une autre main : « Refaire. »
+* Continuer -> e02_morgue
+
+=== e02_n_consignes
+rythme: note
+Consignes de nuit. Étiqueter. Compter. Recompter. *En cas d'écart, ne pas recompter une troisième fois.*
+Quelqu'un a ajouté au stylo : « SÉRIEUX les gars ».
+* Continuer -> e02_morgue
+
+=== e02_recompte
+rythme: note
++ var recompte 1
+?(recompte<1) Dix-sept étiquettes. Dix-sept poignées. Et un tiroir sans numéro.
+?(recompte=1) Dix-sept étiquettes. Dix-huit poignées, sans compter le tiroir ouvert. Tu as dû sauter une ligne.
+?(recompte>=2) Dix-neuf.
+?(recompte>=2) Tu n'as sauté aucune ligne. Derrière toi, le drap de la table vient de glisser au sol, tout doucement, comme quand quelqu'un se lève en essayant de ne réveiller personne.
+* Continuer [si recompte<3] -> e02_morgue
+* Te retourner [si recompte>=3] -> e02_suaire_veille
+
+=== e02_n_sortie
+rythme: note
+Par le hublot, tu vois Mado de dos, les bras croisés, qui bloque le couloir à elle toute seule. Elle lève un pouce sans se retourner.
+* Continuer -> e02_morgue
+
+=== e02_n_coffret
+rythme: note
++1 obj coffret
+Effets personnels du quinzième. Un sac transparent, une étiquette, et là-dedans un petit coffret cylindrique cerclé de quatre anneaux. Bois noir, laiton usé par des doigts.
+> INVENTAIRE : coffret de clerc. Appartient à M. VIDAL.
+Tu regardes autour de toi, comme si un autre monsieur Vidal allait lever la main.
+* Continuer -> e02_morgue
+
+=== e02_suaire_avant
+titre: Moins trois
+decor: morgue
+son: morgue
+Tu recules vers la porte, le coffret sous le bras.
+La table est vide. Elle ne l'était pas.
+% bruit porte
+Tous les verrous de la salle tombent ensemble. De l'autre côté, Mado se met à tambouriner.
+* Lever les yeux -> e02_suaire
+
+=== e02_suaire
+titre: Le drap
+decor: morgue
+son: morgue
+% monstre suaire garde
+Il est contre le plafond, replié dans l'angle comme un linge oublié. Il descend pan par pan. Il n'y a personne dedans. Il y a la *place* de quelqu'un.
+À la hauteur du cœur, une étiquette épinglée : « En attente ».
+Il s'incline vers toi, et tu comprends ce qu'il attend.
+! combat suaire -> e02_apres_suaire
+
+=== e02_suaire_veille
+titre: Le drap
+decor: morgue
+son: morgue
++1 obj coffret
+% monstre suaire_veille sort
+Il est debout. Il est très grand. Il a un tiroir sous chaque bras, et il cherche visiblement lequel est à ta taille.
+Sur le bureau, un petit coffret de laiton brille dans un sac transparent. Tu l'attrapes au passage. Il y a ton nom sur l'étiquette, tu auras tout le temps d'y penser si tu es encore vivant.
+! combat suaire_veille -> e02_apres_suaire
+
+=== e02_apres_suaire
+titre: Plié
+decor: morgue
+son: morgue
++1 obj baume
++1 obj ampoule
++1 set suaire_vaincu
+Il retombe en tas. Tu restes au-dessus, le souffle court, et tes mains font une chose idiote : elles le plient. En deux, en quatre, bien à plat.
+Les verrous se rouvrent.
+> Compétence propre : progression. Vous savez ranger.
++1 offre demeure quittance expulsion
+* Sortir -> e02_photo
+
+=== e02_photo
+titre: Le gardien de nuit
+decor: rue
+son: pluie
+% perso Mado
+Mado a démarré avant que tu aies fermé la portière. Elle ne dit rien jusqu'au pont. Puis elle sort une enveloppe de sa manche.
+-- Mado : Le gardien m'a donné ça. Ils ont réussi à décoller la pierre, du visage. Ils ont fait un cliché avant que le corps disparaisse.
+-- Mado : Je l'ai regardé. J'aurais pas dû.
+Elle pose l'enveloppe sur tes genoux, à côté du coffret.
+* Ouvrir l'enveloppe -> e02_visage
+* Regarder d'abord le coffret [si !coffret_ouvert] -> e02_coffret
+
+=== e02_coffret
+titre: Quatre anneaux
+decor: rue
+son: pluie
+Quatre anneaux qui tournent, cinq dessins sur chacun : une main, une cloche, une pierre levée, un soleil couché, un loup. Un repère sur le côté, une petite pointe de laiton.
+Ce n'est pas le genre de serrure qu'on force. C'est le genre qu'on récite.
+Mado regarde la route. Il est dans ton sac, il sera encore dans ton sac demain.
+* Ouvrir l'enveloppe -> e02_visage
+
+=== e02_visage
+titre: Le cliché
+decor: rue
+son: pluie
++1 echo visage
+% plan proche
+Un visage gris, les yeux clos, encadré de débris de roche. L'éclairage est mauvais. Le flash a brûlé une joue.
+Il est un peu plus maigre que toi. Il a une cicatrice que tu n'as pas, au sourcil.
+Pour le reste, il a tout à fait ta tête.
+% coeur 2.6
+Tu cherches quelque chose à dire. Mado a trouvé avant toi, mais ce n'est pas une phrase, c'est juste sa main qui lâche le levier de vitesse et vient se poser sur la tienne.
+?(coffret_ouvert) Dans le coffret, il y avait une carte postale. Tu la retournes encore une fois. L'écriture, au dos, tu l'avais reconnue tout de suite. C'est toi qui as une écriture de notaire.
+* Continuer à rouler -> e02_fin
+
+=== e02_fin
+decor: vide
+son: systeme
+rythme: pose
+Tu ne dors pas. Personne ne dormirait. Vers cinq heures, tu te lèves, tu allumes la lampe du bureau, et tu regardes ton propre visage noir et blanc jusqu'à ce qu'il redevienne celui d'un inconnu.
+Le sourcil. Tu touches le tien. Lisse.
+> Rappel : un exemplaire non réclamé a quitté le dépôt cette nuit, par ses propres moyens.
+> Si vous le croisez, merci de ne pas engager la conversation.
+On frappe à la porte. Trois coups légers, espacés.
+Il n'y a qu'une porte, chez toi. Le bruit vient de l'armoire.
+! episode -> e03_debut

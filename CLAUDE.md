@@ -1,35 +1,44 @@
-# Les Registres de Cendre (LitRPG web)
+# Zone blanche (LitRPG web)
 
-Livres dont vous êtes le héros. HTML/CSS/JS navigateur + PHP (`save.php`). **Pas de Node, pas de build, pas de GitHub Actions** : Hostinger déploie le repo tel quel à chaque push sur `main`.
+Livre dont tu es le héros, en épisodes, avec scènes 3D (Three.js). HTML/CSS/JS navigateur + PHP (`save.php`). **Pas de Node, pas de build, pas de GitHub Actions** : Hostinger déploie le repo tel quel à chaque push sur `main`.
 
 ## Règle n°1 : aucun spoil
 Le propriétaire est le seul lecteur. Ne jamais raconter l'intrigue, les fins, les secrets ou les énigmes dans le chat, les messages de commit ou les noms de branche. Un synopsis d'accroche est permis. Les spoils vont dans `docs/BIBLE-SPOILERS.md` et `books/`.
 
-## Ajouter un tome
-1. Demander les remarques du lecteur (bouton « Copier le rapport pour Claude »).
-2. Lire `docs/BIBLE-SPOILERS.md`.
-3. Créer `books/tomeN/` (`meta.json` + `.txt`), l'ajouter à `books/index.json`.
-4. Vérifier : `node tools/verif.js tomeN` (outil de dev uniquement) : 0 erreur, aucune scène jamais visitée hors énigmes, aucun blocage.
-5. Contrôler l'affichage en 390 px de large, puis push.
+## Ajouter des épisodes
+1. Demander le rapport de lecture (bouton « Copier le rapport pour Claude ») : il contient les remarques et l'état codé de la partie (base64 : drapeaux, variables, objets, compétences).
+2. Lire `docs/BIBLE-SPOILERS.md` (vérités, plan des saisons, fils ouverts).
+3. Créer `books/zone-blanche/epNN.txt` (scènes préfixées `eNN_`, première scène avec `+ seuil`), l'ajouter à `episodes` dans `meta.json`, et remplacer le `! asuivre` du dernier épisode par `! episode -> eNN_debut`. La partie en cours reprend là.
+4. `node tools/verif.js` : 0 erreur, aucune scène jamais visitée, aucun blocage ; combats autour de 80-100 % (attentif) et 35-90 % (moyen).
+5. Contrôler l'affichage en 390 px, puis push.
 
-Cibles : plusieurs heures de jeu (viser plus long que le tome I, ~24 000 mots, 365 scènes), choix aux conséquences différées, savoirs (`echo`) qui ouvrent des choix après une mort, 5 fins ou plus, combats lisibles.
+Plus de 50 épisodes prévus, 10 à 15 min chacun (~2 000 à 2 500 mots lus), chacun finit sur une accroche. Ton : sombre, tendu, humour sec, moments épiques. Le héros est « tu », masculin, `{nom}` = prénom choisi, nom de famille Vidal.
+
+## Règles de jeu
+**Aucune indication au joueur** : pas de marquage des annexes, des choix débloqués, des stats testées, des chances, des objets importants, des points à toucher, ni d'aide de combat. Pas de journal, de codex ni de récapitulatif ; chaque info passe une fois ; pas de retour en arrière. Statut, sac et carnet vierge restent consultables. Préférer les réponses tapées (`! saisie`, avec beaucoup de variantes) aux choix débloqués quand il s'agit de se souvenir. Énigmes corsées mais jamais bloquantes : l'échec mène ailleurs, parfois moins bien.
 
 ## Format des scènes
-    === id
-    titre: …        decor: nom (assets/art.js)     son: vent|pluie|feu|taverne|goutte|caveau|cloche|aube
+    === e01_id
+    titre: …        decor: nom        son: nom        rythme: pose | note
     + op args       (+1 = une fois par partie)
-    ?(cond) paragraphe conditionnel
-    > message système
-    * libellé [si cond] [jet esprit 9] [prix 3] -> cible / cible_si_échec
+    ?(cond) paragraphe conditionnel (marche aussi devant >, >>, --, ~, %)
+    > fenêtre du Système        >> fenêtre pâle
+    -- Nom : réplique           ~ Nom : SMS          (Toi = le héros)
+    % effet
+    @ point [si cond] -> cible  (objet touchable du décor : la scène devient une fouille)
+    * libellé [si cond] [jet sens 9] [prix 300] -> cible / cible_si_échec
     ! combat ennemi -> victoire / fuite
-    ! saisie réponse|variante -> ok / ko
-    ! aller cond -> cible
-    ! mort épitaphe
-    ! fin id Titre
-Une ligne = un paragraphe. **Aucune indication au joueur** : pas de marquage des quêtes annexes, des choix débloqués, des stats testées, des chances aux dés, ni d'aide de combat. **Aucun rappel de savoir** : stats et sac consultables, mais pas de codex, journal, succès ni récapitulatif dans le texte ; chaque info passe une fois ; le carnet ne contient que ce que le lecteur écrit. Préférer les réponses tapées (`! saisie`) aux choix débloqués quand il s'agit de se souvenir. Les annexes (détours qui reviennent au chemin principal) sont des choix comme les autres et coûtent le même temps.
-Effets : set unset echo var vaut xp pv pvmax encre repos or vigueur adresse esprit obj perd classe codex succes veilleuse.
-Conditions : `a & !b | c`, `obj:x`, `classe:x`, `vu:scene`, `echo:x`, `var>=n`, `cendre>=n` (nombre de morts).
-Un `! aller` est évalué avant les effets de la scène. Les `?()` aussi.
+    ! saisie réponse|variante -> ok / ko      (#cendre = nombre de morts)
+    ! aller cond -> cible · ! nom -> cible · ! mort épitaphe
+    ! episode -> e02_debut · ! asuivre · ! fin id Titre
+Une ligne = un paragraphe, révélé au toucher. `rythme: pose` = tout d'un coup, panneau haut (moments forts). `rythme: note` = légende d'une fouille, la caméra ne bouge pas, un seul choix « Continuer » qui revient.
+Effets `+` : set unset echo (survit à la mort) var vaut eveil rang xp pv pvmax mana repos or force agilite sens volonte obj perd comp offre titre seuil (point de retour).
+Conditions : `a & !b | c`, `obj:x`, `vu:scene`, `echo:x`, `comp:x`, `porte:x`, `titre:x`, `var>=n`, `cendre>=n` (morts). `! aller` et `?()` sont évalués avant les effets de la scène, les choix après.
+Effets `%` : decor · perso Nom+Nom (ou -) · monstre id pose · pose x · objet id · plan proche|loin|haut|sol · son · bruit · secousse n · flash #c · rouge · gris · noir · jour · coeur n|stop.
+
+## 3D (`assets/3d/`)
+`monde.js` (rendu, caméra, gestes) · `decors-ville.js`, `decors-colline.js` · `personnages.js` (PERSOS : clé = nom affiché dans les répliques) · `creatures.js` (poses) · `objets.js` (à prendre en main ; `emettre('x')` déclenche `evenements.x` de `meta.json`) · `outils.js` (matières, contours, textures). Aucune image : tout est modélisé en code. Three.js est vendu dans `assets/vendor/` (bundle minifié de three 0.188).
+Captures : `node tools/galerie.js <dossier> decor:quai fouille:quai:0:0 perso:rue:Inès monstre:tunnel:controleur:lourd objet:montre:0:3.14`.
 
 ## Combats
-Intentions : lourd → esquiver · rapide → parer · garde → feinter · sort → frapper. Le texte `tell` doit permettre de la deviner sans la nommer.
+Intentions : lourd → esquiver · rapide → parer · garde → feinter · sort → frapper. Le texte `tell` et la posture 3D doivent permettre de la deviner sans la nommer. `faible` / `resiste` : fer, froid, ombre, son, feu.

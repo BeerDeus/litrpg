@@ -1,0 +1,498 @@
+// ÉPISODE 4 — La colline qui sonne
+
+=== e04_debut
+titre: Montée Saint-Barthélemy
+decor: rue_rouge
+son: brasier
++ seuil
++1 repos
+Troisième coup.
+Ils montent par milliers. En chaussettes, en costume, avec une casserole encore à la main. Un homme porte sa fille endormie et sa fille est la seule à avoir l'air inquiète.
+Tu te mets en travers. Ils te contournent, comme l'eau contourne une pierre. Leurs yeux sont ouverts et il n'y a personne au balcon.
+% perso Yanis
+-- Yanis : Pouls à quarante. Tous le même. Ils ne marchent pas, on les *tire*.
+Toi, tu n'entends qu'une cloche. Elle ne te demande rien. Tu te dis que c'est peut-être parce que tu figures déjà sur sa liste.
+> Cinq coups avant fermeture des portes. Il en reste deux.
+En haut de la rue, Hauteclaire a déployé un cordon blanc et des projecteurs. Devant le cordon, un camion orange que tu connais bien, et une femme de soixante et un ans qui hurle sur un colonel.
+* La rejoindre -> e04_cordon
+
+=== e04_cordon
+titre: Le cordon
+decor: rue_rouge
+son: brasier
+% perso Mado
+-- Mado : Ils laissent monter tout le monde ! Ils ont l'ordre de laisser *monter* ! Ils disent qu'une brèche rouge, ça se referme quand elle a eu son compte !
+-- Mado : Et ils ont une petite liste, pour ceux qu'on sort de la file. Des adhérents. Des *adhérents*, comme à la salle de sport !
+?(theo_vivant & !theo_blesse) Théo est sur le toit du camion et attache des gens entre eux avec des sangles de housse, par paquets de dix. C'est idiot. Ça les ralentit. C'est la seule chose qui marche.
+?(theo_blesse) Un grand dadais avec un plâtre et une blouse d'hôpital dirige la circulation d'un seul bras. Théo s'est évadé en apprenant la nouvelle. Il a gardé la perfusion.
+?(theo_mort) Il y a un casque trop grand sur le tableau de bord. Mado a mis le contact, les phares, et elle parle au casque quand elle croit qu'on ne la regarde pas.
+Deux coups. Tu ne pourras pas être partout.
+* Prendre la première décision -> e04_choix
+
+=== e04_choix
+decor: rue_rouge
+son: brasier
+! aller coups>=2 -> e04_cinquieme
+?(coups<1) Le vent sent le fer et l'encens. Quelque part au-dessus, on remonte un mécanisme énorme.
+?(coups=1) % bruit cloche
+?(coups=1) Quatrième coup. Les premiers ont dû atteindre l'esplanade.
+* Ouvrir une traboule sous la rue et y détourner la foule [si !fait_traboule] -> e04_traboule
+* Mettre la main courante sous le nez du colonel [si registre_pris & !fait_cahier] -> e04_cahier
+* Aller au cordon trouver Inès [si !fait_ines] -> e04_ines
+* Aider Yanis à réveiller les gens un par un [si !fait_yanis] -> e04_yanis
+* Demander à Mado ce qu'elle a dans son camion [si !fait_mado] -> e04_mado
+
+=== e04_traboule
+titre: Une porte de trop
+decor: rue_rouge
+son: brasier
++1 var coups 1
++1 set fait_traboule
+Tu comptes les portes de la rue. Tu les comptes à voix haute, en marchant, la main sur les murs. Vingt-deux. Vingt-trois.
+La vingt-quatrième n'a pas de numéro.
+?(obj:jeton) Tu poses le jeton de cuivre contre le bois. Il y entre comme dans du beurre, et la porte s'ouvre à deux battants, assez large pour un char de carnaval.
+?(!obj:jeton) Tu pousses. Elle cède d'une largeur d'épaule. C'est peu. C'est quelqu'un à la fois.
+?(obj:jeton) La foule s'y engouffre sans changer de sourire. Elle ressort, d'après Yanis, dans une laverie automatique et sur quatre étages de la Croix-Rousse.
+* Continuer [si obj:jeton] -> e04_traboule_ok
+* Tirer les gens un par un [si !obj:jeton] -> e04_traboule_peu
+
+=== e04_traboule_ok
+titre: Une porte de trop
+son: brasier
++1 set foule_sauvee
++1 xp 20
+Tu en comptes trois mille. Tu arrêtes de compter à trois mille, et c'est la première fois de ta vie que tu arrêtes.
+* Retourner au cordon -> e04_choix
+
+=== e04_traboule_peu
+titre: Une porte de trop
+son: brasier
++1 xp 10
+Soixante et onze personnes. Tu as mal aux épaules. La soixante et onzième est la petite fille, dans les bras de son père. Elle te dit merci, très poliment, et elle referme la porte derrière eux.
+* Retourner au cordon -> e04_choix
+
+=== e04_cahier
+titre: Entrés, sortis
+decor: rue_rouge
+son: brasier
++1 var coups 1
++1 set fait_cahier
++1 set foule_sauvee
++1 xp 20
+Tu ouvres le cahier blanc sur le capot de la jeep, à la page de Gorge de Loup, et tu poses le doigt sur la ligne raturée.
+-- Toi : Vingt-deux entrés. Huit sortis. Quatorze cachés dans une colonne. J'ai la même chose en photo, chez quelqu'un qui n'est pas ici. Ce soir, vous voulez une colonne de combien ?
+Le colonel n'est pas un mauvais homme. C'est un homme avec un crédit. Il regarde le cahier, il regarde la file, il regarde ses vingt ans de carrière.
+Il décroche sa radio.
+-- Le colonel : À toutes les unités. Fermez l'accès. Fermez-moi *tout*. Je prends sur moi.
+Derrière lui, quelqu'un en manteau clair cesse de sourire.
+* Retourner au camion -> e04_choix
+
+=== e04_ines
+titre: Le cordon, de l'autre côté
+decor: rue_rouge
+son: brasier
++1 var coups 1
++1 set fait_ines
+% perso Inès
+Elle est seule au bout du cordon, casque par terre. Son écusson aussi est par terre.
+?(ines_mentie & !ines_sait) -- Inès : Les morts font des bruits, hein ?
+?(ines_mentie & !ines_sait) Tu lui dis la vérité. Le prénom, la voix, le visage. Tout. C'est tard, et c'est quand même mieux que jamais. Elle écoute jusqu'au bout sans t'aider une seule fois.
+?(ines_sait) -- Inès : J'ai refusé l'ordre. On m'a demandé de le refuser par écrit. Vous avez un stylo ? J'ai perdu le mien dans quelqu'un.
+-- Inès : La chose, là-haut, c'est une cloche avec un corps autour. J'ai une lance et une très mauvaise humeur. À deux, on peut lui faire un trou avant qu'il descende.
+Elle montre un trait d'encre sur sa paume. Une trajectoire, un angle, un point d'interrogation.
+* « Montrez-moi. » -> e04_ines_ok
+
+=== e04_ines_ok
+titre: Un angle et un point d'interrogation
+decor: rue_rouge
+son: brasier
++1 var lien_ines 2
++1 set ines_sait
++1 set coup_ines
++1 xp 15
+% perso Inès
+Vous montez sur un toit. Elle te fait poser la main sur la hampe, juste sous la sienne, parce qu'il faut quelqu'un qui *voie* où frapper, et que toi, les choses, tu les vois.
+> INVENTAIRE : cloche, bronze, 1516. Fêlure ancienne, côté cœur.
+Tu lui dis où. Elle lance.
+% flash #9fc4ff
+% secousse 1
+Très loin, très haut, une note déraille.
+-- Inès : *Oh*, dit-elle, comme quelqu'un qui vient de goûter quelque chose de bon.
+Sa main est restée sur la tienne. Elle s'en rend compte avant toi.
+* Redescendre -> e04_choix
+
+=== e04_yanis
+titre: Un par un
+decor: rue_rouge
+son: brasier
++1 var coups 1
++1 set fait_yanis
++1 var lien_yanis 2
++1 obj baume
++1 obj baume
++1 xp 10
+% perso Yanis
+Il a trouvé la méthode. Il faut leur dire leur nom à l'oreille. Pas n'importe comment : comme quelqu'un qui les attend pour dîner.
+Tu lis les noms sur les sacs, les badges, les alliances. *Inventaire* te les donne presque sans effort. Marguerite. Ousmane. Jean-Philippe, pardon, Jean-Phi. Un à un, ils clignent des yeux et demandent où sont leurs chaussures.
+Il y en a cent douze. Yanis pleure un peu, sans s'arrêter de travailler, comme on transpire.
+-- Yanis : Ça ne sert presque à rien.
+-- Toi : Presque.
+-- Yanis : Presque.
+Il te bourre les poches de baumes avant que tu repartes.
+* Retourner au camion -> e04_choix
+
+=== e04_mado
+titre: Le camion
+decor: rue_rouge
+son: brasier
++1 var coups 1
++1 set fait_mado
++1 set coup_gants
++1 var lien_mado 2
++1 obj fusee
++1 obj medaille
++1 xp 10
+% perso Mado
+-- Mado : Trois cents kilos de poussière de cristal. Tout ce qui faisait moins de quarante grammes. Six ans que je la garde.
+Elle tape sur la cloison avec affection.
+-- Mado : C'est de la poussière, il disait, le petit monsieur. Ça gèle à moins quatre-vingts quand on l'allume. Les gars vont la verser dans la fontaine de l'esplanade, juste sous lui. Il va avoir froid aux pieds.
+Elle retire de son cou une petite médaille usée et te la passe sans te demander ton avis.
+-- Mado : Saint Privat. Patron de Mende. Il s'est fait tuer dans une grotte plutôt que de dire où étaient les gens. Ma grand-mère disait que c'était le seul saint qui savait fermer sa gueule.
+* Retourner au milieu de la rue -> e04_choix
+
+=== e04_cinquieme
+titre: Cinquième coup
+decor: rue_rouge
+son: brasier
++ seuil
+% bruit cloche
+% secousse 1.2
+Cinquième coup.
+Les pavés sautent dans leur lit. Derrière toi, la rue se replie comme une carte : il n'y a plus qu'une direction, et elle monte.
+% perso Bertrand
+Au pied du dernier escalier, un homme en manteau clair t'attend. Il a étalé une nappe de papier sur un capot de voiture. Il a prévu deux stylos.
+* T'approcher -> e04_bertrand
+
+=== e04_bertrand
+titre: Un contrat
+decor: rue_rouge
+son: brasier
+% perso Bertrand
+?(bertrand_sait) -- Bertrand : Monsieur Vidal. L'homme qui sait compter jusqu'à quinze.
+?(!bertrand_sait) -- Bertrand : Monsieur Vidal. Le miraculé.
+-- Bertrand : Je ne peux pas entrer là-haut. Je le voudrais, je vous le jure. Mais à mon niveau, une victoire de plus et je passe S. Et je ne suis pas... prêt.
+Il a dit « prêt » comme d'autres disent « assuré ».
+-- Bertrand : Vous, vous pouvez. Je vous propose la Maison. Une arme digne de ce nom. Quarante mille euros, ce soir, sur l'honneur. Vous signez, vous montez, vous sauvez cette ville, et moi je tiens la lampe.
++1 obj contrat
+* Signer -> e04_signer
+* « Quelque chose me gêne, dans ce contrat. » -> e04_gene
+* Le lui rendre sans un mot et prendre l'escalier -> e04_refuser
+
+=== e04_gene
+titre: Un contrat
+decor: rue_rouge
+son: brasier
+% perso Bertrand
+-- Bertrand : Mais je vous écoute. Qu'est-ce qui vous gêne ?
+! saisie la date|date|votre date|la date du rang S|la date du rang|le rang S|rang S|l'échéance|échéance|votre échéance|la saint-jean|saint-jean|la veille de la saint-jean|le transfert|transfert|le transfert de la date|l'annexe|annexe|annexe b|l'annexe b|le dos|le verso|le 23 juin|23 juin|l'article 4|article 4|le paragraphe 9 -> e04_gene_ok / e04_gene_ko
+
+=== e04_gene_ko
+titre: Un contrat
+decor: rue_rouge
+son: brasier
+% perso Bertrand
+Il a un petit rire soulagé, très bref, qu'il transforme en toux.
+-- Bertrand : Ce n'est que du papier. Tout se discute. Après.
+* Signer -> e04_signer
+* Le lui rendre et prendre l'escalier -> e04_refuser
+
+=== e04_gene_ok
+titre: Un contrat
+decor: rue_rouge
+son: brasier
++1 set clause_lue
++1 xp 25
++1 obj lame_blanche
+% perso Bertrand
+Le sourire reste. C'est tout ce qui reste.
+-- Bertrand : Vous avez de bons yeux.
+-- Toi : Qu'est-ce qui arrive, la veille de la Saint-Jean, à ceux qui sont rang S ?
+Il regarde le ciel rouge. Longtemps. Tu vois, sous le manteau, sous le hâle et les abribus, un homme de quarante-cinq ans qui a très peur depuis très longtemps.
+-- Bertrand : On vient les chercher. J'ai vu l'avis. Mon frère en avait un, déjà, en 2023. Il était si fier de sa lettre.
+Il défait la lame de son propre ceinturon et te la tend, la garde en avant. Sans contrat.
+-- Bertrand : Prenez. Ne me remerciez pas. Je vous aurais laissé signer.
+* Monter -> e04_marches
+
+=== e04_signer
+titre: Un contrat
+decor: rue_rouge
+son: brasier
++1 set contrat_signe
++1 or 40000
++1 obj lame_blanche
++1 var lien_ines -1
+% perso Bertrand
+Tu signes. Quelle belle écriture, dit-il.
+Il souffle sur l'encre. Et quelque chose quitte ses épaules, tu le vois *physiquement*, comme on voit un manteau glisser d'un dossier de chaise. Il inspire à fond. Il a dix ans de moins. Il a les larmes aux yeux.
+Au même moment, une aiguille glacée te traverse la nuque.
+> Transfert accepté. Échéance personnelle : 23 juin.
+> Félicitations.
+-- Bertrand : Merci, dit-il. Oh, merci. Bonne chance.
+* Monter -> e04_marches
+
+=== e04_refuser
+titre: Un contrat
+decor: rue_rouge
+son: brasier
++1 set contrat_refuse
+% perso Bertrand
+Il ne te retient pas. Il lisse la feuille du plat de la main, plusieurs fois, là où il n'y a pas de pli.
+-- Bertrand : La prochaine fois, alors, dit-il.
+Il te laisse l'exemplaire. Il doit en avoir d'autres.
+* Monter -> e04_marches
+
+=== e04_marches
+titre: Cinq cent soixante marches
+decor: rue_rouge
+son: brasier
++ seuil
+% plan haut
+L'escalier passe entre deux murs de jardin. Il n'a jamais été aussi long. À mi-hauteur, des affaires commencent à joncher les marches, bien alignées sur le côté : des clés, des lunettes, un dentier dans un mouchoir. *Avec vos effets personnels.* Les gens obéissent si bien.
+Tu ramasses un doudou, tu ne sais pas pourquoi. Tu le poses sur un muret, plus haut, là où on le verra en redescendant.
+La cloche ne sonne plus. Elle attend. On entend la chaîne qui la retient, et ce grincement-là, tu le connais. C'est celui d'une barre de portillon.
+?(double_vu) Quelqu'un est passé avant toi. Une peau de clémentine, une marche sur vingt, comme des cailloux dans un conte.
+?(cendre>=6) Une vieille femme en chaussons, assise contre le mur, te regarde monter. « Je vous connais, vous. » Elle cherche. « Non. Je vous demande pardon. Je croyais que je vous connaissais. » Tu lui dis que ce n'est rien. Tu montes un peu plus vite.
+En haut de la troisième volée, un homme barre le passage.
+* Continuer jusqu'à lui -> e04_veilleur
+
+=== e04_veilleur
+titre: Celui qui garde
+decor: rue_rouge
+son: brasier
+% monstre garde_porte garde
+Un casque, une épaule de pierre, une lampe frontale qui n'éclaire rien. La roche l'a remis debout et l'a posté là. Sur sa poitrine, un écusson blanc et or, tout neuf, avec un pli.
+Il a les paupières fermées. Ce n'est pas la pierre qui a fait ça. C'est quelqu'un, avec le pouce, il y a quelques jours, sur un quai de métro.
+Il lève un bras. Et le bras reste en l'air, il tremble. Quelque chose là-dedans hésite, quelque chose attend un mot, comme les gens d'en bas quand on leur parle à l'oreille.
+! saisie Lenoir|A Lenoir|monsieur Lenoir|M Lenoir -> e04_lenoir / e04_veilleur_ko
+* Lever ton arme -> e04_veilleur_combat
+
+=== e04_veilleur_ko
+titre: Celui qui garde
+decor: rue_rouge
+son: brasier
+% monstre garde_porte lourd
+Il penche la tête. Il a vraiment écouté. Il cherche à qui tu parles, il regarde même derrière lui.
+Ce n'est pas lui. Alors ce n'est personne, et le bras retombe.
+* L'éviter de justesse -> e04_veilleur_combat
+
+=== e04_veilleur_combat
+titre: Celui qui garde
+decor: rue_rouge
+son: brasier
+% monstre garde_porte garde
+Tu lui demandes pardon d'abord. Tu ne sais pas s'il entend.
+! combat garde_porte -> e04_veilleur_mort
+
+=== e04_veilleur_mort
+titre: Celui qui garde
+decor: rue_rouge
+son: brasier
++1 obj baume
+Il s'assoit sur la marche, et la pierre s'en va de lui par plaques. Il reste un garçon de vingt-deux ans avec un écusson neuf.
+Tu lui refermes les yeux. Pour la deuxième fois. Tu lui dis que c'est la dernière, et tu espères que ce n'est pas un mensonge.
+* Finir de monter -> e04_escalier
+
+=== e04_lenoir
+titre: Lenoir
+decor: rue_rouge
+son: brasier
++1 set lenoir_libre
++1 xp 45
++1 obj baume
++1 obj ampoule
+% monstre garde_porte repos
+-- Toi : Lenoir. C'est fini, le service. On t'attend.
+Le bras redescend. La lampe s'allume, faiblement, une vraie petite lumière jaune.
+Il ouvre la bouche. Il n'a plus grand-chose pour parler, il fait avec.
+-- Lenoir : Tu diras à ma mère. Que l'écusson. Il a tenu.
+Il s'écarte. Il te laisse passer, et il s'assoit sur la marche, le dos contre le mur, comme quelqu'un qui prend enfin sa pause. Quand tu te retournes, trois mètres plus haut, il n'y a plus que la lampe, qui éclaire l'escalier pour les autres.
+* Finir de monter -> e04_escalier
+
+=== e04_escalier
+titre: L'esplanade
+decor: fourviere
+son: brasier
++ seuil
++1 repos
+Quatre tours blanches, et au-dessus d'elles une plaie. La basilique saigne de la lumière par toutes ses portes.
+?(foule_sauvee) L'esplanade est presque vide. Quelques centaines de personnes, assises en rond, attendent sagement qu'on s'occupe d'elles. Il devait y en avoir dix mille.
+?(!foule_sauvee) L'esplanade est pleine. Ils sont des milliers, assis en rond, bien rangés, leurs chaussures devant eux.
+Au centre, il sonne.
+% monstre sonneur repos
+Il a la taille d'une maison. Il porte une cloche à la place de la tête et un marteau dans la main droite. Il est plié en deux par le poids du bronze, et tu comprends soudain que personne ne lui a jamais demandé son avis.
+?(coup_ines) Une lance bleue lui sort du flanc. À chaque note, il grimace de tout le corps.
+?(coup_gants) Le givre lui monte aux genoux. Il a, en effet, froid aux pieds.
+* L'affronter -> e04_avant_combat
+* Sortir la montre [si obj:montre] -> e04_montre
+
+=== e04_avant_combat
+titre: Le Sonneur de brume
+decor: fourviere
+son: brasier
+! aller coup_ines | coup_gants -> e04_combat_affaibli
+% monstre sonneur garde
+La cloche s'oriente vers toi. Elle n'a pas d'yeux. Elle a un fond noir, et quelque chose qui rougeoie dedans en se balançant.
+! combat sonneur -> e04_vaincu
+
+=== e04_combat_affaibli
+titre: Le Sonneur de brume
+decor: fourviere
+son: brasier
+% monstre sonneur garde
+La cloche s'oriente vers toi. Une fêlure la parcourt du bord au sommet. Les autres ont fait leur part.
+Reste la tienne.
+! combat sonneur_affaibli -> e04_vaincu
+
+=== e04_montre
+titre: Midi pile
+decor: fourviere
+son: brasier
+% objet montre
+Tu avances la montre ouverte dans ta paume. Les deux aiguilles sont sur le douze.
+Il s'arrête au milieu de son geste. Toute sa carcasse penche vers ce petit rond d'argent, avec une attention d'enfant.
+La couronne tourne sous ton pouce. Elle tourne *très* facilement. À lui, on dirait, il faut une heure. Pas n'importe laquelle. Il a déjà levé son marteau, au cas où.
+! saisie 4h17|417|0417|04h17|16h17|1617|4 heures 17|quatre heures dix-sept|4 h 17 -> e04_apaise / e04_montre_ko
+* Refermer la montre et lever ton arme -> e04_avant_combat
+
+=== e04_montre_ko
+titre: Pas cette heure-là
+decor: fourviere
+son: brasier
++1 pv -4
+% monstre sonneur lourd
+% secousse 1.2
+Les aiguilles se posent. Il écoute.
+Puis il secoue sa lourde tête de bronze, comme on dit non à un petit qui s'est trompé, et la vague de son te jette à dix mètres.
+* Te relever, l'arme à la main -> e04_avant_combat
+
+=== e04_apaise
+titre: L'heure juste
+decor: fourviere
+son: silence
++1 set sonneur_apaise
++1 xp 130
++1 titre colline
+% monstre sonneur repos
+Quatre heures dix-sept. L'heure du quai. L'heure où quelqu'un, là-dessous, avait arrêté de compter.
+La montre fait *tic*.
+C'est un bruit minuscule. On l'entend d'un bout à l'autre de la ville.
+Le Sonneur pose son marteau. Il le pose doucement, le manche contre une colonne, en ouvrier. Il s'assoit par terre, les genoux contre la poitrine, et la cloche s'incline jusqu'à toucher la pierre devant toi. Tu peux lire ce qu'il y a écrit autour du bord.
+*FONDUE POUR MENDE. J'APPELLE LES VIVANTS. JE N'AI JAMAIS SONNÉ POUR EUX.*
+Tu poses la main sur le bronze. Il est tiède. Il a dû avoir très mal à la tête, tout ce temps.
+Sur l'esplanade, une femme dit : « Où sont mes chaussures ? » Puis dix. Puis mille.
+* Lever les yeux vers le ciel qui se referme -> e04_apres
+
+=== e04_vaincu
+titre: Bronze
+decor: fourviere
+son: silence
++1 set sonneur_vaincu
++1 titre colline
+Il tombe à genoux, et la colline avec lui.
+La cloche se détache. Elle roule jusqu'à toi, elle tourne sur son bord, longtemps, comme une pièce. Quand elle s'arrête, tu peux lire ce qu'il y a écrit autour.
+*FONDUE POUR MENDE. J'APPELLE LES VIVANTS.*
+La suite est partie avec un éclat. Tu ne sauras pas.
+> Mobilier classé détruit. Ce sera retenu sur la caution.
+Sur l'esplanade, une femme dit : « Où sont mes chaussures ? » Puis dix. Puis mille.
+?(!foule_sauvee) Puis moins de mille. Beaucoup restent assis. Tu vas vers le premier, tu t'accroupis, tu tends la main vers ses paupières. Et vers le suivant. Et vers le suivant.
+* Lever les yeux vers le ciel qui se referme -> e04_apres
+
+=== e04_apres
+titre: L'aube, à peu près
+decor: fourviere
+son: montagne
++ seuil
++1 repos
++1 offre demeure quittance expulsion preavis scelle saisie
+La plaie se recoud. Il pleut un peu de cendre, puis de la vraie pluie. Quelqu'un dit que c'est le réveillon.
+Ils sont tous montés te rejoindre. Mado s'est assise sur le marteau. Yanis dort debout contre une colonne, les bras croisés, avec beaucoup de dignité.
+% perso Inès
+Inès a ramassé sa lance. Elle essuie le sang de la tienne, de lame, sans avoir l'air de s'en apercevoir.
+Demain, la France entière saura qu'un équarrisseur de rang E est resté debout sur cette colline. Demain, tout le monde voudra savoir à qui il appartient.
+* Marcher un moment avec Inès -> e04_voie_ines
+* T'asseoir à côté de Mado -> e04_voie_mado
+* Réveiller Yanis -> e04_voie_yanis
+* T'éloigner, seul, jusqu'au parapet -> e04_voie_seul
+
+=== e04_voie_ines
+titre: Deux écussons
+decor: fourviere
+son: montagne
++1 set voie_ines
++1 var lien_ines 2
+% perso Inès
+?(contrat_signe) -- Inès : Vous avez signé.
+?(contrat_signe) Elle prend ta main, retourne la paume, et cherche un endroit où il n'y a pas d'encre. Elle finit par écrire tout petit, au bord du pouce : *23 juin*. Puis elle écrit la même chose sur la sienne.
+?(contrat_signe) -- Inès : On va trouver. J'ai cinq mois et demi et un très mauvais caractère.
+?(!contrat_signe) -- Inès : J'ai démissionné. Il y a un formulaire. Je l'ai planté dans la porte avec ma lance.
+?(lien_ines>=5) Vous marchez. Vos épaules se touchent tous les trois pas. Aucun de vous deux ne corrige la trajectoire.
+-- Inès : Je veux les compter, ceux qu'on trouve déjà morts en arrivant. Je veux savoir d'où ils viennent. Vous aussi, je crois.
+-- Inès : Alors on descend vers le sud. Je conduis. Vous ne touchez pas à la radio.
+* Regarder la ville avec elle -> e04_fin
+
+=== e04_voie_mado
+titre: Les gants
+decor: fourviere
+son: montagne
++1 set voie_gants
++1 var lien_mado 2
+% perso Mado
+Elle te tend le thermos. Elle sort de sa poche une feuille pliée en quatre, usée aux plis. La liste.
+-- Mado : J'ai réfléchi. Quatorze sur l'agrément, quinze dans le camion. Y en a un de trop. Tu sais ce que j'ai fait ?
+Elle déplie la feuille. En bas, sous ton nom, au stylo, d'une grosse écriture appliquée, elle a rajouté : *15 places*. Et elle a signé.
+?(theo_mort) -- Mado : Et on n'en est plus que quatorze. Alors tu vois. Personne ne pourra dire que tu prends la place de quelqu'un.
+-- Mado : Le contrat à Mende, pour nettoyer là-bas, ils en veulent jamais. « Rien à nettoyer. » Ça fait six ans que ça me gratte. Un pays où y a rien à nettoyer, ça existe pas. On va aller voir.
+* Boire une gorgée de café froid -> e04_fin
+
+=== e04_voie_yanis
+titre: Dix minutes, le mercredi
+decor: fourviere
+son: montagne
++1 set voie_traboules
++1 var lien_yanis 2
+% perso Yanis
+Il ouvre un œil. Il met quelques secondes à se rappeler où il est, puis il te voit, et quelque chose dans ses épaules se desserre.
+-- Yanis : J'en ai perdu, cette nuit. J'ai compté. Et j'en ai gardé. J'ai compté aussi.
+?(lien_yanis>=5) Il pose le front contre ton épaule. Juste le front, juste une minute. Tu ne bouges pas. Tu découvres que tu sais très bien faire ça.
+-- Yanis : Les Traboules descendent jusqu'au Puy. Après, il y en a une dont personne ne revient, elle part droit au sud. Elle sent la tome fraîche. Je dis ça sans vouloir influencer personne.
+* Regarder la ville avec lui -> e04_fin
+
+=== e04_voie_seul
+titre: Le parapet
+decor: fourviere
+son: montagne
++1 set voie_seul
++1 volonte 1
+Tu poses les mains sur la pierre froide. Derrière toi, ils parlent de toi à voix basse. Ils ont tous une bonne raison de vouloir t'aider, et tu te demandes combien de morts il te faudrait pour qu'ils oublient chacun la leur.
+Quelqu'un a laissé une clémentine sur le parapet. Épluchée. En une seule spirale.
+Tu la manges en regardant le sud.
+* Rester encore un peu -> e04_fin
+
+=== e04_fin
+decor: france
+son: systeme
+rythme: pose
+% flash
+La fenêtre s'ouvre sans prévenir. Elle est immense. Autour de toi, tous les éveillés de la colline ont levé la tête en même temps : cette fois, tu n'es pas le seul à la voir.
+> Première tournée d'inspection terminée. Nous remercions les habitants pour leur accueil.
+> Quatre-vingt-quinze secteurs : état relevé.
+> Secteur 48 : aucun relevé nécessaire. Les lieux sont déjà à nous.
+Au-dessus du petit trou blanc, au milieu de tout ce rouge, un chiffre s'allume.
+> 176 jours.
+Ton téléphone vibre dans ta poche.
+~ Lucie : Tu as vu ? On nous a mis une horloge. Tout le monde est sorti la regarder. Il fait si beau.
+Tu fixes l'écran. Et par-dessus le message, lentement, comme de la buée sur une vitre, trois lignes pâles montent, tracées par une main qui a appris à écrire toute seule.
+>> ne crois pas celle qui répond.
+>> viens. mais compte bien les portes.
+>> et n'amène que ceux que tu veux bien perdre.
+! asuivre

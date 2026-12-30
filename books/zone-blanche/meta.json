@@ -1,0 +1,746 @@
+{
+ "titre": "Zone blanche",
+ "synopsis": "Six ans que des brèches s’ouvrent partout en France. Un seul département n’en a jamais vu une seule. Toi, tu nettoies derrière les chasseurs, à Lyon. Ce matin, un mort t’a appelé par ton prénom.",
+ "debut": "e01_debut",
+ "depart": [
+  "badge",
+  "photo",
+  "crochet"
+ ],
+ "argent": 11200,
+ "episodes": [
+  {
+   "titre": "Équarrisseur",
+   "fichiers": [
+    "ep01.txt"
+   ]
+  },
+  {
+   "titre": "Le formulaire 27-B",
+   "fichiers": [
+    "ep02.txt"
+   ]
+  },
+  {
+   "titre": "La septième porte",
+   "fichiers": [
+    "ep03.txt"
+   ]
+  },
+  {
+   "titre": "La colline qui sonne",
+   "fichiers": [
+    "ep04.txt"
+   ]
+  }
+ ],
+ "morts": [
+  [
+   "Décès constaté. Décès refusé.",
+   "Motif du refus : engagement en cours.",
+   "Un prélèvement a été effectué à votre place. Merci de votre compréhension."
+  ],
+  [
+   "Décès constaté. Décès refusé.",
+   "Prélèvement effectué. Vous ne remarquerez rien tout de suite."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué sur : image."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué. Les petites choses d’abord."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué sur : pièce d’identité."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué. Nous vous rappelons que le stock n’est pas infini."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué sur : voisinage."
+  ],
+  [
+   "Décès refusé.",
+   "Prélèvement effectué."
+  ]
+ ],
+ "evenements": {
+  "coffret": [
+   "set coffret_ouvert",
+   "obj cle",
+   "obj carte_postale"
+  ]
+ },
+ "competences": {
+  "constat": {
+   "nom": "Constat",
+   "d": "Tu regardes une chose jusqu’à savoir ce qu’elle était. Elle n’aime pas ça.",
+   "mana": 1,
+   "recharge": 1,
+   "marque": 1,
+   "lent": 1,
+   "stat": "sens",
+   "deg": [
+    2,
+    0.8
+   ],
+   "perce": 1,
+   "dit": "Tu constates. Quelque chose, en face, se sait vu.",
+   "couleur": 14280447
+  },
+  "saisie": {
+   "nom": "Saisie",
+   "d": "Tu reprends d’un coup sec. Mieux vaut savoir ce qu’on reprend.",
+   "mana": 3,
+   "recharge": 2,
+   "stat": "force",
+   "deg": [
+    5,
+    1.6
+   ],
+   "arme": 1,
+   "consomme": 1,
+   "elem": "fer",
+   "dit": "SAISIE. Ta main se referme sur plus que de la matière.",
+   "couleur": 7314687
+  },
+  "scelle": {
+   "nom": "Scellé",
+   "d": "Une bande de froid, posée en travers. Les gestes derrière deviennent lents.",
+   "mana": 3,
+   "recharge": 3,
+   "stat": "sens",
+   "deg": [
+    4,
+    1.3
+   ],
+   "lent": 2,
+   "elem": "froid",
+   "dit": "SCELLÉ. Le givre prend, net comme un cachet.",
+   "couleur": 11071743
+  },
+  "preavis": {
+   "nom": "Préavis",
+   "d": "Tu pars avant le coup. Le coup, lui, part quand même.",
+   "mana": 2,
+   "recharge": 2,
+   "stat": "agilite",
+   "deg": [
+    3,
+    1.3
+   ],
+   "bloque": [
+    "rapide",
+    "lourd"
+   ],
+   "ouvre": 1,
+   "elem": "ombre",
+   "dit": "PRÉAVIS. Tu n’es déjà plus à l’adresse indiquée.",
+   "couleur": 12100863
+  },
+  "demeure": {
+   "nom": "Mise en demeure",
+   "d": "Un mot, dit assez fort pour que tout s’arrête.",
+   "mana": 3,
+   "recharge": 3,
+   "stat": "volonte",
+   "deg": [
+    5,
+    1.5
+   ],
+   "bloque": [
+    "sort",
+    "garde"
+   ],
+   "perce": 1,
+   "elem": "son",
+   "dit": "MISE EN DEMEURE. Ta voix arrive avant toi.",
+   "couleur": 16769184
+  },
+  "quittance": {
+   "nom": "Quittance",
+   "d": "Ce qui t’a été pris t’est rendu, en partie.",
+   "mana": 3,
+   "recharge": 4,
+   "stat": "volonte",
+   "soin": 9,
+   "garde": 2,
+   "dit": "QUITTANCE. La peau se referme et garde la trace.",
+   "couleur": 8384688
+  },
+  "expulsion": {
+   "nom": "Expulsion",
+   "d": "Tu brûles la distance entre une chose et la sortie.",
+   "mana": 4,
+   "recharge": 3,
+   "stat": "volonte",
+   "deg": [
+    8,
+    1.6
+   ],
+   "consomme": 1,
+   "elem": "feu",
+   "dit": "EXPULSION. L’air s’embrase dans le sens de la porte.",
+   "couleur": 16747082
+  }
+ },
+ "titres": {
+  "recompte": {
+   "nom": "Celui qui recompte",
+   "d": "Sens +1.",
+   "bonus": {
+    "sens": 1
+   }
+  },
+  "yeux": {
+   "nom": "Ferme les yeux des morts",
+   "d": "Volonté +1.",
+   "bonus": {
+    "volonte": 1
+   }
+  },
+  "dernier": {
+   "nom": "Dernier sorti",
+   "d": "Force +1.",
+   "bonus": {
+    "force": 1
+   }
+  },
+  "traboules": {
+   "nom": "Ami des Traboules",
+   "d": "Agilité +1.",
+   "bonus": {
+    "agilite": 1
+   }
+  },
+  "colline": {
+   "nom": "Debout sur la colline",
+   "d": "Force +1, Volonté +1.",
+   "bonus": {
+    "force": 1,
+    "volonte": 1
+   }
+  }
+ },
+ "objets": {
+  "badge": {
+   "nom": "Badge professionnel",
+   "d": "Le tien.",
+   "type": "objet"
+  },
+  "photo": {
+   "nom": "Photo encadrée",
+   "d": "Lucie et toi, là-bas.",
+   "type": "objet"
+  },
+  "crochet": {
+   "nom": "Crochet d’équarrisseur",
+   "d": "Dégâts 1. Fait pour tirer, pas pour se battre.",
+   "type": "arme",
+   "deg": 1
+  },
+  "couperet": {
+   "nom": "Couperet de service",
+   "d": "Dégâts 2. Le manche porte les dents de quelqu’un.",
+   "type": "arme",
+   "deg": 2
+  },
+  "tranchet": {
+   "nom": "Tranchet de canut",
+   "d": "Dégâts 3, Agilité +1. Coupe droit, même dans le noir.",
+   "type": "arme",
+   "deg": 3,
+   "bonus": {
+    "agilite": 1
+   }
+  },
+  "lame_blanche": {
+   "nom": "Lame Hauteclaire",
+   "d": "Dégâts 4. Un blason sur la garde, un numéro d’inventaire dessous.",
+   "type": "arme",
+   "deg": 4
+  },
+  "gilet": {
+   "nom": "Gilet renforcé",
+   "d": "Protection 1.",
+   "type": "tenue",
+   "armure": 1
+  },
+  "manteau_theo": {
+   "nom": "Veste de Théo",
+   "d": "Protection 1, Volonté +1. Un paquet de réglisse dans la poche.",
+   "type": "tenue",
+   "armure": 1,
+   "bonus": {
+    "volonte": 1
+   }
+  },
+  "manteau_soie": {
+   "nom": "Manteau doublé de soie",
+   "d": "Protection 2.",
+   "type": "tenue",
+   "armure": 2
+  },
+  "navette": {
+   "nom": "Navette de buis",
+   "d": "Sens +1, Agilité +1. Tiède quand on ment près d’elle.",
+   "type": "talisman",
+   "bonus": {
+    "sens": 1,
+    "agilite": 1
+   }
+  },
+  "medaille": {
+   "nom": "Médaille de saint Privat",
+   "d": "Volonté +1. Mado y tenait.",
+   "type": "talisman",
+   "bonus": {
+    "volonte": 1
+   }
+  },
+  "baume": {
+   "nom": "Baume",
+   "d": "Rend 14 PV.",
+   "type": "conso",
+   "soin": 14
+  },
+  "ampoule": {
+   "nom": "Ampoule bleue",
+   "d": "Rend 5 de mana.",
+   "type": "conso",
+   "mana": 5
+  },
+  "fusee": {
+   "nom": "Fusée de détresse",
+   "d": "Rouge. Très chaude.",
+   "type": "conso",
+   "degats": 14,
+   "elem": "feu"
+  },
+  "montre": {
+   "nom": "Montre à gousset",
+   "d": "Donnée par un mort.",
+   "type": "objet"
+  },
+  "registre": {
+   "nom": "Main courante de Hauteclaire",
+   "d": "Station Gorge de Loup. Colonne « entrés », colonne « sortis ».",
+   "type": "objet"
+  },
+  "coffret": {
+   "nom": "Coffret aux anneaux",
+   "d": "Trouvé dans les affaires du quinzième.",
+   "type": "objet"
+  },
+  "cle": {
+   "nom": "Clé de fer",
+   "d": "Lourde pour sa taille.",
+   "type": "objet"
+  },
+  "carte_postale": {
+   "nom": "Carte postale",
+   "d": "Affranchie, oblitérée, jamais distribuée.",
+   "type": "objet"
+  },
+  "carte_jeu": {
+   "nom": "Valet de pique",
+   "d": "Il manque au jeu de Yanis.",
+   "type": "objet"
+  },
+  "jeton": {
+   "nom": "Jeton de cuivre",
+   "d": "Laissez-passer des Traboules.",
+   "type": "objet"
+  },
+  "contrat": {
+   "nom": "Contrat Hauteclaire",
+   "d": "Papier épais. Encre chère.",
+   "type": "objet"
+  },
+  "ecu": {
+   "nom": "Pièce d’argent",
+   "d": "Louis XV, 1767. Elle était dans ta plante.",
+   "type": "objet"
+  }
+ },
+ "ennemis": {
+  "rampant": {
+   "nom": "Rampant",
+   "pv": 19,
+   "xp": 16,
+   "taille": 1.05,
+   "faible": "feu",
+   "ordre": [
+    0,
+    1,
+    2,
+    0,
+    3,
+    1
+   ],
+   "epitaphe": "Il n’a rien contre toi. Il avait faim et tu étais assis.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 8,
+     "tell": "Il se dresse sur l’arrière-train. Ses griffes montent, lentes, très haut au-dessus de toi."
+    },
+    {
+     "type": "rapide",
+     "deg": 5,
+     "tell": "Il se tasse. Ses cuisses tremblent. Il ne regarde plus que ta gorge."
+    },
+    {
+     "type": "garde",
+     "deg": 2,
+     "tell": "Il se met de profil et rentre la tête derrière ses plaques."
+    },
+    {
+     "type": "sort",
+     "deg": 8,
+     "tell": "Sa gueule s’ouvre et reste ouverte. Au fond, quelque chose de bleu commence à monter."
+    }
+   ]
+  },
+  "controleur": {
+   "nom": "Le Contrôleur",
+   "pv": 38,
+   "xp": 44,
+   "taille": 1.02,
+   "faible": "son",
+   "ditFaible": "Ses voyants passent tous au rouge en même temps.",
+   "ordre": [
+    1,
+    0,
+    2,
+    3,
+    1,
+    2,
+    0
+   ],
+   "phases": [
+    0,
+    3,
+    1,
+    0,
+    2,
+    1
+   ],
+   "epitaphe": "Vous n’étiez pas en règle.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 9,
+     "tell": "Le portillon qui lui sert de main monte jusqu’à la voûte. Il prend son temps, il a toute la rame."
+    },
+    {
+     "type": "rapide",
+     "deg": 6,
+     "tell": "Il s’est ramassé sur ses jambes d’os. Les trois lames de sa main gauche cliquettent, impatientes."
+    },
+    {
+     "type": "garde",
+     "deg": 3,
+     "tell": "Il referme ses bras devant ses écrans. Plus aucun voyant ne dépasse."
+    },
+    {
+     "type": "sort",
+     "deg": 10,
+     "tell": "« Titre de transport. » Ses bras s’ouvrent, ses écrans verdissent, et l’air se met à biper autour de toi."
+    }
+   ]
+  },
+  "suaire": {
+   "nom": "Le Suaire",
+   "pv": 46,
+   "xp": 56,
+   "taille": 1.1,
+   "faible": "feu",
+   "resiste": "fer",
+   "ditFaible": "Le tissu brunit et se recroqueville.",
+   "ditResiste": "Il n’y a rien à saisir là-dedans.",
+   "ordre": [
+    3,
+    1,
+    0,
+    2,
+    1,
+    3,
+    0,
+    2
+   ],
+   "epitaphe": "On t’a bordé jusqu’au front.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 10,
+     "tell": "Il se déploie jusqu’au plafond. Les deux manches montent ensemble, comme on secoue un drap au-dessus d’un lit."
+    },
+    {
+     "type": "rapide",
+     "deg": 7,
+     "tell": "Il coule au ras du carrelage. Ses manches filent derrière lui."
+    },
+    {
+     "type": "garde",
+     "deg": 3,
+     "tell": "Il s’enroule sur lui-même. Un tour. Deux tours. Il n’y a plus que des plis."
+    },
+    {
+     "type": "sort",
+     "deg": 11,
+     "tell": "Ses manches s’écartent en croix. Tous les tiroirs, dans ton dos, se mettent à vibrer."
+    }
+   ]
+  },
+  "suaire_veille": {
+   "nom": "Le Suaire",
+   "pv": 54,
+   "xp": 62,
+   "taille": 1.25,
+   "faible": "feu",
+   "resiste": "fer",
+   "ditFaible": "Le tissu brunit et se recroqueville.",
+   "ditResiste": "Il n’y a rien à saisir là-dedans.",
+   "ordre": [
+    1,
+    3,
+    0,
+    1,
+    2,
+    0,
+    3,
+    2
+   ],
+   "epitaphe": "Tu as recompté. Il avait prévenu.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 11,
+     "tell": "Il se déploie jusqu’au plafond. Les deux manches montent ensemble, comme on secoue un drap au-dessus d’un lit."
+    },
+    {
+     "type": "rapide",
+     "deg": 8,
+     "tell": "Il coule au ras du carrelage. Ses manches filent derrière lui."
+    },
+    {
+     "type": "garde",
+     "deg": 3,
+     "tell": "Il s’enroule sur lui-même. Un tour. Deux tours. Il n’y a plus que des plis."
+    },
+    {
+     "type": "sort",
+     "deg": 11,
+     "tell": "Ses manches s’écartent en croix. Tous les tiroirs, dans ton dos, se mettent à vibrer."
+    }
+   ],
+   "corps": "suaire"
+  },
+  "garde_porte": {
+   "nom": "Le veilleur de l’escalier",
+   "pv": 36,
+   "xp": 30,
+   "taille": 1.05,
+   "faible": "froid",
+   "ordre": [
+    0,
+    2,
+    1,
+    1,
+    3,
+    0,
+    2
+   ],
+   "epitaphe": "Il avait froid. Il t’a gardé près de lui.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 9,
+     "tell": "Il recule d’un pas, bras levé, et tout l’escalier semble reculer avec lui."
+    },
+    {
+     "type": "rapide",
+     "deg": 7,
+     "tell": "Il s’incline comme un coureur. Le pavé crisse."
+    },
+    {
+     "type": "garde",
+     "deg": 3,
+     "tell": "Il fait un mur de ses avant-bras."
+    },
+    {
+     "type": "sort",
+     "deg": 9,
+     "tell": "Il renverse la tête. Le projecteur le plus proche se vide de sa lumière et la lui donne."
+    }
+   ],
+   "corps": "releve"
+  },
+  "canuse": {
+   "nom": "La Canuse",
+   "pv": 68,
+   "xp": 70,
+   "taille": 1.0,
+   "faible": "feu",
+   "resiste": "froid",
+   "ditFaible": "Les fils prennent comme de l’amadou. Elle pousse un cri de bois.",
+   "ditResiste": "Elle a connu des hivers sans charbon. Celui-ci ne lui fait rien.",
+   "ordre": [
+    2,
+    1,
+    3,
+    0,
+    1,
+    2,
+    0,
+    3
+   ],
+   "phases": [
+    0,
+    1,
+    3,
+    0,
+    2,
+    1
+   ],
+   "epitaphe": "Tu fais un très beau motif.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 12,
+     "tell": "Elle se cabre. Ses deux pattes de devant se détachent du sol et montent, montent."
+    },
+    {
+     "type": "rapide",
+     "deg": 8,
+     "tell": "Son ventre touche presque terre. Ses mains de femme se tendent vers toi, doigts pincés sur un fil."
+    },
+    {
+     "type": "garde",
+     "deg": 4,
+     "tell": "Ses pattes se replient en grille devant son buste. Elle baisse les yeux."
+    },
+    {
+     "type": "sort",
+     "deg": 12,
+     "tell": "Elle ouvre les bras, tête en arrière. Tous les métiers de la salle se mettent à battre en même temps."
+    }
+   ]
+  },
+  "sonneur": {
+   "nom": "Le Sonneur de brume",
+   "pv": 98,
+   "xp": 110,
+   "taille": 1.02,
+   "faible": "froid",
+   "resiste": "son",
+   "ditFaible": "Le bronze givre et se fêle. La note tombe d’un demi-ton.",
+   "ditResiste": "Il est fait de ça. Tu viens de l’applaudir.",
+   "ordre": [
+    0,
+    2,
+    1,
+    3,
+    0,
+    1,
+    2,
+    3
+   ],
+   "phases": [
+    3,
+    0,
+    1,
+    3,
+    1,
+    0,
+    2
+   ],
+   "epitaphe": "Il a sonné pour toi. Peu de gens peuvent en dire autant.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 14,
+     "tell": "Le marteau part de derrière son dos et s’élève au-dessus des tours. Il pivote tout le torse pour lui faire de la place."
+    },
+    {
+     "type": "rapide",
+     "deg": 9,
+     "tell": "Il s’accroupit d’un coup, une main au sol. Ses griffes entrent dans la pierre comme dans du pain."
+    },
+    {
+     "type": "garde",
+     "deg": 5,
+     "tell": "Il courbe l’échine et rentre la cloche entre ses épaules."
+    },
+    {
+     "type": "sort",
+     "deg": 13,
+     "tell": "Il se redresse et ouvre les bras. Sous le bronze, le battant prend de l’élan."
+    }
+   ]
+  },
+  "sonneur_affaibli": {
+   "nom": "Le Sonneur de brume",
+   "pv": 76,
+   "xp": 110,
+   "taille": 1.02,
+   "faible": "froid",
+   "resiste": "son",
+   "ditFaible": "Le bronze givre et se fêle. La note tombe d’un demi-ton.",
+   "ditResiste": "Il est fait de ça. Tu viens de l’applaudir.",
+   "ordre": [
+    0,
+    2,
+    1,
+    3,
+    0,
+    1,
+    2,
+    3
+   ],
+   "phases": [
+    3,
+    0,
+    1,
+    3,
+    1,
+    0,
+    2
+   ],
+   "epitaphe": "Il a sonné pour toi. Peu de gens peuvent en dire autant.",
+   "coups": [
+    {
+     "type": "lourd",
+     "deg": 14,
+     "tell": "Le marteau part de derrière son dos et s’élève au-dessus des tours. Il pivote tout le torse pour lui faire de la place."
+    },
+    {
+     "type": "rapide",
+     "deg": 9,
+     "tell": "Il s’accroupit d’un coup, une main au sol. Ses griffes entrent dans la pierre comme dans du pain."
+    },
+    {
+     "type": "garde",
+     "deg": 5,
+     "tell": "Il courbe l’échine et rentre la cloche entre ses épaules."
+    },
+    {
+     "type": "sort",
+     "deg": 13,
+     "tell": "Il se redresse et ouvre les bras. Sous le bronze, le battant prend de l’élan."
+    }
+   ],
+   "corps": "sonneur"
+  }
+ }
+}
