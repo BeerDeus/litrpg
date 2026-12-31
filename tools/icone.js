@@ -1,0 +1,7 @@
+/* Outil de dev : rend tools/icone.html et écrit les PNG de assets/icones/. */
+const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright'), R = path.join(__dirname, '..'), D = path.join(R, 'assets/icones'); fs.mkdirSync(D, { recursive: true });
+const srv = http.createServer((q, r) => { const f = path.join(R, q.url.split('?')[0]); if (!f.startsWith(R) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.js': 'text/javascript' }[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, async () => {
+  const n = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await n.newPage(); p.on('pageerror', e => console.log(e.message)); await p.goto(`http://localhost:${srv.address().port}/tools/icone.html`); await p.waitForFunction('window.pret', null, { timeout: 40000 });
+  for (const t of [512, 192, 180, 48]) { const u = await p.evaluate(t => { let s = document.getElementById('c'), w = 1024; while (w / 2 >= t) { const c = document.createElement('canvas'); c.width = c.height = w /= 2; c.getContext('2d').drawImage(s, 0, 0, w, w); s = c; } const c = document.createElement('canvas'); c.width = c.height = t; const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, t, t); return c.toDataURL('image/png'); }, t); fs.writeFileSync(path.join(D, `icone-${t}.png`), Buffer.from(u.split(',')[1], 'base64')); }
+  await n.close(); srv.close();
+});

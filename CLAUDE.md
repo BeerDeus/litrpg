@@ -38,6 +38,7 @@ Effets `%` : decor · perso Nom+Nom (ou -) · monstre id pose · pose x · objet
 
 ## 3D (`assets/3d/`)
 `monde.js` (rendu, caméra, gestes) · `decors-ville.js`, `decors-colline.js` · `personnages.js` (PERSOS : clé = nom affiché dans les répliques) · `creatures.js` (poses) · `objets.js` (à prendre en main ; `emettre('x')` déclenche `evenements.x` de `meta.json`) · `outils.js` (matières, contours, textures). Aucune image : tout est modélisé en code. Three.js est vendu dans `assets/vendor/` (bundle minifié de three 0.188).
+Icône de l'app : rendue par `node tools/icone.js` (scène `tools/icone.html`) vers `assets/icones/`, seules images du site.
 Captures : `node tools/galerie.js <dossier> decor:quai fouille:quai:0:0 perso:rue:Inès monstre:tunnel:controleur:lourd objet:montre:0:3.14`.
 
 ## Combats
