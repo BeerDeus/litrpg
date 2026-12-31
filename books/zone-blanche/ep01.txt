@@ -5,31 +5,33 @@ titre: Lyon, Gorge de Loup. Six heures du matin.
 decor: rue
 son: pluie
 + seuil
-Ils sont entrés à minuit. Ils devaient ressortir à deux heures.
-Il en est six, et la brèche n'a toujours pas bougé. Elle tient au bout de la rue comme une déchirure dans une affiche, avec ce bleu qui fait mal si on le regarde plus de dix secondes.
-Tu ne la regardes pas. Tu regardes ta montre-bracelet, ton café, les gouttes sur le capot. Tu es payé à la pièce, pas à l'heure.
+Les chasseurs sont entrés à minuit. Ils devaient ressortir à deux heures.
+Il est six heures et la brèche est toujours ouverte, au bout de la rue : une déchirure de trois mètres de haut, d'un bleu si vif qu'on ne peut pas la fixer plus de dix secondes sans avoir mal aux yeux.
+Tu as arrêté d'essayer. Assis sur le marchepied du camion, tu finis un café froid en regardant la pluie tomber sur les barrières. On te paie à la housse, pas à l'heure.
 % perso Mado
--- Mado : Rang C. Ils ont envoyé Hauteclaire. Tu sais ce que ça veut dire ?
+-- Mado : Rang C. Et c'est la guilde Hauteclaire qui s'en occupe. Tu sais ce que ça veut dire ?
 -- Toi : Que ce sera propre.
--- Mado : Que ce sera *photographié*. Propre, c'est nous.
-Mado Roussel, soixante et un ans, une cigarette éteinte depuis 2019. Elle dirige l'équipe des gants. Vous entrez quand les chasseurs sortent. Vous triez, vous découpez, vous ramassez les cristaux et vous fermez les housses.
-Le mot officiel est *équarrisseur*. Il fait bien sur les fiches de paie. Personne n'invite un équarrisseur à dîner.
-Elle te tend le bon d'entrée, plaqué sur son avant-bras à cause de la pluie.
--- Mado : Signe. Ton prénom suffit, ils ne lisent jamais plus loin.
+-- Mado : Que ce sera bien pris en photo. Propre, c'est notre boulot.
+Mado Roussel a soixante et un ans, et au coin des lèvres une cigarette qu'elle n'allume plus depuis 2019. Elle dirige une équipe de nettoyage. Dans le métier, on vous appelle les gants : vous entrez quand les chasseurs ressortent. Vous découpez les bêtes, vous récupérez les cristaux et vous ramenez les morts.
+Sur ta fiche de paie, il est écrit *équarrisseur*. En général, quand tu l'annonces, la conversation s'arrête là.
+Elle plaque le bon d'entrée contre le hayon, à l'abri de la pluie, et te tend un stylo.
+-- Mado : Signe là. Ton prénom suffira, ils n'ont jamais lu plus loin.
 ! nom -> e01_attente
 
 === e01_attente
 titre: L'attente
 son: pluie
 % perso Mado
--- Mado : {nom}. Bien. T'as une écriture de notaire, on te l'a déjà dit ?
-On ne te l'a jamais dit. Ou alors avant. Il y a un avant, dans ta vie, et il tient dans un tiroir : une photo, un prénom de sœur, une adresse à Mende. Le reste est resté sous l'effondrement de Saint-Étienne, il y a six ans, avec tes côtes et ta carte d'identité.
-C'est l'année où les brèches ont commencé. Un mercredi, tout le monde s'en souvient. Depuis, il s'en est ouvert dans quatre-vingt-quinze départements.
-Il y a quatre-vingt-seize départements.
-Celui qui manque est la Lozère. Pas une brèche, pas une bête, pas un mort. On l'appelle la zone blanche, à cause de la couleur qu'elle garde sur les cartes de l'Office. Un million de gens s'y sont entassés derrière un mur de camions. Le passage coûte quarante mille euros. Tu en as onze mille deux cents.
-Lucie est de l'autre côté.
+-- Mado : {nom}. On dirait la signature d'un notaire. T'as appris ça où ?
+-- Toi : Je ne sais plus.
+-- Mado : Ah, oui. Pardon.
+Elle oublie souvent que tu ne te souviens de rien, et tu ne lui en veux pas. Il y a six ans, on t'a sorti des décombres d'un immeuble de Saint-Étienne avec quatre côtes cassées et plus un seul souvenir. De ta vie d'avant, il te reste une photo, une adresse à Mende et le prénom de ta sœur : Lucie.
+C'était le premier jour des brèches, un mercredi de novembre. Depuis, il s'en est ouvert dans quatre-vingt-quinze départements sur quatre-vingt-seize.
+Il n'en manque qu'un, la Lozère. Là-bas, pas une brèche, pas une bête, pas un mort. Sur les cartes de l'Office des Brèches, on l'a laissée en blanc, et le nom est resté : la zone blanche. Près d'un million de réfugiés s'y entassent, derrière un mur de camions qui barre l'autoroute.
+Pour passer, il faut payer quarante mille euros. En six ans, tu en as mis de côté onze mille deux cents.
+Lucie est de l'autre côté. Elle t'écrit presque tous les soirs.
 * Attendre près du camion, avec Théo -> e01_theo
-* Poser une question à Mado -> e01_mado
+* Rester avec Mado, qui n'a pas l'air tranquille -> e01_mado
 * Aller voir de plus près les chasseurs qui montent la garde -> e01_ines
 
 === e01_theo
@@ -37,40 +39,65 @@ titre: Le stagiaire
 son: pluie
 +1 var lien_theo 1
 % perso Théo
-Théo a dix-neuf ans, trois semaines de métier et un casque trop grand. Il parle pour ne pas entendre la brèche. Tu as fait pareil au début, mais en silence.
--- Théo : Tu savais que les araignées de rang C, elles ont le sang inflammable ? Ça se vend. Ma mère dit que je devrais faire coiffure.
--- Théo : Et toi, pourquoi tu fermes toujours les yeux des gars ? Mado dit que t'es le seul. Que ça nous met en retard.
-* « Parce que quelqu'un doit le faire. » -> e01_theo_2
-* « Parce qu'ils me regardent. » -> e01_theo_2
+Théo a dix-neuf ans, trois semaines de métier et un casque trop grand qui lui tombe sur les yeux. Quand il a peur, il parle. Il parle depuis quatre heures du matin.
+-- Théo : Tu savais que le sang d'araignée, en rang C, c'est inflammable ? Y a des labos qui l'achètent au litre. Ma mère, elle, elle voulait que je fasse coiffure.
+-- Toi : Et pourquoi tu n'as pas fait coiffure ?
+-- Théo : J'ai essayé. Je suis allergique à la teinture.
+Il tripote la sangle de son casque, puis il se lance.
+-- Théo : Je peux te demander un truc ? Les morts, tu leur fermes toujours les yeux. Mado dit que t'es le seul à le faire, et que ça nous met en retard. C'est quoi, la raison ?
+* « Il faut bien que quelqu'un le fasse. » -> e01_theo_2
+* « Sinon, ils me regardent travailler. » -> e01_theo_regard
 * « Je ne sais pas. » -> e01_theo_3
 
 === e01_theo_2
 titre: Le stagiaire
 % perso Théo
-Il hoche la tête comme si tu venais de lui apprendre un geste technique.
--- Théo : D'accord. Alors aujourd'hui je le fais aussi.
-Il sort de sa poche un paquet de réglisse mouillé et t'en offre un bâton, avec beaucoup de cérémonie.
-* Prendre la réglisse. La lumière change au bout de la rue. -> e01_sortie
+Il réfléchit sérieusement à la question.
+-- Théo : C'est vrai que les chasseurs, ils le font pas.
+-- Toi : Ils n'ont pas le temps.
+-- Théo : Ils ont le temps pour les photos.
+-- Théo : Bon. Aujourd'hui, je le fais aussi. On ira deux fois plus vite, Mado pourra rien dire.
+Il sort de sa poche un paquet de réglisse détrempé et t'en offre un bâton pour conclure l'accord.
+* Prendre la réglisse -> e01_sortie
+
+=== e01_theo_regard
+titre: Le stagiaire
+% perso Théo
+-- Théo : Super. Merci. Maintenant, je vais y penser toute la journée.
+Il rit, un peu trop fort. Puis son regard revient sur la brèche, et il ne rit plus.
+-- Théo : Tu me montreras comment on fait ? Au cas où j'en aurais un qui me regarde.
+-- Toi : Avec le pouce. Doucement. Et tu ne comptes pas jusqu'à trois.
+-- Théo : Pourquoi ?
+-- Toi : Parce qu'à trois, tu n'oses plus.
+Il hoche la tête, sort de sa poche un paquet de réglisse détrempé et t'en offre un bâton.
+* Prendre la réglisse -> e01_sortie
 
 === e01_theo_3
 titre: Le stagiaire
 +1 var lien_theo 1
 % perso Théo
 -- Théo : Ah.
--- Théo : C'est mieux que ce que j'avais imaginé. J'avais imaginé un truc avec ta famille.
-Il devient rouge, puis il te tend la moitié d'un bâton de réglisse pour réparer.
-* Prendre la réglisse. La lumière change au bout de la rue. -> e01_sortie
+-- Théo : Remarque, je préfère. Je m'étais imaginé une histoire horrible, avec ta famille et tout.
+Il s'entend parler et devient écarlate.
+-- Théo : Pardon. C'était nul. Tiens.
+Il casse un bâton de réglisse en deux et te tend la plus grosse moitié.
+* Prendre la réglisse -> e01_sortie
 
 === e01_mado
 titre: La cheffe
 son: pluie
 +1 var lien_mado 1
 % perso Mado
--- Toi : Combien de housses ?
--- Mado : Ils ont annoncé quatorze.
-Elle le dit comme on lit un ticket. Puis elle remet sa cigarette morte au coin de ses lèvres et fixe la brèche les dix secondes réglementaires.
--- Mado : Quatorze gamins payés trois mille la nuit. Tu comptes en entrant, tu comptes en sortant. Si les deux chiffres sont pas les mêmes, tu viens me voir, *moi*. Pas eux.
-* Hocher la tête. La lumière change au bout de la rue. -> e01_sortie
+Mado recompte les housses vides à l'arrière du camion. Elle l'a déjà fait en arrivant.
+-- Toi : Il y en a combien, cette fois ?
+-- Mado : Quatorze. C'est ce qu'ils ont annoncé à la radio.
+-- Toi : Quatorze sur combien ?
+-- Mado : J'ai demandé. Il paraît que c'est confidentiel.
+Elle fait passer sa cigarette d'un coin de la bouche à l'autre.
+-- Mado : Des gamins payés trois mille euros la nuit. Alors tu les comptes en entrant, et tu les recomptes en sortant. Si tu tombes sur autre chose que quatorze, c'est à moi que tu viens le dire. Pas à eux.
+-- Toi : Pourquoi je tomberais sur autre chose ?
+-- Mado : Parce qu'il est six heures et qu'ils devaient avoir fini à deux.
+* Hocher la tête et rejoindre l'équipe -> e01_sortie
 
 === e01_ines
 titre: Hauteclaire
@@ -78,26 +105,34 @@ son: pluie
 +1 set ines_vue
 +1 var lien_ines 1
 % perso Inès
-Une seule chasseuse s'est assise sous la pluie, sur la barrière. Une lance en travers des genoux, du sang qui n'est pas le sien jusqu'au coude. Elle écrit quelque chose au stylo-bille sur le dos de sa main.
+Les autres se sont abrités sous un porche. Une seule chasseuse est restée sous la pluie, assise sur une barrière, une lance en travers des genoux. Elle a du sang séché jusqu'au coude, et ce n'est pas le sien. Elle est sortie de la brèche avant les autres, sans dire pourquoi. Elle écrit quelque chose au stylo-bille sur le dos de sa main.
 -- Inès : Les gants attendent derrière le ruban.
--- Toi : Le ruban est tombé.
-Elle regarde le ruban, dans la flaque. Puis toi. Quelque chose remonte au coin de sa bouche et redescend aussitôt.
--- Inès : Alors attendez derrière l'*idée* du ruban.
-Tu as eu le temps de voir ce qu'elle a noté. Un chiffre. *15*. Elle suit ton regard et rabat sa manche.
-* Reculer derrière l'idée du ruban. La lumière change au bout de la rue. -> e01_sortie
+-- Toi : Il est tombé, votre ruban.
+Elle baisse les yeux. Le ruban trempe dans une flaque, entre vous deux.
+-- Inès : Alors faites comme s'il y était.
+-- Toi : Vous n'attendez pas avec vos collègues ?
+-- Inès : Ils répètent ce qu'ils vont dire aux journalistes.
+-- Toi : Et vous, vous ne répétez pas ?
+-- Inès : Moi, on m'a demandé de ne rien dire.
+Elle regrette aussitôt d'avoir répondu. Tu as eu le temps de lire ce qu'elle a noté sur sa main : un nombre, *15*. Elle surprend ton regard et tire sur sa manche.
+* Reculer derrière le ruban qui n'est plus là -> e01_sortie
 
 === e01_sortie
 titre: Six heures douze
 son: portail
 % perso -
-La brèche se met à respirer plus vite. Des silhouettes en sortent, deux par deux, droites, casques sous le bras. On a prévu un photographe. On a même prévu la lumière.
-Huit chasseurs. Un seul boite. Au passage, aucun ne regarde vers votre camion.
+Au bout de la rue, la lumière change. Le bleu pâlit, se met à battre, et des silhouettes en sortent deux par deux, très droites, le casque sous le bras. Un photographe les attend sous un parapluie. On a même installé un projecteur.
+Ils sont sept, huit avec la chasseuse à la lance qui attend déjà dehors, assise sur une barrière. Le dernier boite. Ils passent devant votre camion, et pas un ne tourne la tête.
 % perso Le garde
--- Le garde : Nettoyée, déclarée. Vous avez quatre-vingt-dix minutes avant fermeture. Quatorze corps. Les cristaux au-dessus de quarante grammes sont propriété de la guilde.
--- Mado : Et au-dessous ?
--- Le garde : Au-dessous, c'est de la poussière, madame.
--- Mado : On adore la poussière.
-Tu remontes ton masque. Théo respire trop fort. Tu lui montres comment faire : une main sur le mur, les yeux fermés, et on passe comme on passe une porte.
+-- Le garde : Brèche nettoyée et déclarée. Vous avez quatre-vingt-dix minutes avant la fermeture. Quatorze corps à sortir. Les cristaux de plus de quarante grammes appartiennent à la guilde.
+-- Mado : Et ceux de moins de quarante ?
+-- Le garde : Ça, madame, c'est de la poussière.
+-- Mado : Très bien. On fera la poussière.
+Tu remontes ton masque. À côté de toi, Théo respire beaucoup trop vite. C'est sa première brèche.
+-- Toi : Ferme les yeux et garde une main sur mon épaule. C'est comme passer une porte.
+-- Théo : Et si je les ouvre ?
+-- Toi : Tu vomis dans ton masque.
+Il les ferme.
 * Entrer -> e01_quai_arrivee
 
 === e01_quai_arrivee
@@ -105,13 +140,15 @@ titre: Quai direction Vaise
 decor: quai
 son: metro
 + seuil
-Le froid d'abord, puis l'odeur : cuivre, poussière, fleurs coupées. De l'autre côté d'une brèche, on trouve toujours un endroit qui se souvient d'avoir été autre chose.
-Celle-ci se souvient d'une station de métro. La roche a poussé à travers le carrelage comme une racine sous un trottoir. Un néon sur deux tient encore.
-Tu comptes les portes. C'est une manie, tu ne sais pas d'où elle vient. Une seule ici, au bout du quai.
+Il fait très froid. L'odeur arrive ensuite : du cuivre, de la poussière et, sans raison, des fleurs coupées.
+Derrière une brèche, on tombe toujours sur un lieu qui existe, ou qui a existé, mais abîmé, remonté de travers. Cette fois, c'est la station de métro qui se trouve juste en dessous de la rue. La roche a crevé le carrelage et grimpé le long des murs. Un néon sur deux fonctionne encore.
+Machinalement, tu comptes les portes. Tu fais ça partout, et tu ne sais pas d'où ça te vient. Ici, il n'y en a qu'une, au bout du quai.
 % perso Mado
--- Mado : Théo, tu prends la voie. {nom}, le quai. Je reste au seuil avec la radio, sinon cette saleté se referme sans prévenir. On bâche, on compte, on file.
-Hauteclaire a posé les housses et les a sanglées, pour la photo. Le reste, c'est pour toi.
-* Commencer -> e01_quai
+-- Mado : Théo, tu fais la voie. {nom}, tu prends le quai. Les autres attendent dehors avec les brancards, ils entreront quand on aura compté. Moi, je reste au seuil avec la radio, que cette saleté se referme pas sur nous sans prévenir.
+-- Théo : Elle peut faire ça ?
+-- Mado : Elle l'a jamais fait.
+Le long du quai, les housses sont alignées et déjà sanglées. Hauteclaire y a pensé, pour la photo. Tout le reste, ils vous l'ont laissé.
+* Te mettre au travail -> e01_quai
 
 === e01_quai
 decor: quai
@@ -128,21 +165,21 @@ son: metro
 
 === e01_n_panneau
 rythme: note
-Gorge de Loup. Le L est resté accroché par une vis.
-Sous le nom, quelqu'un a gravé une flèche au couteau, et un mot : *descendre*. La poussière est encore dans les traits.
+Gorge de Loup. Le L ne tient plus que par une vis.
+En dessous, quelqu'un a gravé au couteau une flèche et un mot : *descendre*. C'est récent, il y a encore de la poussière dans les traits.
 * Continuer -> e01_quai
 
 === e01_n_horloge
 rythme: note
 +1 set horloge_vue
-Une horloge de quai à deux faces. Elle est arrêtée.
-Le verre est intact. À l'intérieur, une petite étiquette de maintenance : « Référence de la station. Ne pas régler. »
+Une horloge à deux faces, suspendue au-dessus du quai. Le verre est intact, mais elle est arrêtée.
+À l'intérieur, une petite étiquette de maintenance : « Référence de la station. Ne pas régler. »
 * Continuer -> e01_quai
 
 === e01_n_distributeur
 rythme: note
-?(!vu:e01_n_distributeur) Il a pris un coup de lance en pleine vitre. Des canettes ont roulé jusqu'au bord du quai.
-?(!vu:e01_n_distributeur) Le monnayeur clignote. « Faites l'appoint. » La fin du monde n'a jamais découragé personne de réclamer l'appoint.
+?(!vu:e01_n_distributeur) Un coup de lance a défoncé la vitre. Des canettes ont roulé jusqu'au bord du quai.
+?(!vu:e01_n_distributeur) Le monnayeur, lui, n'a rien. « Faites l'appoint », réclame-t-il en clignotant.
 ?(vu:e01_n_distributeur) « Faites l'appoint. »
 * Glisser le bras dans la vitre brisée [si !distri] [jet agilite 8] -> e01_n_distri_ok / e01_n_distri_ko
 * Laisser -> e01_quai
@@ -151,7 +188,7 @@ rythme: note
 rythme: note
 +1 set distri
 +1 obj baume
-Derrière les sodas, un compartiment de premiers secours que l'Office impose à toutes les machines de rang C. Personne ne lit les autocollants. Toi, si.
+Tout au fond, derrière les canettes, il y a une trousse de secours. L'Office en impose une dans chaque machine de ce modèle. C'est écrit sur l'autocollant, mais personne ne lit les autocollants.
 * Continuer -> e01_quai
 
 === e01_n_distri_ko
@@ -159,42 +196,42 @@ rythme: note
 +1 set distri
 +1 pv -2
 +1 obj baume
-Le verre t'ouvre l'avant-bras jusqu'au coude. Tu ressors quand même avec un pot de baume, en jurant dans ton masque.
+Un éclat de verre t'ouvre l'avant-bras. Tu jures dans ton masque, mais tu ressors quand même avec un pot de baume.
 * Continuer -> e01_quai
 
 === e01_n_sac
 rythme: note
-?(!vu:e01_n_sac) Un sac d'écolier violet, posé bien droit sur le banc. Cette station est fermée depuis six ans. Le goûter dans la poche est encore mou.
-?(!vu:e01_n_sac) Dans le cahier, une seule page remplie, la même phrase recopiée vingt fois d'une écriture ronde : *Je ne dois pas répondre quand on m'appelle.*
+?(!vu:e01_n_sac) Un cartable violet, posé bien droit sur le banc. La station est fermée depuis six ans, et pourtant le goûter rangé dans la poche est encore mou.
+?(!vu:e01_n_sac) Dans le cahier, une seule page est remplie. La même phrase, recopiée vingt fois d'une écriture ronde : *Je ne dois pas répondre quand on m'appelle.*
 ?(vu:e01_n_sac) Le goûter a disparu.
 * Continuer -> e01_quai
 
 === e01_n_corps
 rythme: note
-?(!vu:e01_n_corps) Tu ouvres la housse au niveau du visage. Vingt-deux, vingt-trois ans. Un écusson Hauteclaire tout neuf, avec encore le pli de l'emballage. Dessous, une bande de tissu cousue à la main, par une mère sans doute : *A. Lenoir*.
-?(!vu:e01_n_corps) Tu lui fermes les yeux. Tu fais pareil pour les autres, un par un, en comptant à voix basse.
-?(!vu:e01_n_corps) Au quatorzième, il reste encore une housse sur le quai.
-?(vu:e01_n_corps) Quatorze visages en paix. Et une housse de trop.
+?(!vu:e01_n_corps) Tu ouvres la première housse à hauteur du visage. C'est un garçon de vingt-deux ou vingt-trois ans. Son écusson Hauteclaire est si neuf qu'il a gardé le pli de l'emballage. En dessous, quelqu'un a cousu son nom à la main, sur un bout de ruban : *A. Lenoir*. Sa mère, sans doute.
+?(!vu:e01_n_corps) Tu lui fermes les yeux. Puis tu passes au suivant, et encore au suivant, en comptant à voix basse.
+?(!vu:e01_n_corps) Après le quatorzième, il reste une housse sur le quai.
+?(vu:e01_n_corps) Quatorze visages, les yeux fermés. Et une housse de trop.
 * Continuer -> e01_quai
 
 === e01_n_porte
 rythme: note
-?(!vu:e01_n_porte) Porte de service. Métal plein. Un clavier à dix touches, une diode rouge.
-?(!vu:e01_n_porte) Une affichette plastifiée : « Agents, le code est celui de la station. Il ne change pas, vous n'avez donc aucune excuse. »
-?(vu:e01_n_porte) La diode clignote. « Aucune excuse. »
+?(!vu:e01_n_porte) Une porte de service en métal plein, avec un clavier à dix touches et une diode rouge.
+?(!vu:e01_n_porte) Au-dessus, une affichette plastifiée : « Agents, le code est celui de la station. Il ne change jamais. Vous n'avez donc aucune excuse. »
+?(vu:e01_n_porte) La diode est toujours rouge. « Aucune excuse. »
 * Continuer -> e01_quai
 
 === e01_n_escalier
 rythme: note
-L'escalier de sortie monte de onze marches et entre dans la roche. À la onzième, quelqu'un a posé une paire de chaussures, côte à côte, la pointe vers le mur.
+L'escalier de sortie s'arrête au bout de onze marches, avalé par la roche. Sur la dernière, quelqu'un a laissé ses chaussures, bien rangées côte à côte, la pointe tournée vers le mur.
 * Continuer -> e01_quai
 
 === e01_n_theo
 rythme: note
-?(!vu:e01_n_theo) Sa lampe s'agite en bas, sur la voie.
--- Théo : Ça va ! Y a rien ! Enfin y a des rails !
-?(vu:e01_n_corps) -- Toi : T'en as combien, toi, des corps ?
-?(vu:e01_n_corps) -- Théo : Zéro ! Ils sont tous de ton côté !
+?(!vu:e01_n_theo) En contrebas, sa lampe se promène entre les rails.
+-- Théo : Tout va bien ! Y a rien ! Enfin, y a des rails !
+?(vu:e01_n_corps) -- Toi : T'as combien de corps, de ton côté ?
+?(vu:e01_n_corps) -- Théo : Aucun ! Ils sont tous chez toi !
 * Continuer -> e01_quai
 
 === e01_quinze
@@ -203,16 +240,16 @@ decor: quai
 son: metro
 +1 echo quinze
 % plan sol
-Celle-là n'a pas d'étiquette.
-Les sangles sont plus vieilles que les autres, le tissu a pâli. Quelqu'un l'a posée ici avant Hauteclaire. Bien avant.
-Tu défais la première sangle. La seconde. Le visage est pris dans la pierre jusqu'à l'arête du nez, comme un masque qu'on aurait coulé sur lui. Il ne reste de libre que la bouche.
-Tu cherches les paupières, par habitude, et tes doigts ne trouvent que de la roche.
+Cette housse-là n'a pas d'étiquette.
+La toile a pâli, les sangles sont usées. Ce n'est pas Hauteclaire qui l'a posée ici cette nuit. Elle est là depuis beaucoup plus longtemps que les autres.
+Tu défais une sangle, puis la deuxième, et tu écartes la toile. C'est un homme. La pierre lui a recouvert le visage jusqu'à la lèvre supérieure, comme un masque de plâtre qu'on aurait oublié de lui retirer. Seule la bouche est encore libre.
+Par habitude, tu cherches ses paupières. Tes doigts ne rencontrent que de la roche.
 % coeur 3
-Alors la bouche s'ouvre.
+Et la bouche s'ouvre.
 -- Le quinzième : {nom}.
-Tu ne bouges plus.
+Tu ne peux plus bouger.
 -- Le quinzième : Tu es en retard.
-Sa main sort de la housse. Elle est grise, elle est froide, elle est d'une politesse terrible. Elle prend la tienne, l'ouvre doigt par doigt, et y dépose quelque chose de rond.
+Une main sort de la housse, grise, glacée. Elle trouve la tienne, déplie tes doigts un par un, sans brutalité, et dépose un objet rond au creux de ta paume.
 +1 obj montre
 * « Qui êtes-vous ? » -> e01_quinze_qui
 * Refermer la housse. Tout de suite. -> e01_quinze_ferme
@@ -222,18 +259,18 @@ titre: Le quinzième
 son: metro
 % plan sol
 +1 set quinze_parle
-La bouche réfléchit. On dirait qu'elle essaie plusieurs mots avant d'en trouver un qui ait encore cours.
+Les lèvres remuent sans produire un son. Il essaie un mot, puis un autre. Il n'a pas dû parler depuis très longtemps.
 -- Le quinzième : Le même. Un peu avant.
-Puis la mâchoire se bloque, à mi-chemin d'une autre syllabe, et la pierre finit de monter. En trois secondes, il n'y a plus de bouche non plus.
+Il voudrait continuer, mais sa mâchoire se bloque et la pierre se remet à monter. En trois secondes, elle a recouvert la bouche.
 * Reculer -> e01_ferme
 
 === e01_quinze_ferme
 titre: Le quinzième
 son: metro
 % plan sol
-Tu tires la fermeture jusqu'en haut. Tu serres la sangle. Tu la serres encore.
-À l'intérieur, contre le tissu, une voix étouffée dit très distinctement :
--- Le quinzième : Ça ne marchera pas non plus cette fois-ci.
+Tu remontes la fermeture jusqu'en haut, tu boucles la sangle et tu tires dessus de toutes tes forces.
+La voix te parvient à travers la toile, étouffée, mais parfaitement calme.
+-- Le quinzième : Ça ne marchera pas cette fois non plus.
 * Reculer -> e01_ferme
 
 === e01_ferme
@@ -241,14 +278,16 @@ titre: Fermeture anticipée
 decor: quai
 son: portail
 % secousse 1
-Tous les néons s'éteignent. Quand ils reviennent, le bleu du seuil, au bout du quai, a la taille d'une fenêtre. Puis d'une assiette.
--- Mado : {nom} ! Théo ! Dehors, dehors, elle se ferme, elle...
-La radio crache du sable. Le bleu fait la taille d'une pièce de monnaie. Puis plus rien.
-Une brèche ne se referme qu'après la mort de ce qui la tient ouverte. Tout le monde sait ça, c'est au programme de CM2. Hauteclaire a déclaré la mort de la chose. Hauteclaire a menti, ou bien Hauteclaire a mal compté.
+Tous les néons s'éteignent. Quand ils se rallument, au bout du quai, la brèche a rétréci. Elle n'est pas plus grande qu'une fenêtre. Puis qu'une assiette.
+-- Mado : {nom} ! Théo ! Sortez ! Sortez de là, elle se...
+La radio ne crache plus que du bruit. La lumière bleue se réduit à un point, puis il n'y a plus de lumière bleue.
+Une fois son gardien mort, une brèche met quatre-vingt-dix minutes à se refermer. Toujours. On l'apprend à l'école primaire. Si celle-ci se referme maintenant, c'est que quelque chose l'a fermée de l'intérieur. Il reste donc un être vivant ici. Hauteclaire a menti, ou Hauteclaire a mal cherché.
 % perso Théo
-Théo remonte de la voie à quatre pattes.
--- Théo : Elle a dit quatre-vingt-dix minutes. Ils avaient *dit* quatre-vingt-dix minutes.
-Derrière lui, dans le noir du tunnel, quelque chose racle.
+Théo se hisse sur le quai à quatre pattes.
+-- Théo : Il a dit quatre-vingt-dix minutes ! Le type, il a *dit* quatre-vingt-dix minutes !
+-- Toi : Baisse la voix.
+-- Théo : Pourquoi ?
+Derrière lui, dans le noir du tunnel, quelque chose racle le béton.
 * Te mettre devant lui, crochet en main -> e01_rampant
 * L'attraper par le col et courir vers la porte de service -> e01_fuite_porte
 
@@ -256,18 +295,18 @@ Derrière lui, dans le noir du tunnel, quelque chose racle.
 titre: La course
 son: metro
 +1 var lien_theo 1
-Vous courez. Tes bottes glissent sur les canettes. La chose, elle, ne glisse pas.
-Elle vous dépasse par le plafond et retombe entre vous et la porte, avec le bruit d'un tiroir de couverts qu'on renverse.
+Vous courez. Tes bottes dérapent sur les canettes.
+La chose vous double par le plafond et se laisse tomber entre la porte et vous, toutes griffes dehors.
 * Lui faire face -> e01_rampant
 
 === e01_rampant
 titre: Ce qui racle
 son: metro
 % monstre rampant garde
-Un rampant. Tu en as découpé des centaines. Tu sais où sont les tendons, le foie, les deux cœurs.
-Tu ne les avais jamais vus dans le bon ordre, c'est-à-dire vivants.
-Tu n'es pas un chasseur. Tu n'as pas de rang, pas de magie, pas de fenêtre bleue qui te dit combien il te reste. Tu as un crochet et une bonne connaissance de l'anatomie.
-Regarde-le bouger. C'est tout ce que tu as.
+C'est un rampant. Tu en as découpé des centaines. Tu sais où passent les tendons, où se trouve le foie, où sont logés les deux cœurs.
+Simplement, tu n'en avais jamais vu en vie.
+Tu n'es pas chasseur. Tu n'as ni rang, ni pouvoir, ni fenêtre bleue pour te dire combien de temps tu vas tenir. Tu as un crochet, et tu connais la bête par cœur.
+Alors tu la regardes bouger.
 ! combat rampant -> e01_apres_rampant
 
 === e01_apres_rampant
@@ -276,13 +315,16 @@ decor: quai
 son: metro
 +1 var lien_theo 1
 +1 obj couperet
-Il tombe. Tu continues de frapper un peu après, et c'est Théo qui te retient le bras.
+Le rampant s'écroule. Tu continues à frapper, et c'est Théo qui finit par te retenir le bras.
 % perso Théo
--- Théo : C'est bon. C'est bon, il est... Tu l'as eu. T'es *équarrisseur* et tu l'as eu.
-Il te tend le couperet de service, celui de la trousse, le grand.
--- Théo : Tiens. Moi je vais me couper.
-Au fond du tunnel, d'autres raclements. Pas un. Pas deux.
-Il n'y a qu'une porte sur ce quai.
+-- Théo : Arrête. C'est bon, arrête, il est mort.
+-- Théo : T'es équarrisseur et t'as tué un rampant. Avec un *crochet*.
+-- Toi : Tu es blessé ?
+-- Théo : Non. J'ai juste envie de vomir, mais ça, c'est depuis ce matin.
+Il fouille dans le sac à outils et te tend le grand couperet, le manche en avant.
+-- Théo : Prends-le. Moi, je vais me couper avec.
+Au fond du tunnel, d'autres griffes se mettent à racler. Il y en a beaucoup.
+Et il n'y a qu'une porte sur ce quai.
 * Aller à la porte de service -> e01_clavier
 
 === e01_clavier
@@ -290,10 +332,10 @@ titre: Dix touches
 decor: quai
 son: metro
 % perso Théo
-La diode rouge vous regarde. Quatre tirets attendent sur l'écran.
--- Théo : J'ai trouvé le badge du chef de station, là, par terre. Né le 12 mars 1971. Les gens mettent toujours leur date de naissance, non ? 1203 ? 1971 ?
+La diode est rouge. Sur le petit écran, quatre tirets attendent un code.
+-- Théo : J'ai trouvé ça sur la voie, c'est le badge du chef de station. Né le 12 mars 1971. Les gens mettent toujours leur date de naissance, non ? Alors 1203 ? Ou 1971 ?
 Les raclements ont atteint le quai d'en face.
-Un seul essai, à vue de nez. Après, le bruit aura fait le travail.
+Tu n'auras droit qu'à un essai. Si le clavier se met à biper, toutes les bêtes de la station sauront où vous êtes.
 ! saisie 0417|417|4h17|04h17|1617|16h17 -> e01_service / e01_alarme
 * Laisser la porte. Il y a une grille de ventilation. -> e01_gaine
 
@@ -302,31 +344,31 @@ titre: Aucune excuse
 son: metro
 % secousse .6
 % bruit cloche
-Le clavier émet un long bip vexé. Puis toute la station se met à sonner.
+Le clavier émet un long bip. Une seconde plus tard, l'alarme se déclenche dans toute la station.
 % perso Théo
 -- Théo : C'était pas ça.
 -- Toi : Non.
-Au-dessus de la porte, une grille de ventilation. Quarante centimètres sur trente. Théo passera. Toi, il faudra négocier.
-* Négocier -> e01_gaine
+Au-dessus de la porte, il y a une grille de ventilation. Quarante centimètres sur trente. Théo passera. Toi, c'est moins sûr.
+* Arracher la grille -> e01_gaine
 
 === e01_gaine
 titre: Quarante centimètres
 son: metro
-Tu pousses Théo devant. Il disparaît dans le conduit en une seconde, avec la souplesse révoltante de ses dix-neuf ans.
-Tu suis. Tes épaules coincent. Quelque chose, en bas, renifle ta botte.
+La grille cède. Tu pousses Théo devant toi. Il file dans le conduit sans même toucher les bords, et l'espace d'un instant, tu le détestes d'avoir dix-neuf ans.
+Tu t'engages derrière lui. Tes épaules se coincent. En bas, quelque chose vient renifler ta botte.
 * Vider tes poumons et tirer [jet agilite 8] -> e01_gaine_ok / e01_gaine_ko
 
 === e01_gaine_ok
 titre: Quarante centimètres
 +1 xp 5
-Tu souffles tout ce que tu as, tu te fais plat comme une facture, et ça passe. La botte, elle, reste en bas une demi-seconde de trop. Tu entends les dents se refermer sur la semelle.
+Tu souffles tout l'air que tu as, tu te tournes de biais, et ça passe. Il était temps : des mâchoires claquent derrière toi et n'emportent qu'un morceau de semelle.
 * Ramper jusqu'au bout -> e01_service_haut
 
 === e01_gaine_ko
 titre: Quarante centimètres
 +1 pv -5
-Les dents te trouvent le mollet. Tu tires quand même. Il y a un bruit que tu connais, d'habitude tu l'entends de l'autre côté du couperet.
-Théo t'attrape par les poignets et te hisse en pleurant de peur, sans te lâcher.
+Des dents se plantent dans ton mollet. Tu tires quand même. Tu reconnais le bruit que ça fait. D'habitude, c'est toi qui tiens le couperet.
+Théo t'attrape les poignets et te hisse. Il pleure de peur, mais il ne lâche pas.
 * Ramper jusqu'au bout -> e01_service_haut
 
 === e01_service_haut
@@ -335,8 +377,10 @@ decor: tunnel
 son: metro
 +1 set par_gaine
 % perso Théo
-Vous tombez dans un couloir technique, de l'autre côté de la porte. Trois mètres plus loin, une loge vitrée. Derrière, le tunnel, et tout au bout une lueur bleue.
--- Théo : C'est la sortie ? Dis que c'est la sortie.
+Vous retombez dans un couloir technique, de l'autre côté de la porte. Trois mètres plus loin, il y a une loge vitrée. Après la loge, le tunnel. Et tout au bout du tunnel, une lueur bleue.
+-- Théo : C'est la sortie ? Dis-moi que c'est la sortie.
+-- Toi : Ça y ressemble.
+-- Théo : C'est pas ça que je t'ai demandé de dire.
 * Avancer jusqu'à la loge -> e01_loge
 
 === e01_service
@@ -345,22 +389,23 @@ decor: tunnel
 son: metro
 +1 xp 12
 +1 obj ampoule
-La diode passe au vert, avec un petit son aimable qui date d'un autre monde.
-Théo te regarde comme si tu venais de marcher sur l'eau.
-Vous refermez derrière vous. Quelque chose de lourd heurte le métal, une fois, sans conviction. Dans l'armoire à pharmacie, il reste une ampoule bleue, du modèle qu'on réserve aux chasseurs.
-Trois mètres plus loin, une loge vitrée. Derrière, le tunnel, et tout au bout une lueur bleue.
+La diode passe au vert.
+-- Théo : Comment t'as su ?
+-- Toi : J'ai bien regardé.
+Vous refermez derrière vous. Quelque chose de lourd vient cogner contre le métal, une seule fois. Dans l'armoire à pharmacie, il reste une ampoule de verre pleine d'un liquide bleu, de celles qu'on réserve aux chasseurs.
+Trois mètres plus loin, il y a une loge vitrée. Après la loge, le tunnel. Et tout au bout du tunnel, une lueur bleue.
 * Avancer jusqu'à la loge -> e01_loge
 
 === e01_loge
 titre: La loge
 decor: tunnel
 son: metro
-Dans la loge, une chaise renversée, un manteau d'enfant et un gros cahier à couverture blanche, frappé du blason de Hauteclaire. La main courante de l'opération. Ils l'ont oubliée dans leur hâte d'être photographiés.
-Elle est ouverte à la page de cette nuit. Tu lis à l'envers : *Entrés : 22. Sortis : 8.*
-En dessous, une ligne raturée si fort que le papier s'est troué.
+Dans la loge, une chaise renversée, un manteau d'enfant pendu à une patère, et un gros cahier blanc frappé du blason de Hauteclaire. C'est la main courante de l'opération. Ils devaient être pressés de sortir : ils l'ont oubliée.
+Le cahier est ouvert à la page de cette nuit. *Entrés : 22. Sortis : 8.*
+En dessous, une ligne a été raturée si fort que le papier s'est déchiré.
 % perso Théo
 -- Théo : {nom}, ça bouge derrière la porte. On y va ?
-* Prendre le cahier et forcer la page raturée à la lumière -> e01_registre
+* Prendre le cahier et chercher ce qu'il y a sous la rature -> e01_registre
 * Partir tout de suite -> e01_vers_tunnel
 
 === e01_registre
@@ -369,18 +414,18 @@ son: metro
 +1 obj registre
 +1 set registre_pris
 +1 var retard 1
-Tu inclines la page contre la lampe. L'encre a cédé, mais la plume a creusé.
-*23 h 40. Présence constatée sur le quai avant notre arrivée. Déjà en housse. Ordre de B. H. : ne pas le compter.*
-Tu glisses le cahier sous ton gilet. Ça t'a pris une minute.
-La porte de service, derrière vous, a commencé à se plier.
+Tu inclines la page sous ta lampe. L'encre a tout recouvert, mais le stylo avait marqué le papier, et les creux se lisent encore.
+*Minuit dix. Un corps trouvé sur le quai à notre arrivée. Déjà en housse. Ordre de B. H. : ne pas le compter.*
+Tu glisses le cahier sous ton gilet. Tu y as passé une minute, peut-être deux.
+Derrière vous, la porte de service commence à plier.
 * Courir -> e01_vers_tunnel
 
 === e01_vers_tunnel
 titre: Le tunnel
 decor: tunnel
 son: portail
-?(retard>=1) Théo a pris de l'avance. Tu entends ses pas, puis tu ne les entends plus.
-?(!registre_pris) Vous marchez entre les rails, l'un derrière l'autre. Théo compte les traverses à voix basse. Il s'arrête à cent douze.
+?(retard>=1) Théo est parti devant. Tu entends ses pas, puis tu ne les entends plus. Tu le retrouves un peu plus loin, immobile, sa lampe braquée droit devant lui.
+?(!registre_pris) Vous marchez entre les rails, l'un derrière l'autre. Théo compte les traverses à voix basse pour se donner du courage. À la cent douzième, il s'arrête.
 * Avancer -> e01_seuil
 
 === e01_seuil
@@ -388,13 +433,13 @@ titre: Le portillon
 decor: tunnel
 son: portail
 + seuil
-Un vieux portillon de métro barre la voie, planté tout seul entre les rails, sans mur autour. Trois barres d'acier, un cadre, une flèche verte.
-?(!echo:controle) Au-delà, la lueur bleue. Cinquante mètres. Et devant la lueur, quelque chose de très grand qui attend, les mains croisées dans le dos, comme un fonctionnaire en fin de service.
+Un portillon de métro se dresse en travers de la voie. Trois barres d'acier, un cadre, une flèche verte. Il n'y a pas de mur autour, rien qui le tienne.
+?(!echo:controle) La lueur bleue est à cinquante mètres. Devant elle, une silhouette immense attend, les mains croisées dans le dos.
 ?(!echo:controle) % perso Théo
-?(!echo:controle) -- Théo : On peut peut-être passer sur le côté.
-?(!echo:controle) Il n'y a pas de côté. Il y a un cadre, tu es devant, et ta main se pose sur la barre toute seule.
-?(echo:controle) La barre est froide sous ta main. Tu connais ce froid. Tu l'as eu sous la main il y a une minute, juste avant de mourir.
-?(echo:controle) Tu te palpes le ventre. Rien. Pas un trou, pas une goutte. Et pourtant tes doigts savent exactement où chercher.
+?(!echo:controle) -- Théo : On pourrait passer à côté.
+?(!echo:controle) Vous vous décalez de trois pas. Le portillon est toujours devant vous. Et sans que tu l'aies décidé, ta main s'est posée sur la barre.
+?(echo:controle) La barre est froide sous ta main. Tu reconnais ce froid. Tu l'as senti il y a une minute, juste avant de mourir.
+?(echo:controle) Tu te tâtes le ventre, les côtes. Tu n'as rien, pas une goutte de sang. Pourtant, tu pourrais montrer du doigt l'endroit où le coup est tombé.
 * Pousser la barre [si !echo:controle] -> e01_controle
 * Rester là. Respirer. [si echo:controle] -> e01_eveil
 
@@ -403,10 +448,10 @@ titre: Contrôle
 decor: tunnel
 son: portail
 % monstre controleur garde
-Il a été fait avec ce que la station avait sous la main. Des bornes de validation, des barres, des os. Une casquette.
-Il se penche. Sa voix sort de tous ses écrans à la fois.
+Il est fait de ce que la station avait sous la main : des bornes de validation, des barres de portillon, des os. Il porte une casquette.
+Il se penche vers vous, et sa voix sort de tous ses écrans en même temps.
 -- Le Contrôleur : Titre de transport.
-Théo fouille ses poches. Pour de vrai. Il sort un ticket de tram, le tend à bout de bras, et c'est la chose la plus courageuse que tu aies vue de ta vie.
+Théo fouille dans ses poches. Il en sort un ticket de tram et le tend à bout de bras, la main tremblante. Tu n'as jamais vu quelqu'un avoir autant de courage.
 -- Le Contrôleur : Périmé.
 % pose lourd
 Le bras se lève.
@@ -421,12 +466,12 @@ son: portail
 + echo controle
 + echo pousse
 % monstre controleur attaque
-Tu ne réfléchis pas. Tes deux mains dans son dos, son casque qui roule, son cri de surprise.
+Tu ne réfléchis pas. Tu le pousses des deux mains, il crie, son casque roule entre les rails.
 % rouge
 % secousse 1.4
-Le bras tombe à l'endroit exact où il était. C'est-à-dire sur toi.
-Ce n'est pas douloureux. C'est seulement très *large*.
-! mort Théo a crié un prénom. Tu n'as pas eu le temps de savoir si c'était le tien.
+Le bras s'abat à l'endroit où il se tenait. Maintenant, c'est toi qui t'y trouves.
+Tu n'as même pas le temps d'avoir mal.
+! mort Théo a crié un prénom. Tu n'as pas pu entendre si c'était le tien.
 
 === e01_mort_couperet
 titre: Contrôle
@@ -434,10 +479,10 @@ decor: tunnel
 son: portail
 + echo controle
 % monstre controleur attaque
-Le couperet touche. Il touche même bien : un écran éclate, une gerbe verte, tu as le temps d'être fier.
+Le couperet touche. Un écran éclate dans une gerbe d'étincelles vertes, et tu y crois.
 % rouge
 % secousse 1.4
-Puis le bras finit sa course. Il n'avait pas remarqué que tu étais sur le trajet.
+Puis le bras finit sa course. Ton coup ne l'a même pas ralenti.
 ! mort Vous n'étiez pas en règle.
 
 === e01_mort_recul
@@ -447,10 +492,10 @@ son: portail
 + echo controle
 + echo recule
 % monstre controleur attaque
-Un pas. Un seul. La barre du portillon te bloque les reins : ce genre d'appareil ne tourne que dans un sens.
+Tu recules d'un pas, et la barre du portillon t'arrête net. Ces appareils-là ne tournent que dans un sens.
 % rouge
 % secousse 1.4
-Tu vois Théo se retourner vers toi. Il n'a pas l'air de t'en vouloir. Le bras vous prend tous les deux.
+Théo se retourne vers toi. Il n'a pas l'air de t'en vouloir. Le bras vous fauche tous les deux.
 ! mort Sens interdit.
 
 === e01_eveil
@@ -461,17 +506,17 @@ son: systeme
 +1 comp constat
 + seuil
 % flash
-Le tunnel s'arrête. Pas toi.
-Les gouttes tiennent en l'air. Théo, à côté, a la bouche ouverte sur un mot. Devant tes yeux, une fenêtre s'ouvre, bleue, bien droite, comme si elle avait toujours attendu derrière tes paupières.
+Tout s'est arrêté, sauf toi.
+Les gouttes qui tombaient de la voûte sont suspendues en l'air. Théo est resté la bouche ouverte, au milieu d'un mot. Et devant tes yeux, parfaitement nette, une fenêtre bleue vient de s'ouvrir.
 > Identification en cours.
 > Erreur. Identification en cours.
 > Ah.
-> Votre dossier était classé au mauvais endroit. Nous vous présentons nos excuses pour la gêne occasionnée au cours des six dernières années.
+> Votre dossier avait été classé au mauvais endroit. Nous vous prions d'excuser la gêne occasionnée au cours des six dernières années.
 > Statut : ÉVEILLÉ. Rang : à déterminer. Compétence propre : INVENTAIRE. Valeur de la compétence : non estimable.
-Tu as vu des chasseurs parler tout seuls devant ce genre de fenêtre. Tu les trouvais ridicules.
-Une seconde fenêtre apparaît sous la première. Elle n'est pas bleue. Elle est pâle comme du lait, sans bord, et le texte y tremble un peu, comme écrit à la main.
+Tu as souvent vu des chasseurs parler tout seuls devant leur fenêtre. Tu les trouvais ridicules.
+Une deuxième fenêtre s'ouvre sous la première. Elle est pâle, sans bord, et les lettres y tremblent un peu, comme si on les avait tracées à la main.
 >> j'avois cru que tu ne viendrois plus.
-Tu clignes des yeux. Elle n'y est plus.
+Tu clignes des yeux. Elle a disparu.
 +1 offre saisie scelle preavis
 * Revenir -> e01_retour
 
@@ -481,15 +526,15 @@ decor: tunnel
 son: portail
 + seuil
 % perso Théo
-Les gouttes retombent. Théo finit son mot.
--- Théo : ... passer sur le côté.
--- Toi : Non. Il va te demander ton ticket.
--- Théo : Quoi ?
-Il te dévisage. Il cherche quelque chose sur ta figure, il ne le trouve pas, et tu vois passer une vraie panique, une panique polie.
--- Théo : Pardon, je... C'est le stress. C'est quoi, ton prénom, déjà ?
-?(lien_theo>=2) Il avait partagé sa réglisse avec toi il y a une heure. Il en a encore au coin de la bouche.
-Derrière le portillon, la grande silhouette croise les mains dans son dos et attend. Il n'est pas pressé. Il a vu passer beaucoup de monde.
-* Dire ton prénom, et lui demander de rester derrière toi quoi qu'il arrive -> e01_plan_combat
+Les gouttes retombent. Théo termine sa phrase.
+-- Théo : ... passer à côté.
+-- Toi : Non. On a déjà essayé.
+-- Théo : Quand ça ?
+Il te dévisage. Il cherche quelque chose sur ta figure, il ne le trouve pas, et la panique monte dans ses yeux.
+-- Théo : Pardon, c'est le stress, je... C'est quoi ton prénom, déjà ?
+?(vu:e01_theo) Il y a une heure, il partageait sa réglisse avec toi. Il en a encore au coin de la bouche.
+Derrière le portillon, la silhouette n'a pas bougé. Elle attend, les mains dans le dos. Rien ne la presse.
+* Lui dire ton prénom et lui demander de rester derrière toi, quoi qu'il arrive -> e01_plan_combat
 * Sortir la montre et la garder bien en vue [si obj:montre] -> e01_plan_montre
 * Envoyer Théo courir le long du mur pendant que tu occupes la chose -> e01_plan_appat
 
@@ -498,8 +543,9 @@ titre: Titre de transport
 decor: tunnel
 son: portail
 +1 var lien_theo 1
-Tu lui dis ton prénom. Il le répète deux fois, avec application, comme un numéro de téléphone.
-Tu pousses la barre.
+Tu lui redis ton prénom. Il le répète deux fois tout bas, comme un numéro de téléphone qu'il aurait peur d'oublier.
+-- Théo : Et il va arriver quoi, au juste ?
+Tu pousses la barre sans répondre.
 % monstre controleur garde
 -- Le Contrôleur : Titre de transport.
 Cette fois, tu ne regardes pas ses écrans. Tu regardes ses épaules.
@@ -511,12 +557,13 @@ decor: tunnel
 son: portail
 % monstre controleur garde
 -- Le Contrôleur : Titre de...
-Il s'arrête. Tous ses voyants s'éteignent, puis se rallument un par un, au garde-à-vous.
-Il retire sa casquette.
--- Le Contrôleur : Titre permanent. Pardonnez-moi, je n'avais pas été prévenu que vous circuliez.
-Il s'efface contre la paroi. La lueur bleue est là, à portée de main.
+Il s'interrompt. Tous ses voyants s'éteignent, puis se rallument l'un après l'autre. Il retire sa casquette.
+-- Le Contrôleur : Titre permanent. Toutes mes excuses, monsieur. On ne m'avait pas prévenu que vous circuliez.
+-- Toi : On peut passer ?
+-- Le Contrôleur : Naturellement.
+Il s'efface contre la paroi. Derrière lui, la voie est libre jusqu'à la lueur bleue.
 -- Le Contrôleur : *Un* voyageur.
-Théo n'a rien dit. Il a très bien entendu.
+Théo ne dit rien. Il a très bien entendu.
 * Passer -> e01_abandon
 * Remettre la montre dans ta poche -> e01_refus
 * « Il est avec moi. » [jet volonte 9] -> e01_negocie / e01_refus
@@ -530,11 +577,11 @@ son: portail
 +1 set controleur_passe
 +1 var lien_theo 2
 % monstre controleur garde
-Tu l'as dit d'une voix que tu ne te connaissais pas. Une voix qui a l'habitude des guichets.
-Le Contrôleur consulte un écran, puis un autre. On sent qu'il existe un règlement et qu'il est en train de le relire.
--- Le Contrôleur : Un accompagnant de moins de vingt ans. Toléré.
-Il remet sa casquette. Quand vous passez à sa hauteur, il ajoute, tout bas, rien que pour toi :
--- Le Contrôleur : Votre collègue aussi avait dit cela, la dernière fois.
+Tu ne te connaissais pas cette voix. C'est celle de quelqu'un qui a passé des années derrière un guichet et à qui on ne la fait pas.
+Le Contrôleur consulte un écran, puis un autre. Il existe un règlement quelque part, et il est en train de le relire.
+-- Le Contrôleur : Un accompagnant de moins de vingt ans. C'est toléré.
+Il remet sa casquette. Au moment où vous passez devant lui, il se penche et ajoute, pour toi seul :
+-- Le Contrôleur : C'est aussi ce qu'avait dit votre collègue, la dernière fois.
 * Franchir la lueur avec Théo -> e01_dehors
 
 === e01_abandon
@@ -546,10 +593,10 @@ son: portail
 +1 var lien_mado -2
 +1 xp 20
 Tu passes.
-Tu te dis qu'il va suivre. Tu te dis que la chose a été polie, qu'elle sera polie avec lui. Tu te dis beaucoup de choses, il y a cinquante mètres.
--- Théo : Attends. Monsieur ? Attendez !
-*Monsieur.* Il ne sait plus ton prénom.
-Tu ne te retournes pas. C'est la barre du portillon que tu entends, derrière. Elle tourne une fois. Pas deux.
+Tu te dis qu'il va te suivre. Que la chose a été polie avec toi, et qu'elle le sera avec lui. Tu te le répètes sur cinquante mètres.
+-- Théo : Attends. Monsieur ? Monsieur, attendez !
+*Monsieur.* Il t'a demandé ton prénom, et tu ne lui as pas répondu.
+Tu ne te retournes pas. Tu guettes le bruit de la barre, celui qui voudrait dire qu'il est passé lui aussi. Il ne vient pas.
 * Franchir la lueur -> e01_dehors
 
 === e01_refus
@@ -558,9 +605,9 @@ decor: tunnel
 son: portail
 +1 var lien_theo 2
 % monstre controleur garde
--- Le Contrôleur : Un voyageur.
--- Toi : Alors on prendra le suivant.
-Tu ranges la montre. Il a l'air sincèrement peiné. Il pose sa casquette sur un crochet d'os, à côté de lui, avec soin, pour ne pas l'abîmer.
+-- Le Contrôleur : J'ai dit *un* voyageur.
+-- Toi : On est deux.
+Tu ranges la montre. Il a l'air sincèrement navré. Il accroche sa casquette à un os qui dépasse de la paroi, avec soin, pour ne pas l'abîmer.
 ! combat controleur -> e01_victoire
 
 === e01_plan_appat
@@ -568,20 +615,20 @@ titre: Titre de transport
 decor: tunnel
 son: portail
 +1 set appat
-Il te regarde. Il regarde le mur. Il a compris ce que tu lui demandes, et aussi ce que tu ne lui as pas dit.
+Théo te regarde, puis il regarde le mur et la distance à courir. Il a compris ce que tu lui demandes. Il a aussi compris ce que tu ne lui dis pas.
 % perso Théo
--- Théo : Je cours vite. J'ai fait du hand.
-Il part avant que tu aies le temps de changer d'avis.
+-- Théo : Ça va. Je cours vite. J'ai fait du hand.
+Il part avant que tu aies pu changer d'avis.
 % monstre controleur garde
-La chose tourne la tête vers lui. Pas longtemps. Assez.
+La chose tourne la tête vers lui. Ça ne dure pas, mais ça te suffit.
 * Frapper dans le dos -> e01_appat_combat
 
 === e01_appat_combat
 titre: Hors service
 decor: tunnel
 son: portail
-Le couperet entre entre deux bornes. Une épaule entière se décroche.
-Il pivote. Au passage, sans même y penser, son bras balaie le mur où court Théo.
+Le couperet s'enfonce entre deux bornes. Toute une épaule se décroche.
+La chose se retourne d'un bloc. Au passage, son bras balaie le mur que longe Théo.
 Tu entends le choc. Tu n'as pas le temps de regarder.
 ! combat controleur -> e01_victoire
 
@@ -592,15 +639,15 @@ son: portail
 +1 set controleur_tue
 +1 obj ampoule
 +1 titre dernier
-Il s'assoit. C'est presque doux, on dirait quelqu'un dont le service vient de finir. Ses écrans affichent une dernière fois *Bon voyage*, puis un par un ils cessent d'afficher.
+Il s'assoit contre la paroi, lentement, comme un homme qui a fini sa journée. Ses écrans affichent une dernière fois *Bon voyage*, puis s'éteignent.
 > Élément du mobilier détruit. Il ne vous sera pas facturé.
-Du mobilier. Tu relis le mot.
+Tu relis le mot. *Mobilier.*
 ?(appat) % perso Théo
-?(appat) Théo est au pied du mur, assis lui aussi. Il tient son bras gauche contre lui. Le bras gauche n'est pas d'accord avec le coude.
-?(appat) -- Théo : Au hand... j'étais remplaçant.
+?(appat) Théo est assis au pied du mur. Il tient son bras gauche contre lui, et ce bras plie à un endroit où il ne devrait pas plier.
+?(appat) -- Théo : Au hand... j'étais surtout remplaçant.
 ?(!appat) % perso Théo
 ?(!appat) Théo sort de derrière le portillon, le casque à l'envers.
-?(!appat) -- Théo : Je suis resté derrière toi. T'as dit quoi qu'il arrive. J'ai compté, c'est arrivé onze fois.
+?(!appat) -- Théo : Je suis resté derrière toi. Tout le temps. J'ai failli partir six fois, j'ai compté.
 * L'aider à se lever [si appat] -> e01_theo_blesse
 * Avancer avec lui jusqu'à la lueur [si !appat] -> e01_theo_sauf
 
@@ -609,15 +656,18 @@ titre: Terminus
 decor: tunnel
 +1 set theo_vivant
 +1 set theo_blesse
-Tu lui fais une écharpe avec une sangle de housse. Il ne se plaint pas. Il demande seulement si on peut dire à sa mère que c'était en portant quelque chose de lourd.
+Tu lui fabriques une écharpe avec une sangle de housse. Il serre les dents et ne se plaint pas.
+-- Théo : Ma mère, on pourrait lui dire que j'ai porté un truc lourd ?
+-- Toi : Lourd comment ?
+-- Théo : Un piano. Elle y croira. Elle me trouve costaud.
 * Franchir la lueur -> e01_dehors
 
 === e01_theo_sauf
 titre: Terminus
 decor: tunnel
 +1 set theo_vivant
-Il marche tout contre toi. Avant la lueur, il s'arrête, revient sur ses pas, et ferme les yeux du Contrôleur. Enfin, il éteint ses deux derniers écrans avec le pouce.
--- Théo : Ben quoi. Quelqu'un doit le faire.
+Il marche collé à toi. Devant la lueur, il s'arrête, puis revient sur ses pas. Deux petits écrans se sont rallumés sur la tête du Contrôleur. Il les éteint avec le pouce, doucement.
+-- Théo : Ben quoi ? Tu le fais bien, toi.
 * Franchir la lueur -> e01_dehors
 
 === e01_dehors
@@ -626,14 +676,16 @@ decor: rue
 son: pluie
 + seuil
 +1 repos
-Il pleut toujours. C'est la même pluie, au même endroit, et tu pourrais l'embrasser.
+Il pleut toujours. C'est la même rue, avec les mêmes barrières.
+?(theo_vivant) Tu n'as jamais été aussi content de te faire mouiller.
 % perso Mado
-Mado est debout devant la brèche morte, la radio à la main, entourée de trois pompiers qui essaient de la faire reculer. Elle les fait reculer, eux.
-?(theo_vivant) Elle attrape Théo par la nuque et colle son front contre le sien. Elle ne dit rien. Puis elle lui met une claque.
-?(theo_mort) Elle regarde derrière toi. Elle attend. Elle regarde encore. Et puis elle sort un mouchoir, elle essuie lentement la pluie sur la radio, et tu comprends que c'est ce qu'elle a trouvé à faire de ses mains.
+Mado est plantée devant l'endroit où se trouvait la brèche, la radio à la main. Trois pompiers essaient de la faire reculer. Pour l'instant, ce sont eux qui reculent.
+?(theo_vivant) Elle attrape Théo par la nuque et colle son front contre le sien. Elle reste comme ça un moment, sans parler. Ensuite, elle lui met une claque.
+?(theo_vivant) -- Mado : Ça, c'est de la part de ta mère.
+?(theo_mort) Elle regarde derrière toi. Elle attend. Elle regarde encore. Puis elle sort un mouchoir et se met à essuyer la pluie sur la radio, longuement, alors qu'il pleut toujours autant.
 ?(theo_mort) -- Mado : Il a eu mal ?
-?(theo_mort) Tu réponds quelque chose. Tu ne sauras jamais quoi.
--- Mado : Ils veulent te parler. Hauteclaire. Un gant qui ressort d'une brèche tout seul, ça fait mauvais genre.
+?(theo_mort) Tu lui réponds quelque chose. Plus tard, tu seras incapable de te rappeler quoi.
+-- Mado : Bouge pas d'ici. Hauteclaire veut te parler. Un gant qui ressort vivant d'une brèche fermée, ça les contrarie.
 * Attendre -> e01_interro
 
 === e01_interro
@@ -641,10 +693,12 @@ titre: La chasseuse
 decor: rue
 son: pluie
 % perso Inès
-?(ines_vue) C'est celle de la barrière. Elle a remis son gant sur sa main écrite.
-?(!ines_vue) Une chasseuse, lance à l'épaule, du sang sec jusqu'au coude. Elle a l'air de quelqu'un qui n'a pas dormi et qui a décidé que c'était la faute du sommeil.
--- Inès : Inès Caradec, Hauteclaire. Je vous dois des excuses officielles. Voilà, c'est fait.
-Elle baisse la voix.
+?(ines_vue) C'est la chasseuse de la barrière. Entre-temps, elle a enfilé un gant sur la main où elle écrivait.
+?(!ines_vue) Une chasseuse vient vers toi, une lance à l'épaule, du sang séché jusqu'au coude. Elle n'a pas dormi de la nuit et ne fait aucun effort pour le cacher.
+-- Inès : Inès Caradec, Hauteclaire. Je suis chargée de vous présenter les excuses de la guilde. Voilà, c'est fait.
+-- Toi : J'ai failli pleurer.
+-- Inès : Je peux recommencer, si vous voulez. C'est écrit sur une fiche.
+Elle jette un coup d'œil par-dessus son épaule, puis elle baisse la voix.
 -- Inès : Combien de corps, sur le quai ?
 * « Quatorze. » -> e01_dit_14
 * « Quinze. » -> e01_dit_15
@@ -655,9 +709,10 @@ titre: La chasseuse
 son: pluie
 +1 set ines_mentie
 % perso Inès
-Elle te fixe une seconde de trop.
--- Inès : D'accord. Quatorze.
-Elle a l'air déçue. Pas comme on l'est par un mensonge. Comme on l'est quand on espérait ne pas être seul.
+Elle te regarde une seconde de trop.
+-- Inès : Quatorze. Très bien. C'est ce qui est écrit dans le rapport.
+Elle est déçue, ça se voit. Elle espérait une autre réponse, et elle devait l'espérer depuis un moment.
+-- Inès : Passez à l'Office, à dix heures, et déclarez votre éveil. Vos yeux suivent des lignes que je ne vois pas. Ça aussi, ça se remarque.
 * La regarder partir -> e01_liste
 
 === e01_dit_15
@@ -666,10 +721,12 @@ son: pluie
 +1 set ines_sait
 +1 var lien_ines 2
 % perso Inès
-Elle ne respire plus. Puis elle tire doucement le ruban de la barrière, celui qui traîne dans la flaque, et le renoue entre vous deux et les autres.
--- Inès : Ne le redites à personne. Je suis sérieuse. À *personne*, et surtout pas à quelqu'un d'aimable.
-Elle sort son stylo, te prend la main sans demander, et y inscrit une adresse. Office des Brèches, neuvième étage. Dix heures.
--- Inès : Vous vous êtes éveillé, ça se voit. Vous fixez le vide à hauteur de lecture. Il faut vous déclarer. J'y serai.
+Elle ne bouge plus. Puis elle se décale d'un pas, de façon à tourner le dos aux gens de sa guilde.
+-- Inès : Ne le répétez à personne. Et surtout pas à quelqu'un qui vous le demanderait gentiment.
+-- Toi : C'est pour ça que vous n'êtes pas gentille ?
+-- Inès : Non. Ça, c'est de naissance.
+Elle te prend la main sans demander la permission et y écrit une adresse au stylo-bille. Office des Brèches, neuvième étage, dix heures.
+-- Inès : Vous vous êtes éveillé, là-dessous. Vos yeux suivent des lignes que je ne vois pas. Allez vous déclarer avant que quelqu'un d'autre s'en aperçoive. J'y serai.
 * La regarder partir -> e01_liste
 
 === e01_dit_vous
@@ -678,10 +735,12 @@ son: pluie
 +1 var lien_ines 1
 % perso Inès
 -- Inès : Pardon ?
--- Toi : Vous les avez vus avant moi. Combien ?
-Elle ouvre la bouche. Derrière elle, quelqu'un de la guilde rit au téléphone. Elle referme la bouche et montre seulement le dos de sa main, une seconde, comme on montre une carte.
-Un *15* au stylo-bille, à moitié lavé par la pluie.
--- Inès : Je n'ai rien dit. Vous non plus. Office des Brèches, dix heures, allez vous déclarer. Vous fixez le vide à hauteur de lecture, tout le monde va finir par le voir.
+-- Toi : Vous êtes passés avant moi. Alors dites-moi, vous. Combien ?
+Elle ouvre la bouche. Derrière elle, quelqu'un de la guilde éclate de rire au téléphone, et elle se ravise.
+?(ines_vue) Elle retire son gant et te montre rapidement le dos de sa main.
+?(!ines_vue) Elle te montre rapidement le dos de sa main.
+*15*, au stylo-bille, à moitié effacé par la pluie.
+-- Inès : Je ne vous ai rien dit, et vous non plus. Allez vous déclarer à l'Office, à dix heures. Vos yeux suivent des lignes que je ne vois pas, et tout le monde va finir par s'en apercevoir.
 * La regarder partir -> e01_liste
 
 === e01_liste
@@ -689,18 +748,18 @@ titre: Quatorze
 decor: rue
 son: pluie
 % perso Mado
-Mado t'attend à l'arrière du camion. Elle a étalé le bon d'entrée sur le hayon, sous la lampe.
--- Mado : Assieds-toi.
--- Mado : Trente ans que je compte. Je compte mal les euros, je compte mal mes clopes. Les gens, jamais.
-Elle pose un doigt sur la feuille. La liste de l'équipe. Des noms, des signatures. Tu cherches la tienne, tu la trouves en bas, avec sa belle écriture de notaire.
--- Mado : On est quatorze sur l'agrément. Quatorze salaires, quatorze paires de bottes. Je l'ai signé moi-même.
-Son doigt descend le long des lignes, sans se presser. Un. Deux. Trois.
-Il s'arrête sur toi.
+Mado t'attend à l'arrière du camion. Elle a posé le bon d'entrée à plat sur le hayon, sous la lampe.
+-- Mado : Trente ans que je compte des gens. Sur les chantiers d'abord, dans les brèches ensuite. Je me trompe dans les euros, je me trompe dans les dates. Dans les gens, jamais.
+Elle fait glisser la feuille vers toi. C'est la liste de l'équipe, avec les noms et les signatures. La tienne est tout en bas, avec ses belles lettres penchées.
+-- Mado : On est quatorze sur l'agrément. Quatorze salaires, quatorze paires de bottes. C'est moi qui l'ai signé.
+-- Toi : Et alors ?
+-- Mado : Alors compte avec moi.
+Son doigt descend de ligne en ligne. Elle murmure les chiffres sans se presser. Arrivée à ton nom, elle s'arrête.
 % coeur 2.4
 -- Mado : Quinze.
-Elle relève les yeux. Il n'y a aucune colère dedans.
-?(cendre<2) -- Mado : Alors dis-moi, {nom}. Depuis combien de temps tu travailles pour moi ?
-?(cendre>=2) -- Mado : Alors dites-moi, monsieur. Depuis combien de temps vous travaillez pour moi ?
+Elle relève la tête. Elle n'est pas en colère. Tu aurais préféré.
+?(cendre<2) -- Mado : Dis-moi, {nom}. Depuis combien de temps tu travailles pour moi ?
+?(cendre>=2) -- Mado : Dites-moi, monsieur. Depuis combien de temps vous travaillez pour moi ?
 +1 xp 10
 * Ouvrir la bouche. Chercher. -> e01_fin
 
@@ -708,8 +767,8 @@ Elle relève les yeux. Il n'y a aucune colère dedans.
 decor: vide
 son: systeme
 rythme: pose
-Tu ouvres la bouche pour répondre. Six ans, bien sûr. Six ans et quelques.
-Tu cherches le premier jour. L'entretien. La première housse. Qui t'a donné ce gilet.
+Six ans, évidemment. Un peu plus de six ans.
+Tu cherches ton premier jour. L'entretien d'embauche, la première housse, la personne qui t'a donné ce gilet. Tu cherches un bon moment. Il n'y a rien.
 > Dossier retrouvé. Rangement en cours.
 > Certains éléments peuvent apparaître dans le désordre. C'est normal.
 > Bienvenue, occupant.

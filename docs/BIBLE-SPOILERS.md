@@ -98,6 +98,7 @@ Paliers du compteur `cendre` lus dans le texte :
 - 12 : ton reflet met un instant à venir.
 
 ## Précisions fixées en écrivant (font foi sur le détail ci-dessus)
+- **Après l'ép. 1** : la brèche de Gorge de Loup s'est rouverte dix minutes, Hauteclaire en a sorti les housses (d'où les corps à la morgue). Si `theo_mort`, seul son casque a été rendu. Inès est ressortie avant les sept autres survivants. Les ép. 1 à 4 vont du 29 au 31 décembre 2027 ; l'ép. 3 a mangé toute la journée du 30.
 - **Les corps** : chaque mort du héros laisse quelque part un corps, classé par le Système (« un exemplaire »). Le quinzième de Gorge de Loup est une version antérieure de lui (« Le même. Un peu avant. »), sortie de Lozère (aligot dans l'estomac), morte au moins quatre fois dont une noyade au XVIIIe siècle. Il s'est relevé à la morgue et se promène : **l'homme de dos** (clémentines épluchées en une spirale, cicatrice au sourcil). Il aide, il est las, il a déjà échoué « une vie entière ».
 - Dossier de l'Office : décédé un 3 novembre, et un 19 juin d'une année en 17xx. « En qualité de : caution ».
 - Montre : fausse heure midi ; bonne heure 4 h 17 (horloge du quai ; gravure « rendre à l'heure où elle fut prise »). Vendable (30 000 €) à un acheteur lié à Hauteclaire : `montre_vendue`.

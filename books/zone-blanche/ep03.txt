@@ -6,12 +6,12 @@ decor: chambre
 son: chambre
 + seuil
 +1 repos
-Trois coups encore. Polis. Ils viennent de l'armoire, derrière les chemises.
-Tu prends ton arme, tu ouvres le battant d'un coup sec.
-Le costume noir se balance. Derrière lui, il devrait y avoir une planche de contreplaqué. Il y a un couloir voûté, une odeur de pierre mouillée, et un homme avec une lanterne qui épluche une clémentine.
+On frappe de nouveau. Trois coups polis, derrière les chemises.
+Tu prends ton arme et tu ouvres l'armoire d'un coup sec.
+Le costume noir se balance sur son cintre. Derrière, il devrait y avoir une planche de contreplaqué. À la place, il y a un couloir voûté qui sent la pierre mouillée, et un homme avec une lanterne, en train d'éplucher une clémentine.
 % perso Yanis
--- Yanis : Bonsoir. Je voulais entrer sans frapper, mais ma mère m'a élevé.
--- Yanis : Yanis Belkacem. Médecin. C'est moi qui vous ai autopsié mardi.
+-- Yanis : Bonsoir. Désolé pour l'heure. J'aurais pu entrer directement, mais ma mère m'a bien élevé.
+-- Yanis : Yanis Belkacem, médecin. On s'est déjà rencontrés, en quelque sorte. C'est moi qui vous ai autopsié hier.
 * « Vous m'avez raté. » -> e03_yanis_a
 * « Ce n'était pas moi. » -> e03_yanis_b
 * Refermer l'armoire -> e03_yanis_c
@@ -21,26 +21,26 @@ titre: Trois coups
 son: chambre
 +1 var lien_yanis 1
 % perso Yanis
-Il éclate de rire, et ça lui enlève dix ans et la moitié de ses cernes.
--- Yanis : On ne me l'avait jamais faite. Vous savez depuis combien de temps j'attends qu'un patient me la fasse ?
+Il éclate de rire. D'un coup, il a dix ans de moins.
+-- Yanis : Celle-là, on ne me l'avait jamais faite. Il faut dire que d'habitude, les gens que j'autopsie ne viennent pas se plaindre.
 * Écouter ce qu'il veut -> e03_offre
 
 === e03_yanis_b
 titre: Trois coups
 son: chambre
 % perso Yanis
--- Yanis : Même groupe, mêmes empreintes, même vieille fracture au poignet gauche. Vous étiez dans un état très convaincant.
-Tu regardes ton poignet gauche. Tu ne savais pas, pour la fracture.
+-- Yanis : J'ai comparé avec votre dossier de l'Office. Même groupe sanguin, mêmes empreintes, même vieille fracture au poignet gauche. Croyez-moi, j'aurais préféré me tromper. J'ai recommencé deux fois.
+Tu regardes ton poignet gauche. Tu ne savais pas qu'il avait été cassé.
 * Écouter ce qu'il veut -> e03_offre
 
 === e03_yanis_c
 titre: Trois coups
 son: chambre
 +1 var lien_yanis 1
-Tu refermes. Tu attends. Tu rouvres.
+Tu refermes. Tu attends un peu. Tu rouvres.
 % perso Yanis
-Il n'a pas bougé. Il a mangé deux quartiers.
--- Yanis : Je comprends. J'ai fait pareil, la première fois, avec un frigo.
+Il n'a pas bougé. Il a seulement eu le temps de manger deux quartiers.
+-- Yanis : Je comprends très bien. Moi, la première fois, c'était un frigo. Je l'ai refermé pendant trois jours.
 * Écouter ce qu'il veut -> e03_offre
 
 === e03_offre
@@ -48,10 +48,12 @@ titre: Une porte de trop
 decor: chambre
 son: chambre
 % perso Yanis
--- Yanis : Les traboules sont des passages entre les immeubles. Tous les Lyonnais savent ça. Depuis six ans, elles passent aussi entre d'autres choses. Nous, on tient les clés. L'Office nous appelle des trafiquants, et il nous sous-traite ses morts embarrassants.
-Il te tend un quartier de clémentine au bout de deux doigts tachés d'iode.
--- Yanis : J'ai trois patients qui sont entrés dans un passage et qui n'en sont pas ressortis. Il me faut quelqu'un qui supporte d'être mort. Vous avez de l'expérience. En échange, je vous dis ce que j'ai trouvé dans votre ventre.
-?(theo_mort) Sur la poignée de ta vraie porte, en partant, tu avais trouvé un sac en plastique. Dedans, une veste orange trop petite, pliée par quelqu'un qui plie bien. Et un mot de Mado : « Sa mère voulait que tu l'aies. J'ai rien dit. »
+-- Toi : Qu'est-ce que vous faites dans mon armoire ?
+-- Yanis : Je prends une traboule. Tous les Lyonnais connaissent ça, un passage d'un immeuble à l'autre. Sauf que depuis six ans, certains vont plus loin que l'immeuble d'en face. Ma guilde en garde les clés. L'Office nous traite de trafiquants, sauf les jours où il a un mort gênant à nous confier.
+Il te tend un quartier de clémentine, du bout de ses doigts tachés d'iode.
+-- Yanis : Trois de mes patients sont entrés dans un de ces passages et n'en sont pas ressortis. Il me faut quelqu'un que la mort n'arrête pas. J'ai relu mon rapport, vous avez de l'expérience.
+-- Toi : Et moi, j'y gagne quoi ?
+-- Yanis : Je vous dirai ce que j'ai trouvé dans votre estomac.
 * Le suivre dans l'armoire [si theo_mort] -> e03_veste
 * Le suivre dans l'armoire [si !theo_mort] -> e03_marche
 
@@ -60,8 +62,9 @@ titre: Une veste orange
 decor: traboule
 son: traboule
 +1 obj manteau_theo
-Tu as mis la veste sous ton bras avant de passer le battant. Dans la poche, un paquet de réglisse. Il en restait trois.
-Yanis a vu. Il n'a rien demandé. Il a seulement baissé la lanterne pour que tu n'aies pas à baisser la tête.
+Quand Mado t'a ramené, cette nuit, elle t'a laissé un sac en plastique. Dedans, il y avait une veste orange, celle que Théo gardait de rechange, soigneusement pliée, et un mot : « C'est sa mère qui la donne. Elle m'a demandé comment c'était arrivé. J'ai pas su répondre. »
+Tu l'as prise avec toi. Dans la poche, il y a un paquet de réglisse. Il en reste trois bâtons.
+Yanis a remarqué la veste. Il ne pose pas de question. Il baisse un peu sa lanterne, pour que tu n'aies pas à montrer ton visage.
 * Avancer -> e03_marche
 
 === e03_marche
@@ -69,29 +72,29 @@ titre: Sous la Croix-Rousse
 decor: marche
 son: marche
 + seuil
-Le couloir débouche dans une nef. Sous des centaines de lanternes, une ville entière est en train de marchander.
-Cristaux au poids, remèdes au noir, cartes de chasseur au nom d'un mort. Une femme vend des bocaux de brouillard. Un homme répare des ombres, c'est écrit sur sa pancarte, et il a une file d'attente.
+Le couloir débouche dans une salle haute comme une église. Sous des centaines de lanternes, toute une foule est en train de marchander.
+On y vend des cristaux au poids, des remèdes de contrebande, des cartes de chasseur au nom de gens morts. Une femme propose du brouillard en bocal. Un homme répare les ombres, d'après sa pancarte, et des clients font la queue.
 % perso Yanis
--- Yanis : Une heure, et on descend. Achetez de quoi rester entier. Ou venez perdre aux cartes avec moi, c'est moins utile, mais il y a du thé.
+-- Yanis : On descend dans une heure. D'ici là, achetez de quoi rester en un seul morceau. Ou venez jouer aux cartes avec moi. C'est moins utile, mais il y a du thé.
 * Faire le tour des étals -> e03_etals
 
 === e03_etals
 decor: marche
 son: marche
-?(!vu:e03_etals) Tu descends l'allée. Personne ne te bouscule. Les gens s'écartent, une demi-seconde avant que tu arrives, sans avoir l'air de s'en rendre compte.
-?(vu:e03_etals) Les lanternes ont baissé d'un ton. On ne vend pas l'heure, ici, mais on la voit passer.
+?(!vu:e03_etals) Tu descends l'allée. Personne ne te bouscule. Les gens s'écartent juste avant que tu arrives, sans même s'en apercevoir.
+?(vu:e03_etals) On a déjà éteint quelques lanternes. L'heure tourne.
 * L'étal des remèdes -> e03_remedes
 * L'étal des armes et des étoffes -> e03_armes
 * La vieille femme sans étal [si !vu:e03_vieille] -> e03_vieille
 * L'homme au comptoir de velours, qui te fait signe [si obj:montre & !vu:e03_velours] -> e03_velours
-* Suivre l'homme qui te ressemble, de dos, au fond de l'allée [si vu:e03_remedes & !vu:e03_double | vu:e03_armes & !vu:e03_double] -> e03_double
-* S'asseoir à la table de Yanis -> e03_cartes
+* Suivre un homme qui, de dos, te ressemble [si vu:e03_remedes & !vu:e03_double | vu:e03_armes & !vu:e03_double] -> e03_double
+* T'asseoir à la table de Yanis -> e03_cartes
 
 === e03_remedes
 titre: Remèdes
 son: marche
-?(!vu:e03_remedes) La marchande goûte chacun de ses baumes avant de le vendre. Elle a la langue bleue et une santé insolente.
-?(vu:e03_remedes) « Encore vous ! Vous comptez vous abîmer beaucoup ? »
+?(!vu:e03_remedes) La marchande goûte chacun de ses baumes avant de le vendre. Elle a la langue toute bleue et une mine superbe.
+?(vu:e03_remedes) « Et avec ça ? Vous comptez vous abîmer beaucoup ? »
 * Un baume [prix 600] -> e03_achat_baume
 * Une ampoule bleue [prix 800] -> e03_achat_ampoule
 * Une fusée de détresse, tombée d'un camion de l'Office [prix 1200] -> e03_achat_fusee
@@ -100,26 +103,26 @@ son: marche
 === e03_achat_baume
 titre: Remèdes
 + obj baume
-« Matin et soir, ou bien juste avant de mourir. »
+« Matin et soir. Ou juste avant de mourir, ça marche aussi. »
 * Continuer -> e03_remedes
 
 === e03_achat_ampoule
 titre: Remèdes
 + obj ampoule
-Elle l'enveloppe dans une page d'annuaire. Département 48. Tous les numéros ont été barrés au crayon.
+Elle l'emballe dans une page d'annuaire. Département 48. Tous les numéros ont été barrés au crayon.
 * Continuer -> e03_remedes
 
 === e03_achat_fusee
 titre: Remèdes
 + obj fusee
-« Ça ne se rallume pas. Ça ne s'éteint pas non plus. Bonne soirée. »
+« Une fois allumée, ça ne s'éteint plus. Alors choisissez bien votre moment. »
 * Continuer -> e03_remedes
 
 === e03_armes
 titre: Lames et soieries
 son: marche
-?(!vu:e03_armes) Deux frères tiennent l'étal. L'un vend ce qui coupe, l'autre ce qui empêche de couper. Ils ne se parlent plus.
-?(vu:e03_armes) Les deux frères te saluent en même temps et s'en veulent aussitôt.
+?(!vu:e03_armes) L'étal est tenu par deux frères. L'un vend des lames, l'autre de quoi s'en protéger. Ils ne se parlent plus.
+?(vu:e03_armes) Les deux frères te demandent en même temps s'il te faut autre chose, et s'en veulent aussitôt.
 * Un tranchet de canut [si !obj:tranchet] [prix 4500] -> e03_achat_tranchet
 * Un manteau doublé de soie [si !obj:manteau_soie] [prix 5500] -> e03_achat_manteau
 * Un gilet renforcé [si !obj:gilet] [prix 1500] -> e03_achat_gilet
@@ -134,45 +137,47 @@ titre: Lames et soieries
 === e03_achat_manteau
 titre: Lames et soieries
 +1 obj manteau_soie
-Il tombe juste. L'autre frère marmonne qu'une bonne lame aurait suffi.
+Il tombe parfaitement. L'autre frère marmonne qu'avec une bonne lame, tu n'en aurais pas eu besoin.
 * Continuer -> e03_armes
 
 === e03_achat_gilet
 titre: Lames et soieries
 +1 obj gilet
-Un écusson de guilde a été décousu sur la poitrine. On voit encore sa forme, plus claire.
+Un écusson de guilde a été décousu de la poitrine. Sa forme se voit encore, plus foncée que le reste.
 * Continuer -> e03_armes
 
 === e03_vieille
 titre: Celle qui ne vend rien
 son: marche
 % perso La vieille
-Elle est assise sur un seau retourné. Devant elle, un carré de tissu, et rien dessus.
--- La vieille : Moi je vends pas. Moi je regarde qui passe.
-?(obj:ecu) Son regard tombe sur ta poche. La pièce d'argent s'y est réchauffée toute seule.
-?(obj:ecu) -- La vieille : Celle-là, garde-la bien au sec. C'est pas une pièce, c'est un reçu.
-?(!obj:ecu) -- La vieille : T'as une plante, toi. Tu devrais t'en occuper toi-même. C'est pas poli de laisser faire les autres.
-Elle tend la main vers ton visage et s'arrête à un centimètre, comme on fait avec un poêle.
--- La vieille : T'as fermé les yeux à beaucoup de monde. C'est bien. Y en a un qui te rendra la pareille.
+Elle est assise sur un seau retourné. Devant elle, elle a étalé un carré de tissu, sans rien poser dessus.
+-- Toi : Vous vendez quoi ?
+-- La vieille : Rien. Je regarde qui passe.
+?(obj:ecu) Son regard s'arrête sur ta poche, celle où tu as mis la pièce d'argent.
+?(obj:ecu) -- La vieille : Garde-la bien au sec, celle-là. C'est pas une pièce, c'est un reçu.
+?(!obj:ecu) -- La vieille : T'as une plante, chez toi. Tu devrais t'en occuper toi-même. C'est pas poli de laisser faire les autres.
+Elle avance la main vers ton visage et s'arrête juste avant de le toucher.
+-- La vieille : T'as fermé les yeux à beaucoup de monde. C'est bien. Un jour, y en a un qui te rendra la pareille.
 +1 titre yeux
 * La saluer -> e03_etals
 
 === e03_velours
 titre: Le comptoir de velours
 son: marche
-Gants blancs, loupe à l'œil. Il n'a pas demandé à voir la montre. Il l'a demandée comme on demande des nouvelles d'un parent.
--- Le collectionneur : Trente mille euros. Tout de suite, en liquide. Je ne poserai pas de question et vous n'en poserez pas non plus.
-Tu fais le calcul malgré toi. Trente mille, plus ce que tu as. C'est le prix d'une barrière qui se lève, sur l'autoroute, au-dessus de Marvejols.
-Dans ta main, la montre est tiède. Elle ne marche pas. Elle ne marchera sans doute jamais.
+L'homme porte des gants blancs et une loupe d'horloger. Tu n'as rien sorti de ta poche. Il te parle pourtant de la montre, tout de suite, comme s'il l'avait déjà eue entre les mains.
+-- Le collectionneur : Trente mille euros. Maintenant, en liquide. Je ne vous demande pas d'où elle vient, et vous ne me demandez pas où elle va.
+?(or>=10000) Tu fais le calcul malgré toi. Trente mille, plus ce que tu as déjà. Avec ça, la barrière se lève, sur l'autoroute, au-dessus de Marvejols. Avec ça, tu vois Lucie.
+?(or<10000) Tu fais le calcul malgré toi. Trente mille, plus ce qui te reste. Tu n'as jamais été aussi près de la barrière, sur l'autoroute, au-dessus de Marvejols. Aussi près de Lucie.
+Au fond de ta poche, la montre est tiède. Elle ne marche même pas.
 * Vendre la montre -> e03_vendre
-* « Pour qui vous achetez ? » -> e03_velours_qui
+* « Vous achetez pour qui ? » -> e03_velours_qui
 * Refuser -> e03_etals
 
 === e03_velours_qui
 titre: Le comptoir de velours
 son: marche
--- Le collectionneur : J'ai dit : pas de question.
-Son regard a glissé, une fraction de seconde, vers le carton posé derrière lui. Le carton porte un blason blanc et or que tu as vu ce matin sur huit casques.
+-- Le collectionneur : C'est exactement le genre de question dont je parlais.
+Mais il n'a pas pu s'empêcher de jeter un coup d'œil au carton posé derrière lui. Dessus, il y a un blason blanc et or. Hier matin, tu l'as vu sur huit casques.
 * Vendre quand même -> e03_vendre
 * Refuser -> e03_etals
 
@@ -182,22 +187,27 @@ son: marche
 +1 perd montre
 +1 or 30000
 +1 set montre_vendue
-Les billets sont neufs. Ils sentent la banque. Il a déjà refermé le velours sur la montre, et tu sens dans ta paume, très précisément, la forme de ce qui n'y est plus.
+Les billets sont neufs, ils sentent encore la banque. Le velours s'est déjà refermé sur la montre. Au creux de ta main, tu sens toujours sa forme.
 > Cession enregistrée. Nous n'aurions pas fait ce choix. Mais nous ne sommes pas là pour juger.
-* S'éloigner -> e03_etals
+* T'éloigner -> e03_etals
 
 === e03_double
 titre: De dos
 son: marche
 +1 set double_vu
-Même veste. Même épaule gauche un peu plus basse. Il achète des clémentines et compte sa monnaie deux fois.
-Tu le suis entre les lanternes. Il s'arrête. Il ne se retourne pas.
+Il a la même veste que toi, et la même épaule gauche un peu plus basse que l'autre. Il achète des clémentines et recompte sa monnaie.
+Tu le suis entre les lanternes. Il finit par s'arrêter, sans se retourner.
 -- L'homme de dos : On t'a dit de ne pas me parler.
 -- Toi : On me dit beaucoup de choses.
--- L'homme de dos : Moi aussi, on me les disait.
-Il soupire. C'est ton soupir. Tu ne savais pas qu'il était aussi agaçant.
--- L'homme de dos : La montre. Quand la cloche sonnera, tu voudras la remettre à l'heure. J'ai essayé midi, j'ai essayé minuit. Je n'ai pas pensé à regarder au-dessus de ma tête, le jour où on me l'a donnée. Voilà. C'est tout ce que j'ai trouvé en une vie entière. Ne la gâche pas.
-Quelqu'un passe entre vous avec une échelle. Quand l'échelle a fini de passer, il reste une peau de clémentine sur le pavé, en une seule spirale.
+-- L'homme de dos : Oui. Je m'en souviens.
+Il soupire. Tu reconnais ce soupir, c'est le tien. Tu ne savais pas qu'il était aussi agaçant.
+-- L'homme de dos : Alors écoute bien. La montre. Quand la cloche sonnera, tu voudras la mettre à l'heure. J'ai essayé midi. J'ai essayé minuit. Et je n'ai jamais pensé à regarder au-dessus de ma tête, le jour où on me l'a donnée.
+-- Toi : C'est tout ?
+-- L'homme de dos : C'est tout. J'ai mis une vie entière à le trouver, alors sois poli.
+?(montre_vendue) -- Toi : Je l'ai vendue.
+?(montre_vendue) Il se tait un long moment.
+?(montre_vendue) -- L'homme de dos : Ah. Ça, je n'avais jamais essayé.
+Quelqu'un passe entre vous avec une échelle. Une fois l'échelle passée, il n'y a plus personne. Sur le pavé, il reste une peau de clémentine, en une seule spirale.
 * Revenir sur tes pas -> e03_etals
 
 === e03_cartes
@@ -206,11 +216,10 @@ decor: marche
 son: marche
 + seuil
 % perso Yanis
-Une caisse, deux tabourets, une théière cabossée. Yanis bat les cartes comme il doit recoudre les gens : vite, sans regarder, en pensant à autre chose.
--- Yanis : La bataille, en trois manches. Si vous gagnez, je vous dis ce que j'ai trouvé dans votre corps. Si vous perdez, je vous le dis aussi, mais je boude.
-Première manche. Tu gagnes.
-Deuxième manche. Tu gagnes encore, et tu commences à trouver ça étrange. Tu n'as jamais gagné à rien.
-Il distribue la troisième. Tu n'as le temps de surveiller qu'une seule chose.
+Une caisse, deux tabourets, une théière cabossée. Yanis bat les cartes très vite, sans les regarder.
+-- Yanis : La bataille, version courte : trois manches, trois cartes chacun. Si vous gagnez, je vous paie d'avance, et je vous dis ce qu'il y avait dans votre estomac. Si vous perdez, je vous le dis aussi, mais je boude.
+Tu gagnes la première manche. Tu gagnes aussi la deuxième, et tu commences à te méfier. D'habitude, tu perds à tout.
+Il distribue la troisième. Tu ne peux surveiller qu'une chose à la fois.
 * Ses mains -> e03_c_mains
 * Son visage -> e03_c_visage
 * Le paquet -> e03_c_paquet
@@ -219,19 +228,19 @@ Il distribue la troisième. Tu n'as le temps de surveiller qu'une seule chose.
 titre: Troisième manche
 son: marche
 % perso Yanis
-Elles sont belles et abîmées. À chaque donne, le petit doigt retient la carte du dessous. C'est un geste de tricheur, tu en mettrais ta main à couper.
-Il s'est servi un trois, un deux, un quatre.
-Il abat son jeu et lève les bras au ciel.
--- Yanis : Perdu. C'est effrayant, la chance que vous avez.
+À chaque donne, son petit doigt retient la carte du dessous. C'est un geste de tricheur, et il est parfaitement exécuté.
+Il vient de se servir un trois, un deux et un quatre.
+Il retourne ses cartes et lève les bras au ciel.
+-- Yanis : J'ai perdu ! C'est effrayant, la chance que vous avez.
 * Dire quelque chose -> e03_accuse
 
 === e03_c_visage
 titre: Troisième manche
 son: marche
 % perso Yanis
-Il ne regarde pas ses cartes. Il regarde les tiennes, à l'envers, dans le reflet de la théière.
+Il ne regarde pas ses cartes. Il regarde les tiennes, dans le reflet de la théière.
 Quand tu retournes un roi, il a l'air soulagé.
--- Yanis : Perdu. C'est effrayant, la chance que vous avez.
+-- Yanis : J'ai perdu ! C'est effrayant, la chance que vous avez.
 * Dire quelque chose -> e03_accuse
 
 === e03_c_paquet
@@ -239,15 +248,15 @@ titre: Troisième manche
 son: marche
 +1 obj carte_jeu
 % perso Yanis
-Une carte dépasse du paquet. Tu la couvres de ta manche et tu la gardes, avec un naturel qui t'inquiète un peu sur ton propre passé.
--- Yanis : Perdu. C'est effrayant, la chance que vous avez.
+Une carte dépasse du paquet. Tu la fais disparaître dans ta manche, avec une telle facilité que tu te demandes où tu as appris ça.
+-- Yanis : J'ai perdu ! C'est effrayant, la chance que vous avez.
 * Dire quelque chose -> e03_accuse
 
 === e03_accuse
 titre: Troisième manche
 son: marche
 % perso Yanis
-Il ramasse les cartes. Il attend, on dirait. Il attend peut-être depuis longtemps.
+Il ramasse les cartes sans se presser et attend ton verdict.
 * « Bien joué. » -> e03_autopsie_simple
 * « Vous trichez pour gagner. » -> e03_accuse_non
 * « Vous trichez pour perdre. » -> e03_accuse_oui
@@ -256,9 +265,9 @@ Il ramasse les cartes. Il attend, on dirait. Il attend peut-être depuis longtem
 titre: Troisième manche
 son: marche
 % perso Yanis
--- Yanis : Et je viens de perdre trois fois. Je serais un bien mauvais tricheur.
-Il sourit, mais il a rangé quelque chose. Pas les cartes.
-* « Et mon ventre, alors ? » -> e03_autopsie
+-- Yanis : Je viens de perdre trois fois de suite. Je serais vraiment un très mauvais tricheur.
+Il sourit, mais tu as le sentiment d'être passé à côté de quelque chose.
+* « Et mon estomac, alors ? » -> e03_autopsie
 
 === e03_accuse_oui
 titre: Troisième manche
@@ -267,33 +276,37 @@ son: marche
 +1 obj jeton
 +1 titre traboules
 % perso Yanis
-Le paquet s'arrête entre ses mains.
--- Yanis : Six ans que je joue ici tous les soirs. Vous êtes le premier.
-Il remplit ton verre avant le sien.
--- Yanis : J'ai la main heureuse, voyez-vous. Tous mes patients vivent. *Tous*. Statistiquement, c'est obscène. Alors je me dis que ça se paie quelque part, et j'essaie de perdre un peu, tous les soirs, sur des choses qui ne comptent pas.
-Il pose un jeton de cuivre devant toi.
--- Yanis : Tenez. C'est un laissez-passer. Et c'est la première fois que je perds pour de vrai.
-* « Et mon ventre, alors ? » -> e03_autopsie
+Ses mains s'arrêtent.
+-- Yanis : Je joue ici tous les soirs depuis six ans. Vous êtes le premier à vous en apercevoir.
+-- Toi : Pourquoi perdre exprès ?
+-- Yanis : Parce que j'ai trop de chance. Mes patients vivent. *Tous*. Vous êtes un peu du métier, vous savez que ça n'existe pas. Un jour ou l'autre, il faudra que ça se paie. Alors, tous les soirs, je perds un peu, sur des choses qui ne comptent pas.
+-- Toi : Et ça marche ?
+-- Yanis : Ça marchait. Et puis j'en ai eu trois qui ne sont pas rentrés.
+Il te ressert du thé avant de se servir, puis il pose un jeton de cuivre devant toi.
+-- Yanis : C'est un laissez-passer. Prenez-le. Cette partie-là, je l'ai perdue pour de bon.
+* « Et mon estomac, alors ? » -> e03_autopsie
 
 === e03_autopsie_simple
 titre: Troisième manche
 son: marche
 % perso Yanis
--- Yanis : N'est-ce pas.
-Il a l'air un peu triste. Il range le paquet dans sa poche intérieure, à côté d'un autre, identique.
-* « Et mon ventre, alors ? » -> e03_autopsie
+-- Yanis : Merci. J'y mets du mien.
+Il a l'air triste. Il range le paquet dans sa poche, à côté d'un autre, identique.
+* « Et mon estomac, alors ? » -> e03_autopsie
 
 === e03_autopsie
 titre: Résultats d'analyse
 decor: marche
 son: marche
 % perso Yanis
--- Yanis : Vous êtes mort au moins quatre fois. Des cicatrices d'organes, ça ne ment pas. Trois écrasements, une noyade. La noyade est ancienne. Très ancienne : il y avait du plomb dans l'eau, on n'en trouve plus depuis l'autre siècle. Ou celui d'avant.
-Il baisse la voix. C'est la première fois qu'il ne plaisante pas.
--- Yanis : Et vous aviez mangé de l'aligot.
+-- Yanis : Commençons par le reste. Vous êtes mort au moins quatre fois, et ça laisse des traces sur les organes. Trois écrasements et une noyade. La noyade est ancienne. Très ancienne. Il y avait dans vos poumons une eau qu'on ne trouve plus depuis deux siècles, peut-être davantage.
+-- Toi : J'ai trente et un ans.
+-- Yanis : Oui. Vos dents disent la même chose.
+Il baisse la voix. Pour la première fois, il ne plaisante plus.
+-- Yanis : Et votre dernier repas, c'était de l'aligot.
 -- Toi : ... De l'aligot.
--- Yanis : Tome fraîche de l'Aubrac. Digestion en cours. On n'en trouve plus une miette de ce côté-ci du mur. Ce corps, monsieur Vidal, il ne cherchait pas à entrer en Lozère. Il en *sortait*.
-Les lanternes s'éteignent une à une au fond de la nef. L'heure est passée.
+-- Yanis : À la tome fraîche de l'Aubrac. Vous étiez en pleine digestion. De ce côté-ci du mur, on n'en trouve plus depuis des années. Ce corps ne cherchait pas à entrer en Lozère, monsieur Vidal. Il en *sortait*.
+Au fond de la salle, on éteint les dernières lanternes. L'heure est passée.
 * Descendre avec lui -> e03_traboule
 
 === e03_traboule
@@ -303,11 +316,12 @@ son: traboule
 + seuil
 +1 repos
 % perso Yanis
-?(cendre<3) Le passage s'ouvre derrière une laverie automatique. Yanis noue un fil de suture à ton poignet et garde la bobine.
-?(cendre>=3) Le passage s'ouvre derrière une laverie automatique. Yanis noue un fil de suture à ton poignet et garde la bobine. « Rappelez-moi votre nom ? dit-il. C'est idiot. Je l'avais sur le bout de la langue. »
--- Yanis : Mes trois patients sont là-dedans. J'ai le plan de 1834, il est très bon : un couloir, six portes, elles donnent toutes sur la même cour. J'en ai ouvert deux. Je suis ressorti chaque fois par la laverie.
-?(theo_vivant & !theo_blesse) -- Théo : Moi je tiens la bobine avec lui. J'ai insisté. J'ai dit que tu fermais les yeux des gens et que quelqu'un devait surveiller les tiens.
--- Yanis : Si je tire deux fois, vous revenez. Si vous tirez deux fois, je viens. Si le fil devient chaud... je ne sais pas. Improvisez.
+Le passage s'ouvre derrière une laverie automatique. Yanis te noue un fil de suture autour du poignet et garde la bobine.
+?(cendre>=3) -- Yanis : Rappelez-moi votre nom ? C'est idiot, je l'avais il y a une minute.
+-- Yanis : Mes trois patients sont là-dedans. J'ai un plan de 1834, il est très précis : un couloir et six portes, qui donnent toutes sur la même cour. J'en ai ouvert deux. Les deux fois, je me suis retrouvé ici, au milieu des machines à laver.
+?(theo_vivant & !theo_blesse) Théo est là aussi. Personne ne lui a demandé de venir.
+?(theo_vivant & !theo_blesse) -- Théo : Moi, je tiens la bobine avec lui. Tu m'as sorti du métro. Alors si ça coince, je tire.
+-- Yanis : Si je tire deux fois sur le fil, vous revenez. Si vous tirez deux fois, je viens vous chercher. Et s'il devient chaud... là, je ne sais pas. Improvisez.
 * Entrer -> e03_portes
 
 === e03_portes
@@ -323,34 +337,34 @@ son: traboule
 @ boites -> e03_boites
 @ soupirail -> e03_soupirail
 ! aller fausses>=4 -> e03_ouvre_seule
-?(!vu:e03_portes) Le fil se tend un peu, derrière toi. Les lanternes brûlent sans bouger. Quelque part, un métier à tisser bat la mesure, trop lentement.
+?(!vu:e03_portes) Le fil se tend derrière toi. La flamme des lanternes ne bouge pas. Quelque part, un métier à tisser bat, très lentement.
 * Écouter le bruit du métier -> e03_ecoute
 
 === e03_ecoute
 rythme: note
-Un coup. Un silence. Un coup. Ça ne vient ni de gauche ni de droite.
+Un coup, un silence, un coup. Le bruit ne vient ni de la gauche, ni de la droite.
 * Continuer -> e03_portes
 
 === e03_boites
 rythme: note
-Des boîtes aux lettres. Une par porte, chacune son nom. Tu en comptes six. La fente de la dernière place est rebouchée au plâtre, et le plâtre est neuf.
+Des boîtes aux lettres, une par porte, avec un nom sur chacune. Tu en comptes six. À côté de la dernière, quelqu'un a rebouché un trou au plâtre. Le plâtre est récent.
 * Continuer -> e03_portes
 
 === e03_soupirail
 rythme: note
-Un soupirail, des barreaux. De l'autre côté, des pieds passent. Des sabots, des bottines, une paire de baskets. Personne ne se presse.
+Un soupirail, avec des barreaux. De l'autre côté, on voit passer des pieds : des sabots, des bottines, une paire de baskets. Personne n'est pressé.
 * Continuer -> e03_portes
 
 === e03_p1
 rythme: note
 + var fausses 1
-Tu pousses la porte rouge. Tu entres. Une lanterne, une voûte, des portes. Le même couloir, vu depuis le même endroit. Le fil à ton poignet dessine une boucle de plus.
+Tu pousses la porte rouge et tu entres. Une voûte, une lanterne, des portes. C'est le couloir que tu viens de quitter. Le fil fait une boucle de plus autour de ton poignet.
 * Continuer -> e03_portes
 
 === e03_p2
 rythme: note
 + var fausses 1
-La porte verte ouvre sur un mur. Sur le mur, on a dessiné une porte à la craie, avec beaucoup de soin. La craie est fraîche.
+La porte verte s'ouvre sur un mur. Sur ce mur, quelqu'un a dessiné une porte à la craie, avec beaucoup de soin.
 Quand tu te retournes, il fait un peu plus sombre.
 * Continuer -> e03_portes
 
@@ -358,29 +372,30 @@ Quand tu te retournes, il fait un peu plus sombre.
 rythme: note
 + var fausses 1
 +1 pv -2
-La poignée te mord. Pas fort. Un avertissement de chien poli.
-Tu suces ton doigt et tu regardes le bois : sept petites encoches sur le chambranle. Il y en a peut-être toujours eu sept.
+La poignée te mord. Pas très fort, juste assez pour te prévenir.
+Tu suces ton doigt en regardant le chambranle. On y a taillé sept petites encoches.
 * Continuer -> e03_portes
 
 === e03_p4
 rythme: note
 + var fausses 1
-Ta propre voix, derrière le battant, demande très poliment qui est là.
-Tu ne réponds pas. On te l'a appris, dans un cahier d'enfant.
+Derrière le battant, quelqu'un demande qui est là. C'est ta voix.
+?(vu:e01_n_sac) Tu repenses au cahier d'écolier, sur le quai. Tu ne réponds pas.
+?(!vu:e01_n_sac) Tu ne réponds pas.
 * Continuer -> e03_portes
 
 === e03_p5
 rythme: note
 + var fausses 1
-Des machines à laver. L'odeur de la lessive. Tu aperçois le dos de Yanis, la bobine, le fil. Il suffirait de faire un pas.
-Tu refermes. Il n'a pas entendu.
+Des machines à laver, une odeur de lessive. Yanis te tourne le dos, la bobine à la main. Il suffirait d'un pas pour le rejoindre.
+Tu refermes. Il n'a rien entendu.
 * Continuer -> e03_portes
 
 === e03_p6
 rythme: note
 + var fausses 1
-Une cour, un arbre, du linge qui sèche. Il fait grand jour. C'est la cour du plan de 1834, exactement, avec la bonne année.
-Une femme étend un drap et te fait signe de refermer, à cause des courants d'air.
+Une cour, un arbre, du linge qui sèche en plein soleil. C'est exactement la cour du plan. À en juger par le linge, c'est même la bonne année.
+Une femme qui étend un drap te fait signe de refermer, à cause du courant d'air.
 * Continuer -> e03_portes
 
 === e03_p7
@@ -390,9 +405,9 @@ son: traboule
 +1 xp 20
 +1 set septieme_trouvee
 +1 titre recompte
-Pas de couleur, pas de poignée, pas d'encadrement non plus quand on y regarde bien. Juste un rectangle de noir au fond du couloir, là où un plan très bien fait ne montre qu'un mur.
-Six portes, et celle-là.
-Tu tends la main. Tu ne touches pas de bois. Tu touches quelque chose qui se pousse pour te laisser passer.
+Elle n'a pas de couleur, pas de poignée, pas même d'encadrement. C'est un simple rectangle noir, au fond du couloir, là où le plan n'indique qu'un mur.
+Tu tends la main. Tu ne touches pas de bois. Le noir s'écarte pour te laisser passer.
+À ton poignet, le fil se détend d'un coup. Il n'y a plus personne au bout.
 * Entrer -> e03_commis
 
 === e03_ouvre_seule
@@ -400,10 +415,10 @@ titre: Celle du fond
 decor: traboule
 son: traboule
 +1 set canuse_prevenue
-Tu tournes sur toi-même. Le couloir est plus court que tout à l'heure. Les lanternes se sont rapprochées, comme des gens autour d'un accident.
+Tu tournes sur toi-même. Le couloir a raccourci, et les lanternes se sont rapprochées de toi.
 % secousse .7
-Le métier s'est arrêté de battre. Et au fond, à l'endroit où tu aurais juré qu'il n'y avait qu'un mur, un rectangle noir finit par s'ouvrir tout seul, avec un peu d'agacement.
-Le fil, à ton poignet, tombe. Il a été coupé très proprement.
+Le métier à tisser s'est arrêté. Au fond, à l'endroit où tu n'avais vu qu'un mur, un rectangle noir est en train de s'ouvrir. Quelqu'un a dû perdre patience.
+Le fil tombe de ton poignet. Il a été coupé net.
 * Entrer -> e03_commis
 
 === e03_commis
@@ -413,9 +428,11 @@ son: systeme
 + seuil
 Il n'y a pas de sol. Tu marches quand même.
 % perso Le Commis
-Un homme t'attend, un registre ouvert sur l'avant-bras. Il est trop grand. Son chapeau est trop large. Sous le chapeau, à la place où l'on range d'habitude un visage, il n'y a que de l'ombre bien tenue.
--- Le Commis : Monsieur Vidal. Vous êtes en avance, pour une fois. C'est rafraîchissant.
--- Le Commis : L'usage veut que je réponde à trois questions. Je réponds toujours vrai. Je ne réponds pas toujours *tout*, c'est une nuance qu'on me reproche. Ensuite, vous m'en devrez une.
+Un homme t'attend, un registre ouvert sur l'avant-bras. Il est trop grand, et son chapeau est trop large. Dessous, là où devrait se trouver un visage, il n'y a que de l'ombre.
+-- Le Commis : Monsieur Vidal. En avance, pour une fois.
+-- Toi : On se connaît ?
+-- Le Commis : L'usage veut que je réponde à trois questions. Je vous offre celle-là : oui.
+-- Le Commis : Pour les trois autres, réfléchissez bien. Je dis toujours la vérité. Je ne la dis pas toujours *en entier*, on me l'a beaucoup reproché. Ensuite, ce sera à vous de me répondre.
 * Réfléchir -> e03_q
 
 === e03_q
@@ -423,21 +440,21 @@ decor: vide
 son: systeme
 rythme: pose
 ! aller q>=3 -> e03_dette
-?(q<1) Le registre attend, ouvert à une page très raturée.
-?(q=1) Il lève un doigt ganté, et en laisse deux.
-?(q=2) Il ne reste qu'un doigt.
+?(q<1) Le registre est ouvert à une page couverte de ratures.
+?(q=1) Il lève trois doigts gantés et en replie un.
+?(q=2) Il ne reste plus qu'un doigt levé.
 * « Qui êtes-vous ? » [si !vu:e03_q1] -> e03_q1
 * « Qu'est-ce que le Système ? » [si !vu:e03_q2] -> e03_q2
-* « Pourquoi rien ne s'ouvre-t-il en Lozère ? » [si !vu:e03_q3] -> e03_q3
+* « Pourquoi rien ne s'ouvre en Lozère ? » [si !vu:e03_q3] -> e03_q3
 * « Qui était dans la housse ? » [si !vu:e03_q4] -> e03_q4
 * « Comment protéger ma sœur ? » [si !vu:e03_q5] -> e03_q5
-* « Qui écrit en blanc ? » [si !vu:e03_q6] -> e03_q6
+* « Qui m'écrit dans la fenêtre pâle ? » [si !vu:e03_q6] -> e03_q6
 
 === e03_q1
 titre: Entre deux
 +1 var q 1
 % perso Le Commis
--- Le Commis : Un employé. Je passe avant, je note, je passe après, je compare. Je n'ai jamais fait de mal à personne. Je n'ai jamais empêché personne d'en faire non plus.
+-- Le Commis : Un employé. Je passe avant, et je note. Je repasse après, et je compare. Je n'ai jamais fait de mal à personne, monsieur Vidal. Je n'ai jamais empêché personne d'en faire non plus.
 * Continuer -> e03_q
 
 === e03_q2
@@ -447,7 +464,7 @@ titre: Entre deux
 % perso Le Commis
 -- Le Commis : Un état des lieux.
 Il tourne une page.
--- Le Commis : On compte les pièces, on ouvre les robinets, on note ce qui est solide. Vous appelez ça des niveaux. C'est touchant.
+-- Le Commis : On compte les pièces, on ouvre les robinets, on note ce qui est solide et ce qui ne l'est pas. Vous avez appelé ça des niveaux. J'ai trouvé cela touchant.
 * Continuer -> e03_q
 
 === e03_q3
@@ -456,14 +473,14 @@ titre: Entre deux
 +1 set chez_nous
 % perso Le Commis
 -- Le Commis : Parce qu'on ne force pas sa propre porte.
-Il laisse un temps, pour que tu poses la question suivante. C'en serait une deuxième.
+Il te laisse le temps d'y réfléchir. Une autre question te vient aussitôt, mais elles sont comptées.
 * Continuer -> e03_q
 
 === e03_q4
 titre: Entre deux
 +1 var q 1
 % perso Le Commis
--- Le Commis : Vous. Vous laissez traîner vos affaires, monsieur Vidal. Nous en retrouvons partout. Nous les gardons, on ne sait jamais, mais la place finit par manquer.
+-- Le Commis : Vous. Vous laissez traîner vos affaires, monsieur Vidal. Nous en retrouvons un peu partout. Nous les gardons, au cas où, mais nous commençons à manquer de place.
 * Continuer -> e03_q
 
 === e03_q5
@@ -471,8 +488,8 @@ titre: Entre deux
 +1 var q 1
 +1 set soeur_question
 % perso Le Commis
--- Le Commis : La question suppose qu'elle soit en danger. Elle suppose aussi autre chose. J'ai le droit de vous répondre sur un seul point.
-Il choisit.
+-- Le Commis : Votre question suppose deux choses. Qu'elle est en danger, et une autre. Vous n'avez droit qu'à une réponse.
+Il réfléchit, puis il choisit la première.
 -- Le Commis : Elle n'est pas en danger. Pas avant l'été.
 * Continuer -> e03_q
 
@@ -481,9 +498,9 @@ titre: Entre deux
 +1 var q 1
 +1 set blanc_question
 % perso Le Commis
-Pour la première fois, la plume s'arrête au-dessus du registre.
--- Le Commis : Quelqu'un écrit ?
-Le silence dure. Il griffonne deux mots, vite, et tu as l'impression très nette d'avoir trahi quelqu'un.
+Depuis ton arrivée, sa plume n'a pas cessé de gratter le papier. Elle s'arrête.
+-- Le Commis : Quelqu'un vous écrit ?
+Le silence dure. Puis il note deux mots, très vite, et tu comprends que tu viens de dénoncer quelqu'un.
 * Continuer -> e03_q
 
 === e03_dette
@@ -491,9 +508,9 @@ titre: La question du Commis
 decor: vide
 son: systeme
 % perso Le Commis
-Il referme le registre sur son doigt, pour garder la page.
--- Le Commis : À moi. Une simple formalité. Mes collègues et moi ne tombons pas d'accord sur un chiffre, et je préfère l'entendre de vous.
--- Le Commis : Combien de fois êtes-vous mort, monsieur Vidal ? Je parle de vous. Pas des autres.
+Il referme le registre en gardant un doigt à la page.
+-- Le Commis : À mon tour. Une simple formalité. Mes collègues et moi ne sommes pas d'accord sur un chiffre, et je préfère vous le demander directement.
+-- Le Commis : Combien de fois êtes-vous mort, monsieur Vidal ? Je parle bien de vous. Pas des autres.
 ! saisie #cendre -> e03_dette_ok / e03_dette_ko
 
 === e03_dette_ok
@@ -503,9 +520,9 @@ son: systeme
 +1 volonte 1
 +1 xp 15
 % perso Le Commis
-La plume note. Elle a l'air contente, si une plume peut l'être.
+Il note, puis il relit ce qu'il a noté, avec une satisfaction visible.
 -- Le Commis : C'est exact. Vous n'imaginez pas comme c'est rare. La plupart des gens arrondissent.
-Il soulève son chapeau. Il n'y a rien dessous non plus, mais l'intention y est.
+Il soulève son chapeau pour te saluer. Il n'y a rien dessous.
 * Avancer -> e03_atelier
 
 === e03_dette_ko
@@ -515,8 +532,8 @@ son: systeme
 +1 pvmax -3
 % perso Le Commis
 -- Le Commis : Non.
-Il corrige dans la marge. À chaque trait de plume, tu sens quelque chose se décoller de toi, sans douleur, comme une étiquette.
--- Le Commis : Il faut tenir vos comptes, monsieur Vidal. Sinon d'autres les tiennent.
+Il corrige dans la marge. À chaque trait de plume, quelque chose se détache de toi. Ça ne fait pas mal, et c'est presque pire.
+-- Le Commis : Tenez vos comptes, monsieur Vidal. Sinon, d'autres les tiendront pour vous.
 * Avancer -> e03_atelier
 
 === e03_atelier
@@ -524,10 +541,10 @@ titre: L'atelier
 decor: atelier
 son: atelier
 + seuil
-Une salle haute, des fenêtres où il fait toujours cinq heures du soir. Quatre métiers à tisser en bois noir, hauts comme des maisons. Des fils partout, du sol aux poutres.
-Dans les fils, trois cocons de soie, de la taille d'un homme. L'un d'eux tousse.
-?(canuse_prevenue) Au fond, elle est déjà tournée vers toi.
-?(!canuse_prevenue) Au fond, quelque chose travaille, de dos. Tu vois une nuque blanche, un chignon, deux mains de femme qui passent et repassent la navette. Tu vois les pattes ensuite.
+C'est une grande salle. Par les hautes fenêtres entre une lumière de fin d'après-midi, alors que tu es parti avant l'aube. Quatre métiers à tisser en bois noir montent jusqu'aux poutres. Il y a des fils partout, du sol au plafond.
+Trois cocons de soie pendent au milieu, chacun de la taille d'un homme. L'un d'eux tousse.
+?(canuse_prevenue) Au fond, une femme en chignon s'est déjà tournée vers toi. Sous sa jupe, elle a huit pattes.
+?(!canuse_prevenue) Au fond, une femme travaille, de dos. Tu vois sa nuque, son chignon, ses mains qui lancent la navette et la rattrapent. Ensuite, tu vois les pattes.
 * Regarder de près le métier le plus proche [si !canuse_prevenue] -> e03_metier
 * Couper le premier cocon -> e03_cocon
 * T'annoncer, à voix haute -> e03_annonce
@@ -536,10 +553,10 @@ Dans les fils, trois cocons de soie, de la taille d'un homme. L'un d'eux tousse.
 titre: Le premier métier
 decor: atelier
 son: atelier
-Tu poses la main sur le bois. La fenêtre s'ouvre d'elle-même.
+Tu poses la main sur le bois. La fenêtre s'ouvre aussitôt.
 > INVENTAIRE : métier à bras, système Jacquard. Appartient à : PERRACHON, Jeanne, ouvrière en soie. Dette contractée en 1826 auprès de la fabrique.
 > Dette éteinte le 9 avril 1834. Avis à l'intéressée : non transmis.
-Tu relis la dernière ligne. Au fond de la salle, les deux mains blanches passent et repassent, passent et repassent. Le tissu qu'elles font tombe par terre et s'entasse. Il y en a jusqu'aux chevilles. Jusqu'aux genoux, contre les murs.
+Tu relis la dernière ligne. Au fond de la salle, la femme tisse toujours. L'étoffe tombe par terre à mesure, et personne ne vient la chercher. Il y en a jusqu'aux chevilles. Contre les murs, il y en a jusqu'aux genoux.
 * T'annoncer, à voix haute -> e03_annonce
 * Couper le premier cocon en silence -> e03_cocon
 
@@ -548,11 +565,12 @@ titre: La Canuse
 decor: atelier
 son: atelier
 % monstre canuse garde
-La navette s'arrête. Huit pattes de bois tourné se déplient, l'une après l'autre, avec un bruit de chaises.
-Elle a un visage fatigué et des yeux sans milieu.
--- La Canuse : J'ai pas fini. Vous direz à la fabrique que j'ai pas fini. Je finis cette pièce, et la suivante, et j'aurai payé.
-Elle t'examine. Un fil descend du plafond et prend la mesure de tes épaules.
--- La Canuse : On m'appelle par mon nom, ici, quand on a quelque chose à me dire.
+La navette s'arrête. Huit pattes de bois tourné se déplient, l'une après l'autre.
+Elle a un visage fatigué et des yeux entièrement blancs.
+-- La Canuse : J'ai pas fini. Vous direz à la fabrique que j'ai pas fini. Encore cette pièce, et puis la suivante, et j'aurai payé.
+-- Toi : Ce n'est pas la fabrique qui m'envoie.
+Un fil descend du plafond et prend la mesure de tes épaules.
+-- La Canuse : Alors vous êtes qui ? Les gens qui ont quelque chose à me dire, ils m'appellent par mon nom.
 ! saisie Perrachon|Jeanne Perrachon|Perrachon Jeanne|Jeanne|Madame Perrachon|Mme Perrachon -> e03_nom_ok / e03_nom_ko
 * Lever ton arme -> e03_canuse_combat
 
@@ -571,9 +589,9 @@ decor: atelier
 son: atelier
 +1 xp 15
 % monstre canuse repos
-Toutes les pattes se posent en même temps.
+Toutes les pattes se reposent au sol.
 -- La Canuse : Oui. C'est moi.
-Elle essuie ses mains sur son tablier. Elle attend, le menton un peu levé, comme on attend une mauvaise nouvelle qu'on a déjà payée d'avance.
+Elle s'essuie les mains sur son tablier et relève un peu le menton. Elle a l'habitude des mauvaises nouvelles, et elle préfère les recevoir debout.
 -- La Canuse : Combien je dois encore ?
 ! saisie rien|0|zero|plus rien|rien du tout|vous ne devez rien|tu ne dois rien|vous ne devez plus rien|tu ne dois plus rien|0 franc|aucune dette|c'est fini|c'est payé|elle est éteinte|votre dette est éteinte|la dette est éteinte|dette éteinte|payé|tout est payé -> e03_epargne / e03_dette_canuse
 
@@ -583,8 +601,8 @@ decor: atelier
 son: atelier
 % monstre canuse lourd
 Elle hoche la tête. Elle s'y attendait.
--- La Canuse : Alors il me faut plus de fil.
-Et elle regarde ce qu'elle a sous la main. C'est toi.
+-- La Canuse : Alors il va me falloir plus de fil.
+Elle cherche autour d'elle de quoi en faire. Son regard s'arrête sur toi.
 * Lever ton arme -> e03_canuse_combat
 
 === e03_cocon
@@ -592,7 +610,8 @@ titre: Le premier cocon
 decor: atelier
 son: atelier
 +1 set cocon_coupe
-Tu coupes. Un homme en pyjama d'hôpital te tombe dans les bras, respire, veut crier. Tu lui mets la main sur la bouche. Trop tard : ce n'est pas lui que tu aurais dû faire taire, c'est le fil. Il vibre encore. Il vibre jusqu'au fond de la salle.
+Tu coupes. Un homme en pyjama d'hôpital te tombe dans les bras. Il respire, il veut crier, tu lui plaques une main sur la bouche.
+Mais le fil que tu viens de trancher vibre encore, et la vibration court de fil en fil, jusqu'au fond de la salle.
 * Te retourner -> e03_canuse_combat
 
 === e03_canuse_combat
@@ -600,7 +619,7 @@ titre: La Canuse
 decor: atelier
 son: atelier
 % monstre canuse garde
-Les fils se tendent tous ensemble. La lumière de cinq heures du soir devient très nette.
+Tous les fils se tendent en même temps. Où que tu mettes les pieds, maintenant, elle le saura.
 ! combat canuse -> e03_canuse_morte
 
 === e03_canuse_morte
@@ -610,11 +629,11 @@ son: atelier
 +1 set canuse_tuee
 +1 obj manteau_soie
 +1 var lien_yanis 1
-Elle se replie sur elle-même, patte après patte. Avec sa dernière main, elle arrête le fil, elle fait le nœud, elle coupe au ras. Un travail propre.
+Elle se replie sur elle-même, une patte après l'autre. De sa main libre, elle arrête le fil, fait un nœud et coupe au ras. C'est du beau travail.
 -- La Canuse : Voilà. Vous leur direz.
 > Mobilier détruit. Une observation a été portée à votre dossier : « dommage ».
-Tu ouvres les cocons. Deux respirent encore. Le troisième s'est refroidi pendant que vous vous battiez.
-Tu lui fermes les yeux. À elle aussi.
+Tu finis d'ouvrir les cocons. Deux des patients respirent encore. Le troisième est mort pendant que vous vous battiez.
+Tu lui fermes les yeux. Puis tu fermes ceux de la femme.
 * Suivre le couloir qui vient de s'ouvrir -> e03_retour
 
 === e03_epargne
@@ -626,13 +645,13 @@ son: atelier
 +1 xp 85
 +1 var lien_yanis 2
 % monstre canuse repos
-Elle ne comprend pas tout de suite. Tu lui dis la date. Le neuf avril mille huit cent trente-quatre. Tu dis : on a oublié de vous prévenir.
-Le métier derrière toi craque. Puis un autre.
+Elle ne comprend pas tout de suite. Alors tu lui donnes la date, le 9 avril 1834. Tu lui expliques que sa dette est éteinte depuis ce jour-là, et qu'on a oublié de la prévenir.
+Autour de vous, tous les fils se détendent.
 -- La Canuse : On a oublié.
-Elle rit un peu, une main devant la bouche. C'est un rire de vingt-six ans.
-Elle défait elle-même les trois cocons, très vite, avec des excuses pour chacun. Puis elle te met sa navette dans la main et referme tes doigts dessus.
--- La Canuse : Y en a une autre qui attend, comme moi, mais plus haut, dans la montagne. Une petite. Elle a une bête avec elle, à trois pattes. Elle sait pas bien écrire. Si on a oublié de la prévenir aussi, faudrait y aller.
-Elle éteint la lampe en partant.
+Elle met une main devant sa bouche. Elle rit, ou elle pleure, c'est difficile à dire. Elle ne doit pas avoir trente ans.
+Elle défait elle-même les trois cocons, en s'excusant auprès de chacun. Puis elle pose sa navette dans ta main et te referme les doigts dessus.
+-- La Canuse : Y en a une autre qui attend, comme moi. Plus haut, dans la montagne. Une petite, avec une bête à trois pattes. Elle écrit pas bien. Si elle aussi, on a oublié de la prévenir, faudrait y aller.
+En partant, elle éteint la lampe.
 * Suivre le couloir qui vient de s'ouvrir -> e03_retour
 
 === e03_retour
@@ -641,16 +660,18 @@ decor: rue
 son: pluie
 + seuil
 +1 repos
-Vous ressortez par un sèche-linge.
+Vous ressortez par un sèche-linge, les patients et toi. Dehors, il fait nuit. Tu étais entré avant l'aube, et la journée s'est passée sans toi. Yanis est toujours là, la bobine à la main.
 % perso Yanis
-?(canuse_epargnee) Trois. Yanis les compte, les recompte, il leur prend le pouls à tous les trois, puis il s'assoit sur une machine et il ne dit plus rien pendant un moment.
-?(canuse_tuee) Deux. Yanis les compte. Il regarde derrière toi. Il finit par hocher la tête, lentement, et il va s'occuper de ceux qui respirent.
-?(canuse_tuee) -- Yanis : Le premier. C'est le premier que je perds. Voilà, vous voyez. Ça devait bien se payer quelque part.
-?(canuse_epargnee) -- Yanis : Vous ne vous êtes pas battu. Il n'y a pas une goutte de sang sur vous.
-?(canuse_epargnee) -- Toi : Elle avait fini de payer. Personne ne lui avait dit.
-?(canuse_epargnee) Il te regarde comme il regardait la troisième manche.
+?(theo_vivant & !theo_blesse) Théo a tenu jusqu'à midi, paraît-il. Ensuite, Mado est venue le chercher.
+?(canuse_epargnee) Yanis compte ses patients. Trois. Il leur prend le pouls l'un après l'autre, puis il recommence depuis le début. Enfin, il s'assoit sur une machine et ne dit plus rien pendant un moment.
+?(canuse_tuee) Yanis compte ses patients. Deux. Il regarde derrière toi. Il finit par hocher la tête, et il va s'occuper de ceux qui respirent.
+?(canuse_tuee) -- Yanis : C'est le premier que je perds.
+?(canuse_tuee & vu:e03_accuse_oui) -- Yanis : Je vous l'avais dit. Il fallait bien que ça se paie.
+?(canuse_epargnee) -- Yanis : Vous ne vous êtes pas battu. Vous n'avez pas une goutte de sang sur vous.
+?(canuse_epargnee) -- Toi : Elle avait fini de payer. Personne ne le lui avait dit.
+?(canuse_epargnee) Il te regarde longuement. Pour une fois, il ne trouve pas de plaisanterie.
 * « Vous avez besoin de dormir. » -> e03_yanis_dormir
-* « On devrait se tutoyer. » -> e03_yanis_tu
+* « On devrait se tutoyer. » [si canuse_epargnee] -> e03_yanis_tu
 * Regarder ton téléphone, qui vibre depuis un moment -> e03_message
 
 === e03_yanis_dormir
@@ -659,7 +680,7 @@ son: pluie
 +1 var lien_yanis 1
 % perso Yanis
 -- Yanis : Je dors très bien. Dix minutes, tous les mercredis.
-Mais il pose la tête contre le hublot de la machine, et il la laisse là.
+Il pose quand même la tête contre le hublot de la machine, et il l'y laisse.
 * Regarder ton téléphone, qui vibre depuis un moment -> e03_message
 
 === e03_yanis_tu
@@ -676,23 +697,23 @@ titre: Notification
 decor: rue
 son: pluie
 ~ Autoroute A75 : Information voyageurs. En raison de l'affluence, le tarif de passage de la zone blanche est porté à 60 000 € par personne à compter de ce soir.
-?(montre_vendue) Tu relis le chiffre. Tu avais compté les billets trois fois. Tu avais assez. Tu avais *presque trop*, pendant quatre heures.
+?(montre_vendue) Tu relis le chiffre. Quand tu as vendu la montre, le passage était enfin à ta portée. Il l'est resté moins d'une journée.
 ?(!montre_vendue) Tu ris. Ça ne dure pas.
-Et puis le bruit arrive.
+Et puis tu l'entends.
 % bruit cloche
 % secousse .8
-Une cloche. Grave, énorme, fêlée. Toutes les vitres de la rue tremblent. Il n'y a plus une seule cloche en service à Lyon depuis trois ans : on les a descendues, elles attiraient les choses.
+Une cloche, énorme et grave. Toutes les vitres de la rue tremblent. Il n'y a pourtant plus une seule cloche en service à Lyon. On les a décrochées il y a trois ans, parce qu'elles attiraient les bêtes.
 % decor rue_rouge
 % son brasier
-Au bout de la rue, la nuit change de couleur.
+Au bout de la rue, la nuit devient rouge.
 * Lever la tête vers la colline -> e03_fin
 
 === e03_fin
 decor: fourviere
 son: brasier
 rythme: pose
-Au-dessus de Fourvière, le ciel s'est ouvert sur toute sa largeur. Rouge. On ne t'a jamais appris de rang pour ça.
-La cloche sonne une deuxième fois. Dans la rue, à tous les étages, les gens sortent sur les balcons. Ils ne crient pas. Ils ont tous la tête levée, du même côté, et le même sourire un peu endormi.
+Au-dessus de Fourvière, le ciel s'est ouvert sur toute sa largeur. Les brèches sont bleues, d'habitude. Tu ne connais aucun rang qui corresponde à celle-là.
+La cloche sonne une deuxième fois. À tous les étages, les gens sortent sur leur balcon. Personne ne crie. Ils ont tous la tête levée vers la colline, et ils sourient comme on sourit en dormant.
 Puis, sans se presser, ils se mettent à descendre les escaliers.
 > Recouvrement par anticipation. Merci de vous présenter en haut de la colline avec vos effets personnels.
 ! episode -> e04_debut

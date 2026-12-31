@@ -1,6 +1,6 @@
 {
  "titre": "Zone blanche",
- "synopsis": "Six ans que des brèches s’ouvrent partout en France. Un seul département n’en a jamais vu une seule. Toi, tu nettoies derrière les chasseurs, à Lyon. Ce matin, un mort t’a appelé par ton prénom.",
+ "synopsis": "Six ans que des brèches s’ouvrent partout en France. Un seul département n’en a jamais connu. Toi, à Lyon, tu nettoies derrière les chasseurs. Ce matin, un mort t’a appelé par ton prénom.",
  "debut": "e01_debut",
  "depart": [
   "badge",
@@ -250,7 +250,7 @@
   },
   "couperet": {
    "nom": "Couperet de service",
-   "d": "Dégâts 2. Le manche porte les dents de quelqu’un.",
+   "d": "Dégâts 2. Le manche porte des marques de dents.",
    "type": "arme",
    "deg": 2
   },
@@ -387,7 +387,7 @@
     3,
     1
    ],
-   "epitaphe": "Il n’a rien contre toi. Il avait faim et tu étais assis.",
+   "epitaphe": "Il n’avait rien contre toi. Il avait faim et tu étais là.",
    "coups": [
     {
      "type": "lourd",
@@ -402,7 +402,7 @@
     {
      "type": "garde",
      "deg": 2,
-     "tell": "Il se met de profil et rentre la tête derrière ses plaques."
+     "tell": "Il se met de profil et rentre la tête sous ses plaques."
     },
     {
      "type": "sort",
@@ -440,12 +440,12 @@
     {
      "type": "lourd",
      "deg": 9,
-     "tell": "Le portillon qui lui sert de main monte jusqu’à la voûte. Il prend son temps, il a toute la rame."
+     "tell": "Le portillon qui lui sert de main monte lentement jusqu’à la voûte. Il n’est pas pressé."
     },
     {
      "type": "rapide",
      "deg": 6,
-     "tell": "Il s’est ramassé sur ses jambes d’os. Les trois lames de sa main gauche cliquettent, impatientes."
+     "tell": "Il se ramasse sur ses jambes d’os. Les trois lames de sa main gauche se mettent à cliqueter."
     },
     {
      "type": "garde",
@@ -455,7 +455,7 @@
     {
      "type": "sort",
      "deg": 10,
-     "tell": "« Titre de transport. » Ses bras s’ouvrent, ses écrans verdissent, et l’air se met à biper autour de toi."
+     "tell": "« Titre de transport. » Ses bras s’ouvrent, tous ses écrans passent au vert, et quelque chose se met à biper autour de toi."
     }
    ]
   },
@@ -467,7 +467,7 @@
    "faible": "feu",
    "resiste": "fer",
    "ditFaible": "Le tissu brunit et se recroqueville.",
-   "ditResiste": "Il n’y a rien à saisir là-dedans.",
+   "ditResiste": "La lame passe au travers. Il n’y a rien à saisir, là-dedans.",
    "ordre": [
     3,
     1,
@@ -478,7 +478,7 @@
     0,
     2
    ],
-   "epitaphe": "On t’a bordé jusqu’au front.",
+   "epitaphe": "Il t’a bordé jusqu’au front.",
    "coups": [
     {
      "type": "lourd",
@@ -493,7 +493,7 @@
     {
      "type": "garde",
      "deg": 3,
-     "tell": "Il s’enroule sur lui-même. Un tour. Deux tours. Il n’y a plus que des plis."
+     "tell": "Il s’enroule sur lui-même, un tour, puis deux. On ne voit plus que des plis."
     },
     {
      "type": "sort",
@@ -510,7 +510,7 @@
    "faible": "feu",
    "resiste": "fer",
    "ditFaible": "Le tissu brunit et se recroqueville.",
-   "ditResiste": "Il n’y a rien à saisir là-dedans.",
+   "ditResiste": "La lame passe au travers. Il n’y a rien à saisir, là-dedans.",
    "ordre": [
     1,
     3,
@@ -521,7 +521,7 @@
     3,
     2
    ],
-   "epitaphe": "Tu as recompté. Il avait prévenu.",
+   "epitaphe": "Tu as recompté. C’était pourtant écrit.",
    "coups": [
     {
      "type": "lourd",
@@ -536,7 +536,7 @@
     {
      "type": "garde",
      "deg": 3,
-     "tell": "Il s’enroule sur lui-même. Un tour. Deux tours. Il n’y a plus que des plis."
+     "tell": "Il s’enroule sur lui-même, un tour, puis deux. On ne voit plus que des plis."
     },
     {
      "type": "sort",
@@ -566,22 +566,22 @@
     {
      "type": "lourd",
      "deg": 9,
-     "tell": "Il recule d’un pas, bras levé, et tout l’escalier semble reculer avec lui."
+     "tell": "Il recule d’un pas et lève le bras aussi haut qu’il peut."
     },
     {
      "type": "rapide",
      "deg": 7,
-     "tell": "Il s’incline comme un coureur. Le pavé crisse."
+     "tell": "Il se penche en avant, comme un coureur au départ. La pierre crisse sous ses pieds."
     },
     {
      "type": "garde",
      "deg": 3,
-     "tell": "Il fait un mur de ses avant-bras."
+     "tell": "Il croise les avant-bras devant sa poitrine et ne bouge plus."
     },
     {
      "type": "sort",
      "deg": 9,
-     "tell": "Il renverse la tête. Le projecteur le plus proche se vide de sa lumière et la lui donne."
+     "tell": "Il renverse la tête. Le projecteur le plus proche s’éteint, et sa lampe à lui s’allume, de plus en plus fort."
     }
    ],
    "corps": "releve"
@@ -593,8 +593,8 @@
    "taille": 1.0,
    "faible": "feu",
    "resiste": "froid",
-   "ditFaible": "Les fils prennent comme de l’amadou. Elle pousse un cri de bois.",
-   "ditResiste": "Elle a connu des hivers sans charbon. Celui-ci ne lui fait rien.",
+   "ditFaible": "Les fils s’enflamment d’un coup. Elle pousse un cri qui ressemble à du bois qui craque.",
+   "ditResiste": "Elle a connu des hivers sans charbon. Le froid ne lui fait rien.",
    "ordre": [
     2,
     1,
@@ -613,7 +613,7 @@
     2,
     1
    ],
-   "epitaphe": "Tu fais un très beau motif.",
+   "epitaphe": "Tu feras un très beau motif.",
    "coups": [
     {
      "type": "lourd",
@@ -645,7 +645,7 @@
    "faible": "froid",
    "resiste": "son",
    "ditFaible": "Le bronze givre et se fêle. La note tombe d’un demi-ton.",
-   "ditResiste": "Il est fait de ça. Tu viens de l’applaudir.",
+   "ditResiste": "Le son, c’est ce dont il est fait. Il n’a rien senti.",
    "ordre": [
     0,
     2,
@@ -670,12 +670,12 @@
     {
      "type": "lourd",
      "deg": 14,
-     "tell": "Le marteau part de derrière son dos et s’élève au-dessus des tours. Il pivote tout le torse pour lui faire de la place."
+     "tell": "Il fait pivoter tout son torse. Le marteau part de derrière son dos et s’élève au-dessus des tours."
     },
     {
      "type": "rapide",
      "deg": 9,
-     "tell": "Il s’accroupit d’un coup, une main au sol. Ses griffes entrent dans la pierre comme dans du pain."
+     "tell": "Il s’accroupit d’un coup, une main au sol. Ses doigts s’enfoncent dans la pierre."
     },
     {
      "type": "garde",
@@ -697,7 +697,7 @@
    "faible": "froid",
    "resiste": "son",
    "ditFaible": "Le bronze givre et se fêle. La note tombe d’un demi-ton.",
-   "ditResiste": "Il est fait de ça. Tu viens de l’applaudir.",
+   "ditResiste": "Le son, c’est ce dont il est fait. Il n’a rien senti.",
    "ordre": [
     0,
     2,
@@ -722,12 +722,12 @@
     {
      "type": "lourd",
      "deg": 14,
-     "tell": "Le marteau part de derrière son dos et s’élève au-dessus des tours. Il pivote tout le torse pour lui faire de la place."
+     "tell": "Il fait pivoter tout son torse. Le marteau part de derrière son dos et s’élève au-dessus des tours."
     },
     {
      "type": "rapide",
      "deg": 9,
-     "tell": "Il s’accroupit d’un coup, une main au sol. Ses griffes entrent dans la pierre comme dans du pain."
+     "tell": "Il s’accroupit d’un coup, une main au sol. Ses doigts s’enfoncent dans la pierre."
     },
     {
      "type": "garde",

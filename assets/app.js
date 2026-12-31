@@ -47,6 +47,7 @@ async function lancer(neuve) {
   try { await assurer(run.st.scene); if (run.check) await assurer(run.check.scene); } catch (e) { return panne(e); }
   $('#barre').hidden = false;
   if (!run.view || !book.scenes[run.st.scene]) return aller(book.scenes[run.st.scene] ? run.st.scene : run.check?.scene || book.debut);
+  if (run.view.n !== book.scenes[run.st.scene].blocs.length) vueSeuil(); /* le texte a été retouché depuis la sauvegarde */
   afficher(false);
 }
 const panne = e => { mode(); vue.innerHTML = `<div class="flux"><p>Le chargement a échoué (${esc(e.message)}). Vérifie ta connexion.</p><div class="choix"><button class="fort" data-ui="recharger">Réessayer</button></div></div>`; };
@@ -56,7 +57,7 @@ const etat3d = () => ({ flags: run.st.flags, cendre: run.meta.morts, nom: run.st
 async function aller(id) {
   try { await assurer(id); } catch (e) { return panne(e); }
   const r = E.enter(id, run, book);
-  run.meta.lu[r.scene.id] = 1; run.view = { blocs: r.blocs.map(b => r.scene.blocs.indexOf(b)) }; run.combat = null;
+  run.meta.lu[r.scene.id] = 1; run.view = { blocs: r.blocs.map(b => r.scene.blocs.indexOf(b)), n: r.scene.blocs.length }; run.combat = null;
   run.butin = r.notes.filter(n => n.k === 'obj');
   sauver(); afficher(true);
   r.notes.filter(n => n.k !== 'obj').forEach((n, i) => setTimeout(() => { note(n.k, n.t); if (/^Niveau/.test(n.t)) Monde.fx('niveau'); }, 300 + i * 450));
@@ -163,7 +164,7 @@ async function agir(action) {
   await Monde.echange({ deal: r.deal, take: r.take, couleur: comp?.couleur, meurt: r.win }); if (r.win) Son.fx('victoire'); occupe = false; if (!run) return;
   if (puis) { if (r.win || r.fled) run.combat = null; return puis(); } combat();
 }
-function vueSeuil() { const s = book.scenes[run.st.scene]; run.view = { blocs: s.blocs.map((b, i) => E.test(b.cond, run.st, run.meta) ? i : -1).filter(i => i >= 0) }; run.butin = null; run.decor = s.decor || run.decor; }
+function vueSeuil() { const s = book.scenes[run.st.scene]; run.view = { blocs: s.blocs.map((b, i) => E.test(b.cond, run.st, run.meta) ? i : -1).filter(i => i >= 0), n: s.blocs.length }; run.butin = null; run.decor = s.decor || run.decor; }
 function mourir(texte, deja) {
   if (!deja) { E.die(run); vueSeuil(); } run.combat = null; sauver(); etat = 'mort'; mode('mort'); Son.ambiance('silence'); Son.fx('mort'); Monde.fx('rouge'); Monde.fx('gris'); Monde.fx('coeur', 2);
   const n = run.meta.morts, m = book.morts[Math.min(n, book.morts.length) - 1];

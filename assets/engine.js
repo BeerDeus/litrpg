@@ -198,7 +198,7 @@
     if (genre === 'comp') {
       const c = book.competences[cle];
       if (!c || !st.comps.includes(cle)) return { log: ['Rien ne vient.'], refus: true };
-      if (st.mana < c.mana) return { log: ['Tu cherches la force. Il n\'y en a plus assez.'], refus: true };
+      if (st.mana < c.mana) return { log: ['Tu n\'as plus assez de force pour ça.'], refus: true };
       if ((f.recharge[cle] || 0) > 0) return { log: ['Pas encore.'], refus: true };
       st.mana -= c.mana; f.recharge[cle] = (c.recharge || 0) + 1;
       if (c.dit) log.push(c.dit);
@@ -208,7 +208,7 @@
         if (t === 'garde' && !c.perce) deal = Math.floor(deal / 2);
         deal *= elan; f.elan = false;
       }
-      if (c.elem && f.e.faible === c.elem) { deal = Math.floor(deal * 1.6); log.push(f.e.ditFaible || 'Cela porte. Bien plus que prévu.'); }
+      if (c.elem && f.e.faible === c.elem) { deal = Math.floor(deal * 1.6); log.push(f.e.ditFaible || 'Le coup porte, bien plus fort que prévu.'); }
       if (c.elem && f.e.resiste === c.elem) { deal = Math.floor(deal / 2); log.push(f.e.ditResiste || 'Cela glisse sur lui.'); }
       if (c.bloque && c.bloque.includes(t)) take = 0;
       if (c.marque) f.marque = Math.min(3, f.marque + c.marque);
@@ -220,9 +220,9 @@
       const o = book.objets[cle];
       if (!o || !st.objets[cle]) return { log: ['Ta main ne trouve rien.'], refus: true };
       if (!--st.objets[cle]) delete st.objets[cle];
-      if (o.soin) { st.pv = Math.min(st.pvmax, st.pv + o.soin); log.push('Goût de fer et de menthe. Ça referme.'); }
-      if (o.mana) { st.mana = Math.min(st.manamax, st.mana + o.mana); log.push('Le froid te remonte derrière les yeux.'); }
-      if (o.degats) { deal = o.degats; if (f.e.faible === o.elem) { deal = Math.floor(deal * 1.6); log.push(f.e.ditFaible || 'Cela porte.'); } take = Math.floor(take / 2); }
+      if (o.soin) { st.pv = Math.min(st.pvmax, st.pv + o.soin); log.push('Ça a un goût de fer et de menthe. La plaie se referme.'); }
+      if (o.mana) { st.mana = Math.min(st.manamax, st.mana + o.mana); log.push('Un grand froid te monte derrière les yeux.'); }
+      if (o.degats) { deal = o.degats; if (f.e.faible === o.elem) { deal = Math.floor(deal * 1.6); log.push(f.e.ditFaible || 'Le coup porte.'); } take = Math.floor(take / 2); }
     } else {
       f.elan = false;
       if (action === 'frapper') {
@@ -239,8 +239,8 @@
         else log.push('Tu attends. Il attend aussi.');
       } else if (action === 'esquiver') {
         if (t === 'lourd') { take = 0; f.elan = true; log.push('Le coup s\'enfonce là où tu étais. Il lui faut le temps de le retirer.'); }
-        else if (t === 'rapide') { if (rnd() < .2 + S('agilite') * .07) { take = 0; log.push('Raté d\'un cheveu.'); } else log.push('Il corrige en route.'); }
-        else if (t === 'sort') log.push('Ça tourne avec toi.');
+        else if (t === 'rapide') { if (rnd() < .2 + S('agilite') * .07) { take = 0; log.push('Il te manque d\'un cheveu.'); } else log.push('Il corrige sa trajectoire.'); }
+        else if (t === 'sort') log.push('Tu as beau tourner, ça te suit.');
         else log.push('Tu tournes autour de lui.');
       } else if (action === 'fuir') { fled = true; take = t === 'garde' ? 0 : Math.ceil(take / 2); }
       if (action === 'frapper' && (t === 'lourd' || t === 'rapide')) { take = Math.ceil(take * 1.35); log.push('Vous frappez ensemble. Il est plus lourd que toi.'); }
